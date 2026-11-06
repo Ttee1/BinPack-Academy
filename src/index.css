@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+  --color-primary: #229938;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f8fafc;
+  --color-secondary-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-accent: #f1f5f9;
+  --color-accent-foreground: #0f172a;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #229938;
+
+  --color-binpack-50: #f0faf3;
+  --color-binpack-100: #dcf5e3;
+  --color-binpack-200: #bbebc8;
+  --color-binpack-300: #88dc9e;
+  --color-binpack-400: #4ec46d;
+  --color-binpack-500: #2baa4c;
+  --color-binpack-600: #229938; /* Exact Binpack Logo Thumbnail Background Green */
+  --color-binpack-700: #1a7b2e;
+  --color-binpack-800: #176127;
+  --color-binpack-900: #145022;
+  --color-binpack-950: #082d12;
+  --color-binpack-lime: #60c83a;
+
+  /* Align emerald utility scale directly with the Binpack brand green */
+  --color-emerald-50: #f0faf3;
+  --color-emerald-100: #dcf5e3;
+  --color-emerald-200: #bbebc8;
+  --color-emerald-300: #88dc9e;
+  --color-emerald-400: #4ec46d;
+  --color-emerald-500: #2baa4c;
+  --color-emerald-600: #229938;
+  --color-emerald-700: #1a7b2e;
+  --color-emerald-800: #176127;
+  --color-emerald-900: #145022;
+  --color-emerald-950: #082d12;
+
+  --font-heading: 'Montserrat', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+.header-font,
+.font-heading {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
+
+  :root {
+    --binpack-primary: #229938;
+    --binpack-dark-green: #006837;
+    --binpack-leaf: #1a7b2e;
+    --binpack-accent: #60c83a;
+    --binpack-navy: #121a24;
+    --binpack-light-grey: #edf1ed;
+    --binpack-card-grey: #f5f8f5;
+  }
+
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1f2937;
+    background-color: #edf1ed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Clean, modern light scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Subtle Button & Transaction Animations
+   ========================================================================== */
+
+/* Universal Subtle Button Micro-Interactions */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+.btn {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.15s ease,
+              opacity 0.2s ease;
+  will-change: transform;
+}
+
+button:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover,
+.btn:hover {
+  transform: translateY(-0.5px);
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+.btn:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+/* Interactive Cards & Elements Hover Transition */
+.interactive-card,
+[data-interactive="true"] {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.interactive-card:hover,
+[data-interactive="true"]:hover {
+  transform: translateY(-2px);
+}
+
+/* Subtle Transitions on Form Inputs and Standard Links */
+a, input, select, textarea {
+  transition: color 0.15s ease,
+              background-color 0.15s ease,
+              border-color 0.15s ease,
+              box-shadow 0.15s ease;
+}
+
+/* Transaction & Payment Animations */
+@keyframes transaction-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 153, 56, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 153, 56, 0);
+  }
+}
+
+@keyframes checkmark-pop {
+  0% {
+    transform: scale(0.6) rotate(-10deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes transaction-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-transaction-pulse {
+  animation: transaction-pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-checkmark-pop {
+  animation: checkmark-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: transaction-shimmer 2.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Scroll Reel Testimonials Per-Character Rise & Exit Animations
+   ========================================================================== */
+
+@keyframes scroll-reel-char-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-reel-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.scroll-reel-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: scroll-reel-char-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-reel-exit {
+  animation: scroll-reel-exit 240ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+
+
