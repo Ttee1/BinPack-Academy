@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with gamification and contact details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 100 },
+        "company": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "level": { "type": "number" },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "avatarUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserTicket": {
+      "title": "UserTicket",
+      "description": "Admission ticket and class pass for events & workshops",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "eventId": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "ticketNumber": { "type": "string" },
+        "ticketTypeName": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "venue": { "type": "string" },
+        "address": { "type": "string" },
+        "checkedIn": { "type": "boolean" },
+        "checkedInAt": { "type": "string" },
+        "quizScore": { "type": "number" },
+        "quizPassed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "USED", "CANCELLED"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "ticketNumber"]
+    },
+    "UserCourseProgress": {
+      "title": "UserCourseProgress",
+      "description": "Learning progress, completion, and in-class quiz scores",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "percentComplete": { "type": "number" },
+        "completedLessonIds": { "type": "array" },
+        "quizScores": { "type": "object" },
+        "inClassScore": { "type": "number" },
+        "isCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "courseId"]
+    },
+    "UserOrder": {
+      "title": "UserOrder",
+      "description": "Payment transactions processed through real payment gateways",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "paymentGateway": { "type": "string", "enum": ["stripe", "payfast", "card"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "COMPLETED", "FAILED"] },
+        "transactionId": { "type": "string" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "totalAmount", "paymentStatus"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user account profile and settings"
+    },
+    "/users/{userId}/tickets/{ticketId}": {
+      "schema": "UserTicket",
+      "description": "User event passes and admission tickets"
+    },
+    "/users/{userId}/progress/{courseId}": {
+      "schema": "UserCourseProgress",
+      "description": "Course progress, lesson completions, and in-class quiz scores"
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": "UserOrder",
+      "description": "Purchase transaction records from payment gateways"
+    }
+  }
+}

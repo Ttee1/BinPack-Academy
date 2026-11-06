@@ -1,0 +1,6 @@
+{
+  "name": "Binpack Academy | Circular Economy & Waste Tech LMS",
+  "description": "Waste is a resource, not a burden. Smart waste management platforms (BinpackR, BinpackM, BinpackE) and driver fleet hub, housing the Binpack Circular Academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
