@@ -45,8 +45,7 @@ export const ContactUsPage: React.FC = () => {
             className="w-full h-full object-cover object-center scale-105"
             referrerPolicy="no-referrer"
             onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src =
-                'https://hvtijepfqdowhvignrum.supabase.co/storage/v1/object/public/Binpack%20images/1790271836628-01a0d482-7594-77c1-942e-0ded3c4b63cb.png';
+              (e.currentTarget as HTMLImageElement).src = '/assets/images/contact_hero_banner.png';
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 sm:to-slate-950/25" />
@@ -89,7 +88,7 @@ export const ContactUsPage: React.FC = () => {
                 <Phone className="h-6 w-6 text-white mb-3" />
                 <h3 className="text-base font-bold text-white mb-1">Direct Telephone & WhatsApp</h3>
                 <p className="text-xs text-white font-bold">
-                  +27 81 466 4922
+                  +27 71 865 7661
                 </p>
                 <p className="text-[11px] text-slate-300/80 mt-2">
                   Operations & Dispatch desk open Mon – Fri, 08:00 – 17:00

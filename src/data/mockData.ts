@@ -9,8 +9,6 @@ export const INSTRUCTORS: Instructor[] = [
     company: 'Binpack',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
     bio: "Developer of the ZWL Equation — Africa's first structured practitioner framework for human change management in the waste and circular economy sector. Co-designing sustainable interventions across Southern African municipalities, enterprise supply chains, and green micro-enterprises.",
-    rating: 4.98,
-    studentsCount: 3450,
     coursesCount: 1,
     socials: {
       linkedin: 'https://linkedin.com',
@@ -91,17 +89,13 @@ export const COURSES: Course[] = [
       }
     ],
     price: 1850,
-    originalPrice: 2650,
-    rating: 4.98,
-    reviewCount: 242,
-    learnersCount: 1480,
     coverImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
-    badge: 'CORE ACCREDITATION',
-    venue: 'Binpack Circular Innovation Hub, Sandton / Online Reading Portal',
-    address: '160 Rivonia Road, Sandton, Johannesburg, 2196',
+    badge: 'ASSOCIATE TIER',
+    venue: 'Johannesburg (venue to be confirmed) / Online',
+    address: 'Johannesburg (venue to be confirmed)',
     locationCity: 'Johannesburg',
-    date: '23 October 2026',
-    isoDate: '2026-10-23',
+    date: '16 February 2027',
+    isoDate: '2027-02-16',
     time: '09:00 – 16:30 SAST',
     onlineAccessIncluded: true,
     supportedFormats: ['reading'],
@@ -116,7 +110,7 @@ export const COURSES: Course[] = [
           'All 5 Fillable Toolkits (Diagnostic, Mapping, Guide, Roadmap, Checklist)',
           'Self-Paced Digital LMS Vault Access',
           'Purchase price credited toward Associate Tier enrolment',
-          'Official Verifiable CPD Digital Certificate'
+          'Binpack Certificate of Completion'
         ]
       },
       {
@@ -130,7 +124,7 @@ export const COURSES: Course[] = [
           'Facilitated Design Thinking Breakouts & Mentor Reviews',
           'Assessment on all 5 module submissions + Capstone plan',
           'Official Associate Tier Credential upon completion',
-          'Physical Sandton Hub attendance OR 4K Live Interactive Stream'
+          'In-person seat or live online attendance'
         ]
       },
       {
@@ -144,15 +138,15 @@ export const COURSES: Course[] = [
           '1-on-1 Project Diagnostic & Strategy Review with Duduzile Ntuli',
           'Dedicated Stakeholder Roadmap Review for your venture',
           'Fast-Track Evaluation for Tier 2 Practitioner Pathway',
-          'VIP Networking Dinner with Municipal & ESG Directors'
+          'Extended Practitioner Networking Session'
         ]
       }
     ],
     agenda: [
       {
         time: '08:30 – 09:15',
-        title: 'Registration, Coffee & Cohort Onboarding',
-        description: 'Check-in with digital QR ticket, barista coffee, and distribution of the printed ZWL Equation Practitioner Handbook.'
+        title: 'Registration & Cohort Onboarding',
+        description: 'Check-in with digital QR ticket, refreshments, and distribution of the ZWL Equation Practitioner Handbook.'
       },
       {
         time: '09:15 – 10:45',
@@ -168,8 +162,8 @@ export const COURSES: Course[] = [
       },
       {
         time: '13:00 – 14:00',
-        title: 'Networking Lunch & Practitioners Circle',
-        description: 'Artisan lunch with sustainability consultants, municipal delegates, and circular entrepreneurs.'
+        title: 'Networking Break & Practitioners Circle',
+        description: 'Refreshments and peer exchange with sustainability consultants, municipal delegates, and circular entrepreneurs.'
       },
       {
         time: '14:00 – 15:30',
@@ -179,7 +173,7 @@ export const COURSES: Course[] = [
       },
       {
         time: '15:45 – 17:00',
-        title: 'Module 5: 4-Phase Roadmap Sequencing & Capstone Defense',
+        title: 'Module 5: 4-Phase Roadmap Sequencing & Capstone Review',
         speakerName: 'Duduzile Ntuli',
         description: 'Sequencing Stakeholder Alignment → Training → Pilot → Scale. Capstone integration and Associate certification guidelines.'
       }
@@ -197,28 +191,7 @@ export const COURSES: Course[] = [
       'No engineering degree required — focus is on change management, stakeholder design, and operational governance.'
     ],
     modules: ZWL_INDIVIDUAL_MODULES,
-    reviews: [
-      {
-        id: 'rev-zwl-1',
-        authorName: 'Sipho Khumalo',
-        authorRole: 'Senior Waste Management Officer, City of Ekurhuleni',
-        authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-        rating: 5,
-        date: '12 August 2026',
-        comment: 'The ZWL Equation completely reframed how we approach waste tenders. We previously spent millions on smart compactor bins that sat idle because informal reclaimers were excluded. Module 2 and 3 saved our new regional transfer station.',
-        verifiedLearner: true
-      },
-      {
-        id: 'rev-zwl-2',
-        authorName: 'Anika Botha',
-        authorRole: 'Circular Economy Consultant & ESG Auditor',
-        authorAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
-        rating: 5,
-        date: '04 September 2026',
-        comment: 'Citing the AGSA 97% non-compliance and CSIR 90% landfill rate in our corporate pitch (Module 4) unlocked immediate executive buy-in. Change management as risk mitigation is now our standard consulting framework.',
-        verifiedLearner: true
-      }
-    ]
+    reviews: []
   },
   {
     id: 'course-zwl-municipalities',
@@ -291,17 +264,13 @@ export const COURSES: Course[] = [
       }
     ],
     price: 3450,
-    originalPrice: 4800,
-    rating: 4.99,
-    reviewCount: 184,
-    learnersCount: 920,
     coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
     badge: 'PRACTITIONER TIER',
-    venue: 'Johannesburg Civic Centre / Online Reading Portal & Interactive LMS',
-    address: '158 Civic Boulevard, Braamfontein, Johannesburg, 2001',
+    venue: 'Johannesburg (venue to be confirmed) / Online',
+    address: 'Johannesburg (venue to be confirmed)',
     locationCity: 'Johannesburg',
-    date: '14 November 2026',
-    isoDate: '2026-11-14',
+    date: '16 March 2027',
+    isoDate: '2027-03-16',
     time: '09:00 – 16:30 SAST',
     onlineAccessIncluded: true,
     supportedFormats: ['reading'],
@@ -316,7 +285,7 @@ export const COURSES: Course[] = [
           'All 5 Municipal Framework Templates (Policy, SOPs, Roadmap, Risk Diagnostic)',
           'Full Digital LMS Vault with Municipal Guides & Case Studies',
           'Purchase price credited toward Practitioner Tier enrolment',
-          'Official Verifiable CPD Municipal Transformation Certificate'
+          'Binpack Certificate of Completion (Practitioner Tier)'
         ]
       },
       {
@@ -330,7 +299,7 @@ export const COURSES: Course[] = [
           'Facilitated IDP/MTREF Municipal Budget & SOP Review Labs',
           'Assessment on all 5 module submissions + Capstone Transformation Plan',
           'Official Practitioner Tier Credential upon completion',
-          'Physical Civic Centre Attendance OR 4K Live Interactive Stream'
+          'In-person seat or live online attendance'
         ]
       },
       {
@@ -343,16 +312,15 @@ export const COURSES: Course[] = [
           'Everything in Practitioner Tier for 3 Delegates',
           'Dedicated On-Site Implementation Workshop with Duduzile Ntuli',
           'Customized Ward-Level Reclaimer Integration Review',
-          'VIP Municipal Council Compliance Briefing',
-          'Priority Accreditation in the ZWL National Municipal Directory'
+          'Municipal Council Compliance Briefing'
         ]
       }
     ],
     agenda: [
       {
         time: '08:30 – 09:15',
-        title: 'Municipal Registration & Mayoral Opening',
-        description: 'Check-in with digital QR ticket, official ZWL municipal practitioner handbook handover, and breakfast briefing.'
+        title: 'Municipal Registration & Cohort Opening',
+        description: 'Check-in with digital QR ticket, ZWL municipal practitioner handbook handover, and morning briefing.'
       },
       {
         time: '09:15 – 10:45',
@@ -368,8 +336,8 @@ export const COURSES: Course[] = [
       },
       {
         time: '13:00 – 14:00',
-        title: 'Networking Lunch & Municipal Innovation Exchange',
-        description: 'Buffet lunch and peer discussions on inter-departmental collaboration (Waste, Finance, Fleet, LED).'
+        title: 'Networking Break & Municipal Innovation Exchange',
+        description: 'Refreshments and peer discussions on inter-departmental collaboration (Waste, Finance, Fleet, LED).'
       },
       {
         time: '14:00 – 15:15',
@@ -391,8 +359,8 @@ export const COURSES: Course[] = [
         answer: 'Waste management officials, department heads, IDP and transformation area leads, technical services managers, and supervisors responsible for implementing new systems, technologies, or service delivery models in South African local government.'
       },
       {
-        question: 'Can our municipality claim CPD points or credit this toward council training?',
-        answer: 'Yes. The ZWL Practitioner Programme is aligned with verifiable professional development standards in municipal governance and circular economy transition.'
+        question: 'Is this programme accredited?',
+        answer: 'Not yet. Participants receive a Binpack ZWL Certificate of Completion. We are working towards formal accreditation and will update this page once it is confirmed.'
       },
       {
         question: 'If we buy the standalone Municipal Toolkit first, can we upgrade later?',
@@ -422,28 +390,7 @@ export const COURSES: Course[] = [
       'No engineering degree required — focus is on municipal change management, stakeholder design, and operational governance.'
     ],
     modules: ZWL_MUNICIPAL_MODULES,
-    reviews: [
-      {
-        id: 'rev-zwl-muni-1',
-        authorName: 'Kgothatso Mokoena',
-        authorRole: 'Director of Waste & Environmental Services, Gauteng Municipality',
-        authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-        rating: 5,
-        date: '18 August 2026',
-        comment: 'The focus on IDP/MTREF alignment (Module 4) enabled us to secure R12.8M for our ward-level circular hub. For the first time, our CFO understood why people and SOPs had to come before buying new trucks.',
-        verifiedLearner: true
-      },
-      {
-        id: 'rev-zwl-muni-2',
-        authorName: 'Naledi Dlamini',
-        authorRole: 'Transformation Lead, Municipal Infrastructure Support',
-        authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
-        rating: 5,
-        date: '02 September 2026',
-        comment: 'The Co-operative Onboarding SOP (Module 3) resolved a two-year standoff with local reclaimers in Ward 14. We now have a formal partnership that diverted 180 tons in its first quarter.',
-        verifiedLearner: true
-      }
-    ]
+    reviews: []
   }
 ];
 
@@ -453,28 +400,28 @@ export const EVENTS: TrainingEvent[] = [
     title: 'ZWL Associate Tier: Live Cohort Launch & Waste Transformation Workshop',
     slug: 'zwl-associate-cohort-launch-workshop',
     format: 'hybrid',
-    date: '23 October 2026',
-    isoDate: '2026-10-23',
+    date: '16 February 2027',
+    isoDate: '2027-02-16',
     time: '09:00 – 16:30 SAST',
     locationCity: 'Johannesburg',
-    venue: 'Binpack Circular Innovation Hub, Sandton / Hybrid 4K Live Portal',
-    address: '160 Rivonia Road, Sandton, Johannesburg, 2196',
+    venue: 'Johannesburg (venue to be confirmed) / Live online session',
+    address: 'Johannesburg (venue to be confirmed)',
     coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-    shortDescription: 'Official live cohort launch for the ZWL for Individuals programme. Join circular economy practitioners, municipal consultants, and sustainability leaders in Sandton or via live hybrid portal.',
-    description: 'The official live cohort launch and practical design workshop for the Zero Waste To Landfill (ZWL) Practitioner Programme (Associate Tier). Led by Duduzile Ntuli, this intensive workshop walks attendees through real-time application of the ZWL Equation: People + Process + Technology = Zero Waste To Landfill.\n\nParticipants will conduct live personal readiness diagnostics, build stakeholder empathy maps with peer groups, draft accountable SOP clauses, and structure their 4-phase project roadmap. Includes complete digital toolkit, bound handbook, artisan lunch, and official Associate credential evaluation.',
+    shortDescription: 'Official live cohort launch for the ZWL for Individuals programme. Join circular economy practitioners, municipal consultants, and sustainability leaders in Johannesburg or via live online session.',
+    description: 'The official live cohort launch and practical design workshop for the Zero Waste To Landfill (ZWL) Practitioner Programme (Associate Tier). Led by Duduzile Ntuli, this intensive workshop walks attendees through real-time application of the ZWL Equation: People + Process + Technology = Zero Waste To Landfill.\n\nParticipants will conduct live personal readiness diagnostics, build stakeholder empathy maps with peer groups, draft accountable SOP clauses, and structure their 4-phase project roadmap. Includes complete digital toolkit, workbook materials, refreshments, and Associate credential evaluation.',
     instructor: INSTRUCTORS[0],
     onlineAccessIncluded: true,
     outcomes: [
       'Live facilitated execution of the 5 ZWL Equation toolkit items',
       'Direct feedback on your project risk list from Duduzile Ntuli',
       'Peer breakout sessions mapping reclaimer, municipal, and corporate stakeholders',
-      'Accreditation prep review for the Associate Tier of the ZWL Certification Pathway'
+      'Certification prep review for the Associate Tier of the ZWL Certification Pathway'
     ],
     agenda: [
       {
         time: '08:30 - 09:15',
-        title: 'Registration, Artisan Coffee & Delegate Check-In',
-        description: 'Physical badge pickup at Sandton Hub with QR pass, barista coffee, and distribution of printed ZWL Handbook.'
+        title: 'Registration & Delegate Check-In',
+        description: 'Delegate check-in in Johannesburg with QR pass, refreshments, and distribution of the ZWL Handbook.'
       },
       {
         time: '09:15 - 10:45',
@@ -490,8 +437,8 @@ export const EVENTS: TrainingEvent[] = [
       },
       {
         time: '13:00 - 14:00',
-        title: 'Networking Lunch & Circular Founders Roundtable',
-        description: 'Catered gourmet lunch and networking between sustainability consultants and circular enterprise leaders.'
+        title: 'Networking Break & Circular Founders Roundtable',
+        description: 'Workshop refreshments and networking between sustainability consultants and circular enterprise leaders.'
       },
       {
         time: '14:00 - 15:30',
@@ -501,9 +448,9 @@ export const EVENTS: TrainingEvent[] = [
       },
       {
         time: '15:45 - 16:30',
-        title: '4-Phase Roadmap Sequencing & Capstone Defense Briefing',
+        title: '4-Phase Roadmap Sequencing & Capstone Briefing',
         speakerName: 'Duduzile Ntuli',
-        description: 'Submission guidelines for Associate Tier accreditation and next steps for Tier 2 Practitioner pathway.'
+        description: 'Submission guidelines for Associate Tier certification and next steps for Tier 2 Practitioner pathway.'
       }
     ],
     ticketTypes: [
@@ -511,12 +458,12 @@ export const EVENTS: TrainingEvent[] = [
         id: 'tkt-event-zwl-std',
         name: 'STANDARD HYBRID / PHYSICAL PASS',
         price: 1850,
-        description: 'Full workshop day pass in Sandton or 4K live stream, artisan lunch, digital toolkit download, and Associate assessment submission.',
+        description: 'Full workshop day pass in Johannesburg or live online session, digital toolkit download, and Associate assessment submission.',
         availableTickets: 30,
         perks: [
-          'In-Person Sandton Seat OR 4K Live Stream',
+          'In-person seat or live online attendance',
           'Complete 5-Item ZWL Toolkit & Templates',
-          'Artisan Lunch & Networking Coffee Breaks',
+          'Workshop materials and refreshments',
           'Official Associate Tier Assessment Entry'
         ]
       },
@@ -524,20 +471,20 @@ export const EVENTS: TrainingEvent[] = [
         id: 'tkt-event-zwl-vip',
         name: 'EXECUTIVE PRACTITIONER PASS',
         price: 3200,
-        description: 'Includes front-row seating, private 1-on-1 Transformation Plan Audit with Duduzile Ntuli, and fast-track Tier 2 evaluation.',
+        description: 'Includes priority seating, private 1-on-1 Transformation Plan Audit with Duduzile Ntuli, and fast-track Tier 2 evaluation.',
         availableTickets: 8,
         perks: [
-          'Front-Row Priority Seating',
+          'Priority Seating',
           '1-on-1 Transformation Plan Advisory with Duduzile Ntuli',
           'Fast-Track Evaluation for Tier 2 Practitioner Pathway',
-          'VIP Networking Reception with Municipal Leaders'
+          'Extended Practitioner Networking Session'
         ]
       }
     ],
     faq: [
       {
         question: 'What is the format of the workshop?',
-        answer: 'It is a hybrid event. You can attend physically at the Binpack Circular Innovation Hub in Sandton, Johannesburg, or join via our interactive 4K online portal.'
+        answer: 'It is a hybrid event. You can attend in person in Johannesburg (venue to be confirmed) or join via our live online session.'
       },
       {
         question: 'Does this workshop include the full Course 1 certification?',
@@ -620,8 +567,8 @@ export const BADGES: BadgeAchievement[] = [
   },
   {
     id: 'badge-expert',
-    title: 'ASSOCIATE TIER ACCREDITED',
-    description: 'Submit your Capstone Transformation Plan and achieve verified Associate certification.',
+    title: 'ASSOCIATE TIER COMPLETE',
+    description: 'Submit your Capstone Transformation Plan to earn your Associate Tier Certificate of Completion.',
     icon: 'Award',
     isUnlocked: false,
     category: 'completion'
@@ -629,7 +576,7 @@ export const BADGES: BadgeAchievement[] = [
   {
     id: 'badge-event-goer',
     title: 'WORKSHOP DELEGATE',
-    description: 'Attend a live Binpack ZWL Workshop or cohort masterclass session.',
+    description: 'Attend a live Binpack ZWL Workshop or cohort training session.',
     icon: 'Ticket',
     isUnlocked: false,
     category: 'learning'

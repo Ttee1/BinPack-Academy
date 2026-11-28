@@ -117,8 +117,8 @@ export const Navbar: React.FC = () => {
 
   const academyNavLinks = [
     { label: 'Academy Overview', view: 'academy' },
-    { label: 'Certified Courses', view: 'courses' },
-    { label: 'Events & Summits', view: 'events' },
+    { label: 'Courses', view: 'courses' },
+    { label: 'Events & Workshops', view: 'events' },
     ...(isAuthenticated
       ? [
           { label: 'My Learning', view: 'dashboard' },
@@ -679,7 +679,7 @@ export const Navbar: React.FC = () => {
                   activeView === 'courses' ? 'bg-[#229938] text-white shadow-2xs' : 'text-slate-700 hover:bg-emerald-100/60'
                 }`}
               >
-                All Courses (12+)
+                All Courses
               </button>
               <button
                 onClick={() => setActiveView('events')}
@@ -687,7 +687,7 @@ export const Navbar: React.FC = () => {
                   activeView === 'events' ? 'bg-[#229938] text-white shadow-2xs' : 'text-slate-700 hover:bg-emerald-100/60'
                 }`}
               >
-                Field Workshops & Summits
+                Field Workshops
               </button>
               {isAuthenticated && (
                 <button

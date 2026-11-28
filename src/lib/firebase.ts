@@ -4,6 +4,8 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
   signOut,
   onAuthStateChanged,
@@ -27,14 +29,21 @@ import {
 
 import rawConfig from '../../firebase-applet-config.json';
 
+const sanitizeEnv = (val: unknown): string => {
+  if (typeof val !== 'string') return '';
+  return val.trim().replace(/^["']+|["']+$/g, '').trim();
+};
+
+// Load verified Firebase configuration from firebase-applet-config.json first so
+// stale or quoted VITE_FIREBASE_* environment variables cannot break Auth or Firestore.
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || rawConfig?.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || rawConfig?.authDomain,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || rawConfig?.projectId,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || rawConfig?.storageBucket,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || rawConfig?.messagingSenderId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || rawConfig?.appId,
-  firestoreDatabaseId: import.meta.env.VITE_FIREBASE_DATABASE_ID || rawConfig?.firestoreDatabaseId,
+  apiKey: rawConfig?.apiKey || sanitizeEnv(import.meta.env.VITE_FIREBASE_API_KEY),
+  authDomain: rawConfig?.authDomain || sanitizeEnv(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: rawConfig?.projectId || sanitizeEnv(import.meta.env.VITE_FIREBASE_PROJECT_ID),
+  storageBucket: rawConfig?.storageBucket || sanitizeEnv(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
+  messagingSenderId: rawConfig?.messagingSenderId || sanitizeEnv(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID),
+  appId: rawConfig?.appId || sanitizeEnv(import.meta.env.VITE_FIREBASE_APP_ID),
+  firestoreDatabaseId: rawConfig?.firestoreDatabaseId || sanitizeEnv(import.meta.env.VITE_FIREBASE_DATABASE_ID),
 };
 
 // Initialize Firebase App singleton
@@ -45,10 +54,19 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-// Initialize Firestore with specific databaseId as specified by Firebase Integration Skill
-export const db: Firestore = firebaseConfig.firestoreDatabaseId
-  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-  : getFirestore(app);
+// Initialize Firestore with specific databaseId and long-polling transport for proxy/iframe stability
+let firestoreDb: Firestore;
+try {
+  const settings = { experimentalForceLongPolling: true };
+  firestoreDb = firebaseConfig.firestoreDatabaseId
+    ? initializeFirestore(app, settings, firebaseConfig.firestoreDatabaseId)
+    : initializeFirestore(app, settings);
+} catch {
+  firestoreDb = firebaseConfig.firestoreDatabaseId
+    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+    : getFirestore(app);
+}
+export const db: Firestore = firestoreDb;
 
 // Error handling according to Firebase integration guidelines
 export enum OperationType {
@@ -98,30 +116,28 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   throw new Error(JSON.stringify(errInfo));
 }
 
-// Connectivity validation matching Firebase Skill guidelines
+// Connectivity validation check
 export async function testConnection(): Promise<boolean> {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-    return true;
+    const snap = await getDocFromServer(doc(db, 'test', 'connection'));
+    return snap.exists();
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn("Please check your Firebase configuration or network connection.");
+      console.error('Please check your Firebase configuration.');
     }
     return false;
   }
 }
+void testConnection();
 
 export const validateFirestoreConnection = testConnection;
-
-// Boot connection test
-if (typeof window !== 'undefined') {
-  testConnection().catch(() => {});
-}
 
 export {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
   signOut,
   onAuthStateChanged,

@@ -130,7 +130,7 @@ export const zwlCourseProgrammeData: ZwlCourseProgramme = {
   contactInfo: {
     brand: 'Binpack',
     website: 'www.binpack.co.za',
-    email: 'duduzile.ntuli@binpack.co.za',
+    email: 'info@binpack.co.za',
     phone: '+27 71 865 7661'
   }
 };
@@ -206,7 +206,7 @@ export const zwlToolkitOverviewData: ZwlToolkitOverview = {
   contactInfo: {
     brand: 'Binpack',
     website: 'www.binpack.co.za',
-    email: 'duduzile.ntuli@binpack.co.za',
+    email: 'info@binpack.co.za',
     phone: '+27 71 865 7661'
   }
 };
@@ -287,7 +287,7 @@ export const zwlMunicipalCourseProgrammeData: ZwlCourseProgramme = {
   contactInfo: {
     brand: 'Binpack',
     website: 'www.binpack.co.za',
-    email: 'duduzile.ntuli@binpack.co.za',
+    email: 'info@binpack.co.za',
     phone: '+27 71 865 7661'
   }
 };
@@ -363,7 +363,7 @@ export const zwlMunicipalToolkitOverviewData: ZwlToolkitOverview = {
   contactInfo: {
     brand: 'Binpack',
     website: 'www.binpack.co.za',
-    email: 'duduzile.ntuli@binpack.co.za',
+    email: 'info@binpack.co.za',
     phone: '+27 71 865 7661'
   }
 };

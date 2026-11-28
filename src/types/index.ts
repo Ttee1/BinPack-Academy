@@ -17,8 +17,8 @@ export interface Instructor {
   company?: string;
   avatar: string;
   bio: string;
-  rating: number;
-  studentsCount: number;
+  rating?: number;
+  studentsCount?: number;
   coursesCount: number;
   socials?: {
     linkedin?: string;
@@ -210,11 +210,11 @@ export interface Course {
   programmeStructure?: { moduleNumber: number; title: string; focus: string; duration: string }[];
   price: number; // in ZAR (R)
   originalPrice?: number;
-  rating: number;
-  reviewCount: number;
-  learnersCount: number;
+  rating?: number;
+  reviewCount?: number;
+  learnersCount?: number;
   coverImage: string;
-  badge?: 'BEST SELLER' | 'NEW' | 'POPULAR' | 'LIMITED' | 'CORE ACCREDITATION' | 'PRACTITIONER TIER';
+  badge?: 'BEST SELLER' | 'NEW' | 'POPULAR' | 'LIMITED' | 'ASSOCIATE TIER' | 'PRACTITIONER TIER';
   outcomes: string[];
   prerequisites?: string[];
   instructor: Instructor;

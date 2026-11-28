@@ -23,7 +23,8 @@ export const EventDetailPage: React.FC = () => {
     selectedEventId,
     setActiveView,
     addToCart,
-    showToast
+    showToast,
+    tickets
   } = useApp();
 
   const event = events.find((e) => e.id === selectedEventId) || events[0];
@@ -182,6 +183,10 @@ export const EventDetailPage: React.FC = () => {
                 <div className="mt-4 space-y-3">
                   {event.ticketTypes.map((tier) => {
                     const isSelected = selectedTicketId === tier.id;
+                    const tierBooked = (tickets || []).filter(
+                      (t) => t.eventId === event.id && t.status !== 'CANCELLED' && t.ticketTypeId === tier.id
+                    ).length;
+                    const remainingTickets = Math.max(0, (tier.availableTickets || 0) - tierBooked);
                     return (
                       <div
                         key={tier.id}
@@ -198,7 +203,7 @@ export const EventDetailPage: React.FC = () => {
                               {tier.name} TICKET
                             </span>
                             <span className="text-[10px] text-slate-500 block mt-0.5">
-                              {tier.availableTickets} tickets remaining
+                              {remainingTickets} tickets remaining
                             </span>
                           </div>
                           <span className="text-base font-black text-slate-900">

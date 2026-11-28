@@ -482,7 +482,7 @@ export const ZWL_INDIVIDUAL_MODULES: Module[] = [
             },
             {
               heading: '3. The Architecture of the One-Page Motivation',
-              body: 'Keep your motivation to a single, tightly argued page with 4 distinct sections:\n\n1. PROBLEM: A specific, bounded operational friction (e.g. "Contamination rates at the Northern Transfer Station stand at 42%, causing off-takers to reject 120 tons of recyclables monthly").\n2. EVIDENCE: A named, verifiable external source (e.g. NWMS 2026 statutory diversion requirements, AGSA audit warnings).\n3. APPROACH: How you sequence People + Process before technology (e.g. stakeholder alignment with informal reclaimers, drafting explicit SOPs, followed by a 90-day pilot).\n4. THE ASK: A precise, actionable request (e.g. "Approval of R350,000 operational budget and formal signing of the reclaimer SLA by 30 October 2026").'
+              body: 'Keep your motivation to a single, tightly argued page with 4 distinct sections:\n\n1. PROBLEM: A specific, bounded operational friction (e.g. "Contamination rates at the Northern Transfer Station stand at 42%, causing off-takers to reject 120 tons of recyclables monthly").\n2. EVIDENCE: A named, verifiable external source (e.g. NWMS 2026 statutory diversion requirements, AGSA audit warnings).\n3. APPROACH: How you sequence People + Process before technology (e.g. stakeholder alignment with informal reclaimers, drafting explicit SOPs, followed by a 90-day pilot).\n4. THE ASK: A precise, actionable request (e.g. "Approval of R350,000 operational budget and formal signing of the reclaimer SLA by 30 April 2027").'
             },
             {
               heading: '4. Clarity of The Ask',
@@ -630,7 +630,7 @@ export const ZWL_INDIVIDUAL_MODULES: Module[] = [
             },
             {
               heading: '4. Associate Tier Certification Pathway',
-              body: 'The Associate Tier credential evaluates your ability to synthesize all five modules into an integrated, real-world portfolio:\n\n1. Module 1 Deliverable: Personal Readiness Diagnostic with Written Risk List.\n2. Module 2 Deliverable: Completed Stakeholder & Empathy Mapping Template.\n3. Module 3 Deliverable: Drafted Policy or SOP Recommendation with Named Accountability.\n4. Module 4 Deliverable: One-Page Motivation (Problem, Evidence, Approach, Ask).\n5. Module 5 Capstone: One-Page Capstone Transformation Plan integrating all deliverables across the 4 phases.\n\nToolkit purchase price is credited toward enrolment in the Associate tier of the ZWL Certification pathway. Contact duduzile.ntuli@binpack.co.za to submit your portfolio.'
+              body: 'The Associate Tier credential evaluates your ability to synthesize all five modules into an integrated, real-world portfolio:\n\n1. Module 1 Deliverable: Personal Readiness Diagnostic with Written Risk List.\n2. Module 2 Deliverable: Completed Stakeholder & Empathy Mapping Template.\n3. Module 3 Deliverable: Drafted Policy or SOP Recommendation with Named Accountability.\n4. Module 4 Deliverable: One-Page Motivation (Problem, Evidence, Approach, Ask).\n5. Module 5 Capstone: One-Page Capstone Transformation Plan integrating all deliverables across the 4 phases.\n\nToolkit purchase price is credited toward enrolment in the Associate tier of the ZWL Certification pathway. Contact info@binpack.co.za to submit your portfolio.'
             }
           ]
         }
@@ -718,7 +718,7 @@ export const ZWL_INDIVIDUAL_MODULES: Module[] = [
                 'They must take a four-year university engineering degree first.'
               ],
               correctAnswerIndex: 0,
-              explanation: 'As stated in Toolkit Item 5: "Toolkit purchase price is credited toward enrolment in the Associate tier of the ZWL Certification pathway. Contact duduzile.ntuli@binpack.co.za to enrol."'
+              explanation: 'As stated in Toolkit Item 5: "Toolkit purchase price is credited toward enrolment in the Associate tier of the ZWL Certification pathway. Contact info@binpack.co.za to enrol."'
             }
           ]
         }
@@ -1004,7 +1004,7 @@ export const ZWL_MUNICIPAL_MODULES: Module[] = [
         summaryText: 'Draft an enforceable municipal operating procedure governing partnership with green SMMEs and informal reclaimers.',
         exerciseContent: {
           objective: 'Customize the SOP template for your municipality, defining roles, daily weighbridge protocols, and dispute resolution channels.',
-          instructions: 'Work through the 5 sections of Toolkit Item 3. Define the criteria for co-operative accreditation, safety gear, and payment mechanisms.',
+          instructions: 'Work through the 5 sections of Toolkit Item 3. Define the criteria for co-operative onboarding, safety gear, and payment mechanisms.',
           deliverablePrompt: 'Submit your completed Partner Onboarding SOP and operational workflow diagram.',
           templateFileName: 'Toolkit_Item_3_SOP_Partner_Onboarding.docx',
           templateFileSize: '420 KB Word'
@@ -1216,10 +1216,10 @@ export const ZWL_MUNICIPAL_MODULES: Module[] = [
                 'ZWL Practitioner Tier Certification in Municipal Waste Transformation',
                 'Standard Commercial Driver Certificate',
                 'General High School Diploma',
-                'Unaccredited Attendance Note'
+                'Attendance Note Only'
               ],
               correctAnswerIndex: 0,
-              explanation: 'The course awards the official ZWL Practitioner Tier Certification accredited through the Binpack Zero Waste To Landfill Academy.'
+              explanation: 'The course awards the official ZWL Practitioner Tier Certification awarded by Binpack.'
             }
           ]
         }

@@ -51,7 +51,7 @@ export const ProfileRequiredGate: React.FC<ProfileRequiredGateProps> = ({ target
       case 'event-detail':
       case 'checkout':
       case 'my-events':
-        return 'Purchasing summit passes, reserving workshop tickets, and generating verifiable digital QR passes requires an active learner profile so your admission can be registered.';
+        return 'Reserving workshop tickets and generating verifiable digital QR passes requires an active learner profile so your admission can be registered.';
       default:
         return 'Only the programme overview is accessible to guests without a profile. Set up your profile in 30 seconds to unlock complete course materials, LMS tools, and event tickets.';
     }
@@ -90,11 +90,11 @@ export const ProfileRequiredGate: React.FC<ProfileRequiredGateProps> = ({ target
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
             <div className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#229938] shrink-0 mt-0.5" />
-              <span>Full 5-module accredited course curriculum & lesson guides</span>
+              <span>Full 5-module course curriculum & lesson guides</span>
             </div>
             <div className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#229938] shrink-0 mt-0.5" />
-              <span>Purchase live summit & masterclass tickets</span>
+              <span>Purchase live workshop tickets</span>
             </div>
             <div className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#229938] shrink-0 mt-0.5" />

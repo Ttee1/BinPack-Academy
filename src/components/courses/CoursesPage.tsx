@@ -12,7 +12,7 @@ export const CoursesPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
   const [selectedDuration, setSelectedDuration] = useState<string>('All');
-  const [sortBy, setSortBy] = useState<string>('popular');
+  const [sortBy, setSortBy] = useState<string>('featured');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const categories = [
@@ -69,8 +69,6 @@ export const CoursesPage: React.FC = () => {
         return true;
       })
       .sort((a, b) => {
-        if (sortBy === 'popular') return b.learnersCount - a.learnersCount;
-        if (sortBy === 'rating') return b.rating - a.rating;
         if (sortBy === 'price-low') return a.price - b.price;
         if (sortBy === 'price-high') return b.price - a.price;
         if (sortBy === 'newest') return (b.badge === 'NEW' ? 1 : 0) - (a.badge === 'NEW' ? 1 : 0);
@@ -108,7 +106,7 @@ export const CoursesPage: React.FC = () => {
               TRAINING MARKETPLACE
             </h1>
             <p className="text-xs sm:text-sm text-slate-200/90 mt-2 max-w-2xl leading-relaxed">
-              Explore world-class practical masterclasses across circular economy, Binpack logistics, ESG auditing, and waste transformation. Every course includes hands-on interactive assessments and verifiable credentials.
+              Explore practical workshops and training programmes across circular economy, Binpack logistics, ESG auditing, and waste transformation. Every course includes hands-on assessments and a Certificate of Completion.
             </p>
           </div>
         </div>
@@ -155,9 +153,8 @@ export const CoursesPage: React.FC = () => {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:outline-none shadow-sm"
               >
-                <option value="popular">Most Popular</option>
+                <option value="featured">Featured</option>
                 <option value="newest">Newest</option>
-                <option value="rating">Highest Rated</option>
                 <option value="price-low">Price Low → High</option>
                 <option value="price-high">Price High → Low</option>
               </select>
@@ -295,7 +292,7 @@ export const CoursesPage: React.FC = () => {
                 </div>
                 <h3 className="text-base font-bold text-slate-900">No courses match your criteria</h3>
                 <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
-                  Try clearing some filters or searching for another keyword like "marketing", "leadership" or "technology".
+                  Try clearing some filters or searching for another keyword like "circular economy", "municipal", or "Zero Waste".
                 </p>
                 <button
                   onClick={resetFilters}

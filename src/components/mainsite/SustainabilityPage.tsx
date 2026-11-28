@@ -58,10 +58,12 @@ export const SustainabilityPage: React.FC = () => {
       <section className="relative py-20 sm:py-28 bg-slate-950 overflow-hidden border-b border-black/20">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://hvtijepfqdowhvignrum.supabase.co/storage/v1/object/public/Binpack%20images/anotherbanner.jpg"
+            src="/assets/sustainability/adopt_community.jpg"
             alt="Binpack Sustainability and Circular Economy Impact"
             className="h-full w-full object-cover object-center"
-            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/hero_banner.jpg';
+            }}
           />
           {/* Subtle multi-layer overlay for crisp text contrast while keeping image visible */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/25 lg:to-slate-950/15" />
@@ -95,7 +97,7 @@ export const SustainabilityPage: React.FC = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-emerald-700/60">
                   <div>
                     <p className="text-2xl font-black text-[#FFD100]">400+</p>
-                    <p className="text-xs text-emerald-200">Tons Diverted</p>
+                    <p className="text-xs text-emerald-200">Tonnes Diverted</p>
                   </div>
                   <div>
                     <p className="text-2xl font-black text-[#009FE3]">18+</p>
@@ -157,7 +159,7 @@ export const SustainabilityPage: React.FC = () => {
                     Want to learn how to implement zero-waste programs in your community or company?
                   </h3>
                   <p className="text-sm text-slate-200/95 max-w-2xl leading-relaxed">
-                    Binpack Academy offers self-paced toolkits, video masterclasses, and certified blueprints designed for community champions, municipal officers, and ESG sustainability managers.
+                    Binpack Academy offers self-paced toolkits, video modules, and practical blueprints designed for community champions, municipal officers, and ESG sustainability managers.
                   </p>
                 </div>
                 <button

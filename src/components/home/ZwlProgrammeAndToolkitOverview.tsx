@@ -63,19 +63,23 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
   };
 
   const handleDownloadSyllabus = () => {
-    if (matchedCourse) {
-      downloadCourseGuidePdf(matchedCourse);
-      showToast('Syllabus Downloaded', `${currentCourseData.title} course syllabus PDF downloaded successfully.`, 'success');
-    }
+    requireAuthForAction(() => {
+      if (matchedCourse) {
+        downloadCourseGuidePdf(matchedCourse);
+        showToast('Syllabus Downloaded', `${currentCourseData.title} course syllabus PDF downloaded successfully.`, 'success');
+      }
+    }, `Create a profile or log in to download the syllabus PDF for ${currentCourseData.title}.`);
   };
 
   const handleDownloadToolkitExcerpt = () => {
-    if (isMunicipal) {
-      downloadMunicipalToolkitGuidePdf();
-    } else {
-      downloadToolkitGuidePdf();
-    }
-    showToast('Toolkit Guide Downloaded', `${currentToolkitData.title} overview guide downloaded.`, 'success');
+    requireAuthForAction(() => {
+      if (isMunicipal) {
+        downloadMunicipalToolkitGuidePdf();
+      } else {
+        downloadToolkitGuidePdf();
+      }
+      showToast('Toolkit Guide Downloaded', `${currentToolkitData.title} overview guide downloaded.`, 'success');
+    }, `Create a profile or log in to download the ${currentToolkitData.title} overview guide.`);
   };
 
   return (
@@ -86,7 +90,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#187935]" />
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
-              Select Accreditation Track & Target Focus
+              Select Your Certification Track
             </h3>
           </div>
           <span className="text-[11px] font-semibold text-slate-500 hidden sm:inline">

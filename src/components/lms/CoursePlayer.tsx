@@ -191,7 +191,7 @@ export const CoursePlayer: React.FC = () => {
             Profile & Login Required
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-            To access <span className="font-semibold text-white">{course?.title || 'this course'}</span>, view interactive modules, record quiz scorecards, and earn your accredited certificate, please create a profile or log in.
+            To access <span className="font-semibold text-white">{course?.title || 'this course'}</span>, view interactive modules, record quiz scorecards, and earn your Certificate of Completion, please create a profile or log in.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-2.5 justify-center">

@@ -46,7 +46,7 @@ export const BinpackEPage: React.FC = () => {
                   onClick={() => setActiveView('courses')}
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
                 >
-                  Corporate ESG Masterclasses
+                  Corporate ESG Training
                 </button>
               </div>
             </div>

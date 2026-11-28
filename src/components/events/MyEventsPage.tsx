@@ -103,7 +103,7 @@ export const MyEventsPage: React.FC = () => {
             <Ticket className="mx-auto h-12 w-12 text-slate-400 mb-3" />
             <h3 className="text-base font-bold text-slate-900">No active event tickets</h3>
             <p className="text-xs text-slate-500 mt-1">
-              Browse our executive masterclasses and summits to reserve admission passes.
+              Browse our upcoming workshops to reserve admission passes.
             </p>
             <button
               onClick={() => setActiveView('events')}
@@ -229,7 +229,7 @@ export const MyEventsPage: React.FC = () => {
                         </span>
                         <h4 className="text-base font-black text-slate-900">Scan at Venue Entrance</h4>
                         <p className="text-xs text-slate-600 max-w-xs">
-                          Valid for 1 delegate entrance. Includes badge lanyard, summit materials, and networking luncheon.
+                          Valid for 1 delegate entrance. Includes workshop materials and refreshments.
                         </p>
                       </div>
 

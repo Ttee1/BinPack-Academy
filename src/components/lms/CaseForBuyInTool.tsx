@@ -29,7 +29,7 @@ export const CaseForBuyInTool: React.FC = () => {
     'Instead of purchasing another R4.2M static compactor, we sequence R450,000 across People and Process: (1) Reclaimer partnership agreement, (2) Frontline yard SOP with named accountability, and (3) A 90-day bounded pilot with weekly contamination reviews before capital spend.'
   );
   const [theAsk, setTheAsk] = useState(
-    'Approval of R450,000 operational budget for Phase 1 & 2 human change management, and executive sign-off on the reclaimer integration SLA by 15 November 2026.'
+    'Approval of R450,000 operational budget for Phase 1 & 2 human change management, and executive sign-off on the reclaimer integration SLA by 15 April 2027.'
   );
 
   const handleSave = () => {

@@ -50,8 +50,8 @@ export function downloadTicketPdf(ticket: UserTicket, courseOrEvent?: Course | {
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text('OFFICIAL EVENT ADMISSION & ACCREDITATION PASS', 15, 26);
-  doc.text('SECURE DIGITAL CREDENTIAL • ADMISSION TIER 1', 15, 33);
+  doc.text('OFFICIAL EVENT ADMISSION PASS', 15, 26);
+  doc.text('DIGITAL EVENT TICKET • ADMISSION TIER 1', 15, 33);
 
   // Ticket Status Pill
   doc.setFillColor(255, 255, 255);
@@ -61,69 +61,115 @@ export function downloadTicketPdf(ticket: UserTicket, courseOrEvent?: Course | {
   doc.setFontSize(11);
   doc.text('ADMIT ONE', 157, 22);
 
+  // Event Title & Layout Pre-calculation
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  const eventTitle = ticket.eventTitle || courseOrEvent?.title || 'ZWL Live Workshop';
+  const splitTitle = doc.splitTextToSize(eventTitle, 166);
+  const titleExtraY = Math.max(0, splitTitle.length - 1) * 7;
+
+  const col1Left = 22;
+  const col2Left = 110;
+  const col1Width = 80; // leaves 8mm clear gutter before col2Left
+  const col2Width = 78;
+  const gridStartY = 83 + titleExtraY;
+
+  const priceDisplay = ticket.price !== undefined
+    ? `R ${ticket.price}`
+    : ((ticket as any).pricePaid ? `R ${(ticket as any).pricePaid}` : 'Complimentary / Included');
+
+  const rows: Array<{
+    leftLabel: string;
+    leftValue: string;
+    rightLabel: string;
+    rightValue: string;
+  }> = [
+    {
+      leftLabel: 'Attendee Full Name',
+      leftValue: ticket.attendeeName || 'Registered Participant',
+      rightLabel: 'Ticket / Pass ID',
+      rightValue: ticket.ticketNumber || ticket.id || 'BNP-TCK-9482'
+    },
+    {
+      leftLabel: 'Date & Time',
+      leftValue: ticket.eventDate || 'Scheduled Cohort Date',
+      rightLabel: 'Admission Tier',
+      rightValue: ticket.ticketTypeName || (ticket as any).ticketTier || 'Full Delegate Pass'
+    },
+    {
+      leftLabel: 'Venue & Address',
+      leftValue: ticket.venue || 'Johannesburg',
+      rightLabel: 'City / Region',
+      rightValue: ticket.locationCity || 'Johannesburg'
+    },
+    {
+      leftLabel: 'Order Reference',
+      leftValue: (ticket as any).orderId || 'BNP-ORD-7721',
+      rightLabel: 'Price Paid',
+      rightValue: priceDisplay
+    }
+  ];
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  const measuredRows = rows.map((row) => {
+    const leftLines = doc.splitTextToSize(String(row.leftValue), col1Width);
+    const rightLines = doc.splitTextToSize(String(row.rightValue), col2Width);
+    const maxLines = Math.max(leftLines.length, rightLines.length, 1);
+    const rowHeight = 11 + maxLines * 5;
+    return { ...row, leftLines, rightLines, rowHeight };
+  });
+
+  const totalGridHeight = measuredRows.reduce((sum, r) => sum + r.rowHeight, 0);
+  const barcodeY = gridStartY + totalGridHeight + 2;
+  const cardHeight = Math.max(155, barcodeY + 32 + 9 - 48);
+
   // Main Card Area
   doc.setFillColor(250, 252, 250);
   doc.setDrawColor(220, 225, 220);
-  doc.roundedRect(15, 48, 180, 155, 4, 4, 'FD');
+  doc.roundedRect(15, 48, 180, cardHeight, 4, 4, 'FD');
 
   // Event Title
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
-  const eventTitle = ticket.eventTitle || courseOrEvent?.title || 'ZWL Masterclass & Workshop';
-  const splitTitle = doc.splitTextToSize(eventTitle, 170);
   doc.text(splitTitle, 22, 60);
 
   // Sub details
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(mutedText[0], mutedText[1], mutedText[2]);
-  doc.text('Official Continuous Professional Development (CPD) Cohort', 22, 68);
+  doc.text('ZWL Programme Cohort', 22, 68 + titleExtraY);
 
   // Divider line
   doc.setDrawColor(230, 235, 230);
   doc.setLineWidth(0.5);
-  doc.line(22, 73, 188, 73);
+  doc.line(22, 73 + titleExtraY, 188, 73 + titleExtraY);
 
   // 2-Column Info Grid
-  // Column 1
-  const col1Left = 22;
-  const col2Left = 110;
-  let curY = 83;
-
-  const addField = (label: string, value: string, x: number, y: number) => {
+  let curY = gridStartY;
+  const drawField = (label: string, lines: string[], x: number, y: number) => {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(green[0], green[1], green[2]);
     doc.text(label.toUpperCase(), x, y);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.5);
     doc.setTextColor(darkText[0], darkText[1], darkText[2]);
-    doc.text(value, x, y + 6);
+    doc.text(lines, x, y + 6);
   };
 
-  addField('Attendee Full Name', ticket.attendeeName || 'Registered Participant', col1Left, curY);
-  addField('Ticket / Pass ID', ticket.ticketNumber || ticket.id || 'BNP-TCK-9482', col2Left, curY);
-
-  curY += 16;
-  addField('Date & Time', ticket.eventDate || 'Scheduled Cohort Date', col1Left, curY);
-  addField('Admission Tier', ticket.ticketTypeName || (ticket as any).ticketTier || 'Full Delegate Pass', col2Left, curY);
-
-  curY += 16;
-  addField('Venue & Address', ticket.venue || 'Binpack Learning Pavilion', col1Left, curY);
-  addField('City / Region', ticket.locationCity || 'Sandton, Johannesburg', col2Left, curY);
-
-  curY += 16;
-  addField('Order Reference', (ticket as any).orderId || 'BNP-ORD-7721', col1Left, curY);
-  const priceDisplay = ticket.price !== undefined ? `R ${ticket.price}` : ((ticket as any).pricePaid ? `R ${(ticket as any).pricePaid}` : 'Complimentary / Included');
-  addField('Price Paid', priceDisplay, col2Left, curY);
+  measuredRows.forEach((row) => {
+    drawField(row.leftLabel, row.leftLines, col1Left, curY);
+    drawField(row.rightLabel, row.rightLines, col2Left, curY);
+    curY += row.rowHeight;
+  });
 
   // Barcode / QR Simulation Box
-  curY += 18;
   doc.setFillColor(240, 245, 240);
   doc.setDrawColor(200, 215, 200);
-  doc.roundedRect(col1Left, curY, 166, 32, 2, 2, 'FD');
+  doc.roundedRect(col1Left, barcodeY, 166, 32, 2, 2, 'FD');
 
   // Draw simulated barcode lines
   doc.setFillColor(30, 30, 30);
@@ -131,7 +177,7 @@ export function downloadTicketPdf(ticket: UserTicket, courseOrEvent?: Course | {
   const barWidths = [1, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 3, 2, 1, 2, 1, 3, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 2, 1, 3, 2];
   for (let i = 0; i < barWidths.length; i++) {
     const w = barWidths[i] * 0.9;
-    doc.rect(barX, curY + 6, w, 14, 'F');
+    doc.rect(barX, barcodeY + 6, w, 14, 'F');
     barX += w + 1.2;
   }
 
@@ -139,19 +185,20 @@ export function downloadTicketPdf(ticket: UserTicket, courseOrEvent?: Course | {
   doc.setFont('courier', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(50, 60, 70);
-  doc.text(`* ${ticket.ticketNumber || ticket.id} * VERIFIED CPD ADMISSION *`, col1Left + 10, curY + 26);
+  doc.text(`* ${ticket.ticketNumber || ticket.id} * ADMISSION TICKET *`, col1Left + 10, barcodeY + 26);
 
   // Instructions Box
+  const instructionsTop = Math.max(210, 48 + cardHeight + 7);
   doc.setFillColor(245, 248, 245);
-  doc.roundedRect(15, 210, 180, 52, 3, 3, 'F');
+  doc.roundedRect(15, instructionsTop, 180, 52, 3, 3, 'F');
   doc.setDrawColor(green[0], green[1], green[2]);
   doc.setLineWidth(0.8);
-  doc.line(15, 210, 15, 262); // left accent border
+  doc.line(15, instructionsTop, 15, instructionsTop + 52); // left accent border
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(darkGreen[0], darkGreen[1], darkGreen[2]);
-  doc.text('IMPORTANT ARRIVAL & CHECK-IN INSTRUCTIONS:', 22, 218);
+  doc.text('IMPORTANT ARRIVAL & CHECK-IN INSTRUCTIONS:', 22, instructionsTop + 8);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
@@ -159,21 +206,22 @@ export function downloadTicketPdf(ticket: UserTicket, courseOrEvent?: Course | {
   const instructions = [
     '1. Present this PDF on your mobile device or bring a printed copy to the registration desk.',
     '2. Photo identification matching the attendee name must be presented at the venue door.',
-    '3. Your personalized physical course pack, learner toolkit, and lunch pass will be issued upon scanning.',
-    '4. Interactive quiz scores and CPD Associate Accreditation certificates unlock immediately post-event.'
+    '3. Your workshop materials will be issued upon check-in.',
+    '4. Quiz scores and certificates unlock after the event.'
   ];
-  let insY = 226;
+  let insY = instructionsTop + 16;
   instructions.forEach((ins) => {
     doc.text(ins, 22, insY);
     insY += 6;
   });
 
   // Footer
+  const footerTop = Math.max(275, instructionsTop + 60);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(mutedText[0], mutedText[1], mutedText[2]);
-  doc.text('Binpack Academy (Pty) Ltd • inquiries@binpack.co.za • www.binpackacademy.co.za', 15, 275);
-  doc.text(`Generated: ${new Date().toLocaleDateString('en-ZA', { dateStyle: 'long' })}`, 15, 280);
+  doc.text('Binpack Academy (Pty) Ltd • info@binpack.co.za • www.binpackacademy.co.za', 15, footerTop);
+  doc.text(`Generated: ${new Date().toLocaleDateString('en-ZA', { dateStyle: 'long' })}`, 15, footerTop + 5);
 
   const cleanNum = (ticket.ticketNumber || ticket.id || 'ticket').replace(/[^a-zA-Z0-9-_]/g, '_');
   doc.save(`Binpack_Ticket_${cleanNum}.pdf`);
@@ -255,7 +303,7 @@ export function downloadInvoicePdf(orderNumber: string, orderData?: {
   // Line items
   const items = orderData?.items?.length
     ? orderData.items
-    : [{ title: 'ZWL Zero Waste Living Cohort Masterclass & Toolkit Vault', price: 4500, quantity: 1 }];
+    : [{ title: 'ZWL Zero Waste Living Cohort Workshop & Toolkit Vault', price: 4500, quantity: 1 }];
 
   let itemY = tableY + 14;
   let subtotal = 0;
@@ -304,21 +352,6 @@ export function downloadInvoicePdf(orderNumber: string, orderData?: {
   doc.setTextColor(green[0], green[1], green[2]);
   doc.text('GRAND TOTAL PAID:', 120, itemY + 1.5);
   doc.text(`R ${grandTotal.toLocaleString('en-ZA')}`, 175, itemY + 1.5);
-
-  // Footer notes
-  itemY += 24;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.5);
-  doc.setTextColor(darkText[0], darkText[1], darkText[2]);
-  doc.text('TAX & ACCREDITATION NOTE:', 15, itemY);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(mutedText[0], mutedText[1], mutedText[2]);
-  doc.text(
-    'Binpack Academy is a verified sustainability training institution. All courses qualify under B-BBEE Skills Development and CPD recognition.',
-    15,
-    itemY + 5
-  );
 
   doc.save(`Tax_Invoice_${orderNumber.replace(/[^a-zA-Z0-9-_]/g, '_')}.pdf`);
 }
@@ -371,12 +404,12 @@ export function downloadCertificatePdf(certificate: {
   doc.setTextColor(gold[0], gold[1], gold[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.text('CIRCULAR ECONOMY & ZERO WASTE FACILITATION COUNCIL', 148, 46, { align: 'center' });
+  doc.text('ZERO WASTE TO LANDFILL PRACTITIONER PROGRAMME', 148, 46, { align: 'center' });
 
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(14);
-  doc.text('CERTIFICATE OF PROFESSIONAL ACCREDITATION', 148, 62, { align: 'center' });
+  doc.text('CERTIFICATE OF COMPLETION', 148, 62, { align: 'center' });
 
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(11);
@@ -410,7 +443,7 @@ export function downloadCertificatePdf(certificate: {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(green[0], green[1], green[2]);
-    doc.text(`Comprehensive Assessment Score: ${certificate.score}% • Accreditation Tier: Associate`, 148, 127, { align: 'center' });
+    doc.text(`Comprehensive Assessment Score: ${certificate.score}% • Certification Tier: Associate`, 148, 127, { align: 'center' });
   }
 
   // Signatures & Details Row
@@ -423,10 +456,10 @@ export function downloadCertificatePdf(certificate: {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
-  doc.text('Mathabo Nomthandazo', 70, sigY + 5, { align: 'center' });
+  doc.text(certificate.instructor || 'Duduzile Ntuli', 70, sigY + 5, { align: 'center' });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.text('Director of Academic Standards', 70, sigY + 9, { align: 'center' });
+  doc.text('Founder & Circular Economy Lead', 70, sigY + 9, { align: 'center' });
 
   // Seal in Center
   doc.setDrawColor(gold[0], gold[1], gold[2]);
@@ -435,18 +468,18 @@ export function downloadCertificatePdf(certificate: {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
   doc.setTextColor(gold[0], gold[1], gold[2]);
-  doc.text('OFFICIAL SEAL', 148, sigY - 1, { align: 'center' });
-  doc.text('VERIFIED', 148, sigY + 3, { align: 'center' });
+  doc.text('BINPACK', 148, sigY - 1, { align: 'center' });
+  doc.text('ACADEMY', 148, sigY + 3, { align: 'center' });
 
   // Sig 2
   doc.line(196, sigY, 256, sigY);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
-  doc.text('Dr. S. K. Khumalo', 226, sigY + 5, { align: 'center' });
+  doc.text('Binpack ZWL Academy', 226, sigY + 5, { align: 'center' });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.text('Chair of Circular Economy Advisory', 226, sigY + 9, { align: 'center' });
+  doc.text('ZWL Programme Facilitation', 226, sigY + 9, { align: 'center' });
 
   // Footer / Verification Hash
   doc.setFont('courier', 'normal');
@@ -703,9 +736,9 @@ export function downloadProjectRoadmapExcel(): void {
       'Scale & Evaluation',
       'Weeks 23 - 36',
       '1. City/Facility-wide rollout\n2. Long-term offtake contract\n3. Submit Associate Certification portfolio',
-      'Final Audit & ZWL Accreditation',
+      'Final Audit & ZWL Certification',
       'Project Champion',
-      'Cost-neutral waste management; accredited team'
+      'Cost-neutral waste management; certified team'
     ]
   ];
 
@@ -739,9 +772,9 @@ export function downloadCertificationChecklistPdf(): void {
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
-  doc.text('Associate Tier Accreditation Portfolio Checklist & Grading Rubric', 15, 27);
+  doc.text('Associate Tier Certification Portfolio Checklist & Grading Rubric', 15, 27);
   doc.setFontSize(8.5);
-  doc.text('Binpack Sustainability Academy • Circular Economy Evaluation Board', 15, 35);
+  doc.text('Binpack Sustainability Academy • ZWL Practitioner Programme', 15, 35);
 
   let curY = 54;
 
@@ -753,7 +786,7 @@ export function downloadCertificationChecklistPdf(): void {
     curY += 7;
   };
 
-  addHeader('1. ACCREDITATION PREREQUISITES');
+  addHeader('1. CERTIFICATION PREREQUISITES');
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
@@ -813,7 +846,7 @@ export function downloadCertificationChecklistPdf(): void {
   doc.setFontSize(8.5);
   doc.setTextColor(darkText[0], darkText[1], darkText[2]);
   const rubric = [
-    '• Portfolio submissions are reviewed by the Binpack Academic Council within 10 business days.',
+    '• Portfolio submissions are reviewed by the Binpack facilitation team within 10 business days.',
     '• Submissions achieving a "Proficient" or "Exemplary" grade receive the cryptographically verifiable Digital Badge and physical certificate.',
     '• Incomplete submissions will receive detailed facilitator feedback with 1 revision window.'
   ];
@@ -871,7 +904,7 @@ ESCALATION & EXCEPTION PROTOCOL:
 ${escalation}
 
 AUTHORIZATION & SIGN-OFF:
-Drafted By: Certified Binpack ZWL Practitioner
+Drafted By: Binpack ZWL Participant
 Date: ${new Date().toLocaleDateString('en-ZA')}
 Status: SUBMITTED FOR EXECUTIVE SIGN-OFF & OPERATIONAL ADOPTION
 ================================================================================`;
@@ -928,7 +961,7 @@ ${data.expectedRoi || 'Estimated 65% diversion will reduce monthly municipal col
 ${data.communityImpact || 'Integrates registered informal reclaimers, creating verifiable green livelihoods and measurable emissions reductions.'}
 
 APPROVAL REQUEST & SIGN-OFF:
-Submitted By: Certified Binpack ZWL Champion
+Submitted By: Binpack ZWL Participant
 Date: ${new Date().toLocaleDateString('en-ZA')}
 Decision: [ ] APPROVED   [ ] REVISE   [ ] DECLINED
 ================================================================================`;
@@ -1314,7 +1347,7 @@ export function downloadCourseGuidePdf(course: Course): void {
   doc.setFont('helvetica', 'normal');
   doc.text('COMPREHENSIVE COURSE SYLLABUS & FACILITATOR GUIDE', 15, 28);
   doc.setFontSize(9);
-  doc.text('Continuous Professional Development (CPD) Accredited Curriculum', 15, 36);
+  doc.text('ZWL Practitioner Programme Curriculum', 15, 36);
 
   let curY = 62;
 

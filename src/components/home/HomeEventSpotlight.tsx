@@ -19,13 +19,13 @@ export const HomeEventSpotlight: React.FC = () => {
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">
                 <Calendar className="h-3.5 w-3.5 text-emerald-600" />
-                <span>PHYSICAL WORKSHOPS & SUMMITS</span>
+                <span>IN-PERSON WORKSHOPS</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                UPCOMING LIVE TRAINING EVENTS
+                UPCOMING LIVE WORKSHOPS
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-                Reserve your seat at our high-intensity, in-person masterclasses. Real venues, executive peers, and instant verified digital tickets.
+                Reserve your seat at our practical, in-person workshops in Johannesburg or online, with verified digital tickets.
               </p>
             </div>
 
@@ -33,7 +33,7 @@ export const HomeEventSpotlight: React.FC = () => {
               onClick={() => {
                 requireAuthForAction(
                   () => setActiveView('events'),
-                  'Create a profile to purchase tickets and register for live summits.'
+                  'Create a profile to purchase tickets and register for live workshops.'
                 );
               }}
               className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 hover:text-emerald-900 transition"
@@ -66,7 +66,7 @@ export const HomeEventSpotlight: React.FC = () => {
                 {LEARNING_PATHWAY.title}
               </h3>
               <p className="text-xs text-slate-200/90 mt-1 max-w-xl leading-relaxed">
-                {LEARNING_PATHWAY.description} Complete the sequential milestones to unlock the verified capstone accreditation.
+                {LEARNING_PATHWAY.description} Complete the sequential milestones to complete your capstone and earn your Associate certificate.
               </p>
             </div>
 

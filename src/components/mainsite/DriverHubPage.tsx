@@ -50,10 +50,12 @@ export const DriverHubPage: React.FC = () => {
       <section className="relative py-20 sm:py-28 bg-slate-950 overflow-hidden border-b border-emerald-950/20">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://hvtijepfqdowhvignrum.supabase.co/storage/v1/object/public/Binpack%20images/1788802843922-01a07cf4-b94b-771d-800a-8f1b2d1f776d.png"
+            src="/driver_hauler_bg.jpg"
             alt="Binpack Driver and Hauler Fleet Bakkie"
             className="h-full w-full object-cover object-[center_30%]"
-            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/assets/images/driver_hauler_bg_1790159644440.jpg';
+            }}
           />
           {/* Multi-layer gradient overlays with opacity reduced by 30% for high background visibility */}
           <div className="absolute inset-0 opacity-70">

@@ -33,7 +33,7 @@ export const ProjectRoadmapTool: React.FC = () => {
       focus: 'People & Process Groundwork (Module 2 & 3 deliverables)',
       what: 'Conduct reclaimer & municipal ward consultation, sign formal SLA, and approve operational SOP with named accountability protocols.',
       whoAccountable: 'Lead Waste Manager & Ward Councillor',
-      targetDate: '2026-10-15',
+      targetDate: '2027-03-15',
       successMetric: 'Signed SLA & approved SOP addressing reclaimer payout timeline'
     },
     {
@@ -42,7 +42,7 @@ export const ProjectRoadmapTool: React.FC = () => {
       focus: 'Human Capability & Safety Readiness',
       what: 'Train frontline sorters, weighbridge clerks, and collection drivers on sorting standards, safety protocols, and grievance reporting.',
       whoAccountable: 'Site Operations Supervisor',
-      targetDate: '2026-11-01',
+      targetDate: '2027-04-01',
       successMetric: '100% staff certified on SOP and hazardous waste protocol'
     },
     {
@@ -51,7 +51,7 @@ export const ProjectRoadmapTool: React.FC = () => {
       focus: 'Controlled Rollout & Feedback Loop (Module 4 & 5)',
       what: 'Deploy intake scales and begin pilot sorting on 2 designated commercial waste streams with weekly feedback clinics.',
       whoAccountable: 'Project Implementation Lead & Data Officer',
-      targetDate: '2026-11-15',
+      targetDate: '2027-04-15',
       successMetric: '80% diversion rate achieved on target streams with zero stoppage days'
     },
     {
@@ -60,8 +60,8 @@ export const ProjectRoadmapTool: React.FC = () => {
       focus: 'Long-Term Institutionalization',
       what: 'Expand intake to full municipal ward boundary, connect digital traceability to PRO compliance reporting, and publish audit results.',
       whoAccountable: 'Executive Director: Environmental Compliance',
-      targetDate: '2027-02-01',
-      successMetric: 'Accredited NWMS 2026 compliance certificate & full self-funding'
+      targetDate: '2027-06-01',
+      successMetric: 'NWMS 2026 compliance evidence & full self-funding'
     }
   ]);
 

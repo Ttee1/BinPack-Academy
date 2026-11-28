@@ -63,7 +63,7 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
   amountZar,
   customerName,
   customerEmail,
-  customerPhone = '+27 82 555 0194',
+  customerPhone = '',
   customerCompany = '',
   onPaymentSuccess,
   onPaymentError
@@ -71,14 +71,14 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
   const [selectedGateway, setSelectedGateway] = useState<PaymentGatewayType>('payfast');
   const [isProcessing, setIsProcessing] = useState(false);
   const [show3DSModal, setShow3DSModal] = useState(false);
-  const [otpInput, setOtpInput] = useState('123456');
+  const [otpInput, setOtpInput] = useState('');
   const [cardError, setCardError] = useState<string | null>(null);
 
   // Card Inputs
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardHolder, setCardHolder] = useState(customerName || 'Tebogo Ndlovu');
-  const [cardExpiry, setCardExpiry] = useState('11/29');
-  const [cardCvc, setCardCvc] = useState('884');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardHolder, setCardHolder] = useState(customerName || '');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvc, setCardCvc] = useState('');
 
   // EFT Inputs
   const [selectedBank, setSelectedBank] = useState('capitec');
@@ -162,9 +162,8 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
     setCardError(null);
 
     const cleanNum = cardNumber.replace(/\D/g, '');
-    // Allow standard test card 4242424242424242 or valid Luhn
-    if (cleanNum !== '4242424242424242' && !isValidLuhn(cleanNum)) {
-      setCardError('Please provide a valid 16-digit card number (or use standard test card 4242 4242 4242 4242).');
+    if (!isValidLuhn(cleanNum)) {
+      setCardError('Please provide a valid 16-digit card number.');
       return;
     }
 
@@ -226,11 +225,11 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
         name_first: customerName.split(' ')[0] || 'Learner',
         name_last: customerName.split(' ').slice(1).join(' ') || 'Attendee',
         email_address: customerEmail,
-        cell_number: customerPhone || '+27825550194',
+        cell_number: customerPhone || '',
         m_payment_id: `BNP-${Date.now().toString().slice(-6)}`,
         amount: amountZar.toFixed(2),
         item_name: 'Binpack Academy Enrolment & Event Pass',
-        item_description: 'Masterclass admission, training notes, and accredited digital certification'
+        item_description: 'Workshop admission, training notes, and digital Certificate of Completion'
       };
 
       Object.entries(fields).forEach(([key, val]) => {
@@ -410,16 +409,13 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
                   required
                   value={cardNumber}
                   onChange={handleCardNumberChange}
-                  placeholder="4242 •••• •••• 4242"
+                  placeholder="0000 0000 0000 0000"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-900 focus:border-[#229938] focus:bg-white focus:outline-none tracking-wider"
                 />
                 <div className="absolute right-3 top-2.5 flex items-center gap-1">
                   <CreditCard className="h-4 w-4 text-slate-400" />
                 </div>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
-                Use your real credit/debit card, or test card <code className="text-slate-600 font-bold">4242 4242 4242 4242</code>
-              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -547,7 +543,7 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
                     <code className="bg-white px-1.5 py-0.5 rounded text-[#229938] font-bold">
                       {isPayFastLive ? 'https://www.payfast.co.za' : 'https://sandbox.payfast.co.za'}
                     </code>
-                    . Once you complete the payment on PayFast, click below to confirm and generate your admission tickets and enrolled masterclass access.
+                    . Once you complete the payment on PayFast, click below to confirm and generate your admission tickets and enrolled course access.
                   </p>
                 </div>
               </div>
@@ -840,11 +836,9 @@ export const RealPaymentGate: React.FC<RealPaymentGateProps> = ({
                 maxLength={6}
                 value={otpInput}
                 onChange={(e) => setOtpInput(e.target.value)}
+                placeholder="Enter 6-digit OTP"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 px-3 text-center text-base font-mono tracking-widest text-slate-900 font-bold focus:border-[#229938] focus:bg-white focus:outline-none"
               />
-              <p className="text-[10px] text-slate-400 text-center mt-1">
-                Demo simulation: enter any 6 digits or leave default 123456
-              </p>
             </div>
 
             <div className="flex gap-2 pt-2">

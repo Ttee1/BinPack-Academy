@@ -68,7 +68,7 @@ export const CartDrawer: React.FC = () => {
               </div>
               <h3 className="text-base font-semibold text-slate-800">Your cart is empty</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                Explore our certified courses or live in-person training events to start building real-world skills.
+                Explore our courses or live in-person training events to start building real-world skills.
               </p>
               <button
                 onClick={() => {

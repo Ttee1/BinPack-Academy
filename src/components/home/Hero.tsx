@@ -26,6 +26,9 @@ export const Hero: React.FC = () => {
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-95 brightness-95 transition-opacity duration-300"
           style={{ opacity: 0.95, filter: 'brightness(0.95)' }}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = '/assets/images/hero_banner_1789406693008.jpg';
+          }}
         />
       </div>
 
@@ -62,12 +65,12 @@ export const Hero: React.FC = () => {
               <span className="text-[#a5f8a0]">
                 NOT A BURDEN.
               </span> <br />
-              LEARN & SCALE.
+              BUILDING SOUTH AFRICA&apos;S ZERO WASTE TO LANDFILL WORKFORCE.
             </h1>
 
-            {/* Supporting Copy from binpack.co.za */}
+            {/* Supporting Copy */}
             <p className="max-w-xl text-base sm:text-lg text-white/90 leading-relaxed font-normal">
-              We lead the global transition towards greener, more efficient waste solutions. Master circular economy operations, BinpackR collector logistics, municipal IoT telemetry, and corporate ESG reporting.
+              Practical, people-centred training for community members, young people, municipal officials and practitioners, grounded in the ZWL Equation™: People + Process + Technology = Zero Waste To Landfill.
             </p>
 
             {/* Binpack Platform Pills */}
@@ -76,13 +79,10 @@ export const Hero: React.FC = () => {
                 BinpackR • On-Demand
               </span>
               <span className="rounded-full bg-white/20 border border-white/35 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                BinpackM • Municipal AI
-              </span>
-              <span className="rounded-full bg-white/20 border border-white/35 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
                 BinpackE • Enterprise ESG
               </span>
               <span className="rounded-full bg-white/20 border border-white/35 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                Certified Packages
+                Course Packages
               </span>
             </div>
 
@@ -93,7 +93,7 @@ export const Hero: React.FC = () => {
                 onClick={() => {
                   requireAuthForAction(
                     () => setActiveView('courses'),
-                    'Create a profile or log in to access accredited courses and lesson materials.'
+                    'Create a profile or log in to access courses and lesson materials.'
                   );
                 }}
                 className="flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-black text-[#176127] hover:bg-emerald-50 transition shadow-lg hover:scale-[1.02] active:scale-[0.99]"
@@ -107,12 +107,12 @@ export const Hero: React.FC = () => {
                 onClick={() => {
                   requireAuthForAction(
                     () => setActiveView('events'),
-                    'Create a profile or log in to purchase tickets for circular summits and workshops.'
+                    'Create a profile or log in to purchase tickets for workshops.'
                   );
                 }}
                 className="flex items-center gap-2 rounded-xl border-2 border-white/80 bg-white/10 backdrop-blur-xs px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition shadow-sm"
               >
-                <span>CIRCULAR SUMMITS</span>
+                <span>UPCOMING WORKSHOPS</span>
                 <ArrowUpRight className="h-4 w-4 text-white" />
               </button>
             </div>
@@ -120,16 +120,16 @@ export const Hero: React.FC = () => {
             {/* Key Trust Badges */}
             <div className="grid grid-cols-3 gap-4 rounded-2xl border border-white/25 bg-black/15 backdrop-blur-md p-4 max-w-lg text-xs text-white shadow-xs">
               <div>
-                <span className="block text-xl font-black text-white">1,420+ Tonnes</span>
+                <span className="block text-xl font-black text-white">400+ Tonnes</span>
                 <span className="text-emerald-100 text-[11px] font-medium">Diverted from Landfill</span>
               </div>
               <div className="border-x border-white/20 px-2">
-                <span className="block text-xl font-black text-white">450+ Certified</span>
-                <span className="text-emerald-100 text-[11px] font-medium">Drivers & Collectors</span>
+                <span className="block text-xl font-black text-white">18+ Dumpsites</span>
+                <span className="text-emerald-100 text-[11px] font-medium">Cleaned & Converted</span>
               </div>
               <div>
-                <span className="block text-xl font-black text-white">ISO 14001</span>
-                <span className="text-emerald-100 text-[11px] font-medium">Verified Credentials</span>
+                <span className="block text-xl font-black text-white">5 Modules</span>
+                <span className="text-emerald-100 text-[11px] font-medium">17.5 Hours of Training</span>
               </div>
             </div>
           </div>

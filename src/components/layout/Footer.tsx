@@ -47,8 +47,8 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-[#a5f8a0] shrink-0" />
-                <a href="tel:+27814664922" className="hover:text-white transition font-medium">
-                  +27 81 466 4922
+                <a href="tel:+27718657661" className="hover:text-white transition font-medium">
+                  +27 71 865 7661
                 </a>
               </div>
               <div className="flex items-center gap-2">
@@ -176,7 +176,7 @@ export const Footer: React.FC = () => {
                   onClick={() => setActiveView('courses')}
                   className="text-emerald-100 hover:text-white transition text-left cursor-pointer"
                 >
-                  Certified Courses (12+)
+                  Courses
                 </button>
               </li>
               <li>
@@ -184,7 +184,7 @@ export const Footer: React.FC = () => {
                   onClick={() => setActiveView('events')}
                   className="text-emerald-100 hover:text-white transition text-left cursor-pointer"
                 >
-                  Summits & Workshops
+                  Workshops & Events
                 </button>
               </li>
               <li>
@@ -209,7 +209,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-emerald-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-emerald-300/80">
-          <p>© 2026 Binpack. All rights reserved. Emdeni Ext, Soweto, Gauteng. Waste is a resource, not a burden.</p>
+          <p>© {new Date().getFullYear()} Binpack. All rights reserved. Emdeni Ext, Soweto, Gauteng. Waste is a resource, not a burden.</p>
           <div className="flex items-center gap-6">
             <button onClick={() => setActiveView('about')} className="hover:text-white cursor-pointer transition">
               About Binpack

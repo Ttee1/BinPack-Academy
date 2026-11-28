@@ -16,8 +16,8 @@ import * as React from "react";
 export interface ScrollReelTestimonial {
   /** The quote text */
   quote: string;
-  /** Author name shown below the quote */
-  author: string;
+  /** Optional author name shown below the quote */
+  author?: string;
   /** Portrait image URL for the featured tile */
   image: string;
   /** Optional alt text for the portrait */
@@ -439,7 +439,7 @@ export function ScrollReelTestimonials({
               className="invisible flex min-h-[140px] flex-col gap-[19px]"
             >
               <p className={quoteClasses}>{current.quote}</p>
-              <p className={authorClasses}>{current.author}</p>
+              {current.author && <p className={authorClasses}>{current.author}</p>}
             </div>
             <div
               key={`${displayIndex}-${inView ? "visible" : "hidden"}`}
@@ -455,13 +455,15 @@ export function ScrollReelTestimonials({
                   staggerMs={charStaggerMs}
                 />
               </p>
-              <p className={authorClasses}>
-                <Chars
-                  text={current.author}
-                  startIndex={current.quote.length + 6}
-                  staggerMs={charStaggerMs}
-                />
-              </p>
+              {current.author && (
+                <p className={authorClasses}>
+                  <Chars
+                    text={current.author}
+                    startIndex={current.quote.length + 6}
+                    staggerMs={charStaggerMs}
+                  />
+                </p>
+              )}
             </div>
           </div>
         </div>

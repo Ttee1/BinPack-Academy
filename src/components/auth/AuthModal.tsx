@@ -59,12 +59,12 @@ export const AuthModal: React.FC = () => {
   const handleFillDemo = (type: 'learner' | 'practitioner') => {
     if (type === 'learner') {
       setFormData({
-        displayName: 'Tebogo Ndlovu',
-        email: 'tebogo@binpack.co.za',
+        displayName: 'Lerato Khumalo',
+        email: 'learner@binpack.co.za',
         password: 'Password123!',
         role: 'Circular Economy Practitioner',
         company: 'Binpack Academy SA',
-        phone: '+27 82 555 0194'
+        phone: '+27 71 865 7661'
       });
     } else {
       setFormData({
@@ -96,6 +96,15 @@ export const AuthModal: React.FC = () => {
     }
     if (code.includes('popup-closed-by-user')) {
       return 'Google sign-in popup was closed before completing. Please try again.';
+    }
+    if (code.includes('unauthorized-domain')) {
+      return 'Domain not authorized: Please add your app domain to Firebase Console > Authentication > Settings > Authorized Domains.';
+    }
+    if (code.includes('popup-blocked')) {
+      return 'Sign-in popup was blocked by your browser. Please allow popups for this site or try again.';
+    }
+    if (code.includes('operation-not-allowed')) {
+      return 'Sign-in method disabled: Please enable Google or Email/Password in Firebase Console > Authentication > Sign-in method.';
     }
     return err?.message || 'Authentication error. Please check your credentials and try again.';
   };
@@ -322,7 +331,7 @@ export const AuthModal: React.FC = () => {
                         value={formData.displayName}
                         onChange={(e) => setFormData({ ...formData, displayName: e.target.value })}
                         className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 focus:border-[#229938] focus:bg-white focus:outline-none"
-                        placeholder="e.g. Tebogo Ndlovu"
+                        placeholder="e.g. Lerato Khumalo"
                       />
                     </div>
                   </div>

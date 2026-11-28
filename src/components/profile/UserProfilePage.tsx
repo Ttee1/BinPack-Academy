@@ -87,7 +87,7 @@ export const UserProfilePage: React.FC = () => {
     email: user.email,
     role: user.role,
     company: user.company,
-    phone: user.phone || '+27 82 555 0194',
+    phone: user.phone || '',
     avatar: user.avatar || '/profile_pic.jpg'
   });
 
@@ -98,7 +98,7 @@ export const UserProfilePage: React.FC = () => {
       email: user.email,
       role: user.role,
       company: user.company,
-      phone: user.phone || '+27 82 555 0194',
+      phone: user.phone || '',
       avatar: user.avatar || '/profile_pic.jpg'
     });
   }, [user]);
@@ -181,7 +181,7 @@ export const UserProfilePage: React.FC = () => {
               <div>
                 <h3 className="text-sm font-bold text-amber-900">Guest Learner Mode</h3>
                 <p className="text-xs text-amber-700 mt-0.5 leading-relaxed">
-                  You are exploring as a guest. Create your profile or log in with Firebase to permanently store your class progress, quiz scores, and accredited certificates.
+                  You are exploring as a guest. Create your profile or log in with Firebase to permanently store your class progress, quiz scores, and Certificates of Completion.
                 </p>
               </div>
             </div>
@@ -357,7 +357,7 @@ export const UserProfilePage: React.FC = () => {
                   Unified Course & In-Person Event Pass Hub
                 </h4>
                 <p className="text-slate-600 leading-relaxed">
-                  Your tickets grant physical admission to attend the event in person at the venue, and your interactive classes are loaded under your profile. Once physically in the event, attend the class and complete your live quiz to get officially scored and accredited under your profile.
+                  Your tickets grant physical admission to attend the event in person at the venue, and your interactive classes are loaded under your profile. Once physically in the event, attend the class and complete your live quiz to get officially scored and recorded under your profile.
                 </p>
               </div>
             </div>
@@ -373,7 +373,7 @@ export const UserProfilePage: React.FC = () => {
                   onClick={() => setActiveView('courses')}
                   className="rounded-xl bg-[#229938] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#187b2e] shadow-sm"
                 >
-                  Explore Masterclasses & Events
+                  Explore Courses & Workshops
                 </button>
               </div>
             ) : (
@@ -496,15 +496,15 @@ export const UserProfilePage: React.FC = () => {
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 text-slate-900 font-bold">
                               <MapPin className="h-4 w-4 text-[#229938] shrink-0" />
-                              <span>{course.venue || 'Binpack Circular Innovation Hub, Soweto'}</span>
+                              <span>{course.venue || 'Johannesburg (venue to be confirmed)'}</span>
                             </div>
                             <p className="text-[11px] text-slate-500 pl-6">
-                              {course.address || '8114 Vilakazi Precinct, Orlando West, Soweto, 1804'}
+                              {course.address || 'Johannesburg, Gauteng (venue details confirmed upon registration)'}
                             </p>
                             <div className="flex items-center gap-3 text-[11px] text-slate-600 pl-6 pt-1">
                               <span className="flex items-center gap-1">
                                 <Calendar className="h-3 w-3 text-slate-400" />
-                                {course.date || '24 October 2026'}
+                                {course.date || '16 February 2027'}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3 w-3 text-slate-400" />
@@ -558,7 +558,7 @@ export const UserProfilePage: React.FC = () => {
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
                                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500">
-                                  Accredited In-Class Evaluation
+                                  In-Class Evaluation
                                 </span>
                                 {isQuizzed ? (
                                   <span className="rounded-full bg-[#229938] text-white px-2.5 py-0.5 text-[10px] font-extrabold flex items-center gap-1">
@@ -581,7 +581,7 @@ export const UserProfilePage: React.FC = () => {
                                     </span>
                                   </h4>
                                   <p className="text-xs text-slate-600 mt-0.5">
-                                    Score verified and permanently logged under your profile. Accredited circular competency achieved.
+                                    Score verified and permanently logged under your profile. Course competency achieved.
                                   </p>
                                 </div>
                               ) : (
@@ -676,7 +676,7 @@ export const UserProfilePage: React.FC = () => {
                       <div className="bg-slate-50 border-b border-slate-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex items-center gap-2">
                           <span className="rounded bg-emerald-800 text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                            Executive Summit & Event
+                            Live Workshop
                           </span>
                           <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 uppercase">
                             {ticket.ticketTypeName}
@@ -730,7 +730,7 @@ export const UserProfilePage: React.FC = () => {
                                 {ticket.eventTitle}
                               </h3>
                               <p className="text-xs text-slate-500 line-clamp-2">
-                                {matchingEvent?.shortDescription || 'Verified registered admission pass for this high-impact executive circular session.'}
+                                {matchingEvent?.shortDescription || 'Verified registered admission pass for this circular economy workshop.'}
                               </p>
                               <div className="flex items-center gap-3 text-xs text-slate-600 pt-1">
                                 <span>Attendee: <strong>{ticket.attendeeName}</strong></span>
@@ -862,7 +862,7 @@ export const UserProfilePage: React.FC = () => {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-[10px] font-bold text-slate-500">
-                            {matchingTicket?.ticketNumber || 'BNP-2026-REG'}
+                            {matchingTicket?.ticketNumber || 'BNP-2027-REG'}
                           </span>
                           <span className="text-slate-300">•</span>
                           <span className="text-[10px] font-bold text-[#187b2e] uppercase">
@@ -871,7 +871,7 @@ export const UserProfilePage: React.FC = () => {
                         </div>
                         <h4 className="text-sm font-bold text-slate-900">{course.title}</h4>
                         <div className="flex items-center gap-3 text-xs text-slate-500">
-                          <span>Venue: <strong>{course.venue || 'Soweto Innovation Hub'}</strong></span>
+                          <span>Venue: <strong>{course.venue || 'Johannesburg (venue to be confirmed)'}</strong></span>
                           <span>•</span>
                           <span>Facilitator: <strong>{course.instructor.name}</strong></span>
                         </div>
@@ -973,7 +973,40 @@ export const UserProfilePage: React.FC = () => {
                             const reader = new FileReader();
                             reader.onload = () => {
                               if (typeof reader.result === 'string') {
-                                setFormData({ ...formData, avatar: reader.result });
+                                const img = new Image();
+                                img.onload = () => {
+                                  const canvas = document.createElement('canvas');
+                                  const MAX_DIM = 256;
+                                  let width = img.width;
+                                  let height = img.height;
+                                  if (width > height) {
+                                    if (width > MAX_DIM) {
+                                      height = Math.round((height * MAX_DIM) / width);
+                                      width = MAX_DIM;
+                                    }
+                                  } else {
+                                    if (height > MAX_DIM) {
+                                      width = Math.round((width * MAX_DIM) / height);
+                                      height = MAX_DIM;
+                                    }
+                                  }
+                                  canvas.width = width;
+                                  canvas.height = height;
+                                  const ctx = canvas.getContext('2d');
+                                  if (ctx) {
+                                    ctx.drawImage(img, 0, 0, width, height);
+                                    const compressed = canvas.toDataURL('image/jpeg', 0.85);
+                                    setFormData((prev) => ({ ...prev, avatar: compressed }));
+                                    if (user?.uid || user?.id) {
+                                      try {
+                                        localStorage.setItem(`binpack_avatar_${user.uid || user.id}`, compressed);
+                                      } catch {}
+                                    }
+                                  } else {
+                                    setFormData((prev) => ({ ...prev, avatar: reader.result as string }));
+                                  }
+                                };
+                                img.src = reader.result;
                               }
                             };
                             reader.readAsDataURL(file);
@@ -1257,7 +1290,7 @@ export const UserProfilePage: React.FC = () => {
             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs">
               <div className="space-y-0.5">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                  Event / Masterclass
+                  Event / Course
                 </span>
                 <p className="font-bold text-slate-900 text-sm">{eventToDelete.title}</p>
               </div>

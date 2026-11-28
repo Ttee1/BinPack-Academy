@@ -53,8 +53,8 @@ export const AdminDashboard: React.FC = () => {
   const [newEvent, setNewEvent] = useState({
     title: '',
     city: 'Johannesburg',
-    venue: 'Sandton Convention Centre',
-    date: '28 May 2026',
+    venue: 'Johannesburg (venue to be confirmed)',
+    date: '16 February 2027',
     format: 'in-person' as any,
     price: 999
   });
@@ -67,16 +67,16 @@ export const AdminDashboard: React.FC = () => {
       id: `course-${Date.now()}`,
       title,
       slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      shortDescription: newCourse.description.trim() || 'Comprehensive professional masterclass.',
-      description: newCourse.description.trim() || 'Comprehensive executive professional certification masterclass.',
+      shortDescription: newCourse.description.trim() || 'Practical circular economy and zero-waste course.',
+      description: newCourse.description.trim() || 'Practical circular economy and zero-waste course with toolkit templates.',
       price: Number(newCourse.price) || 999,
       coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60',
       instructor: {
         id: 'inst-faculty',
         name: 'Binpack Faculty',
         avatar: '/profile_pic.jpg',
-        role: 'Senior Master Instructor',
-        bio: 'Binpack Academy Certified Faculty',
+        role: 'Lead Facilitator',
+        bio: 'Binpack Academy Faculty',
         rating: 4.9,
         studentsCount: 1200,
         coursesCount: 5
@@ -88,14 +88,14 @@ export const AdminDashboard: React.FC = () => {
       learnersCount: 0,
       rating: 5.0,
       reviewCount: 0,
-      outcomes: ['Industry-recognized certification', 'Practical hands-on framework mastery'],
+      outcomes: ['Certificate of Completion', 'Practical hands-on framework application'],
       modules: [],
       reviews: [],
-      venue: 'Binpack Innovation Hub, Sandton',
-      address: '160 Rivonia Road, Sandton, Johannesburg',
+      venue: 'Johannesburg (venue to be confirmed)',
+      address: 'Johannesburg, Gauteng (venue details confirmed upon registration)',
       locationCity: 'Johannesburg',
-      date: 'Flexible Schedule',
-      time: 'Self-Paced / Saturday Sessions',
+      date: '16 February 2027',
+      time: 'Self-Paced / Scheduled Workshops',
       ticketTypes: []
     };
     addCourse(created);
@@ -112,7 +112,7 @@ export const AdminDashboard: React.FC = () => {
 
   const handleCreateEvent = (e: React.FormEvent) => {
     e.preventDefault();
-    showToast('Event Created', `"${newEvent.title}" summit opened for ticket sales!`, 'success');
+    showToast('Event Created', `"${newEvent.title}" workshop opened for ticket sales!`, 'success');
     setIsCreateEventOpen(false);
   };
 
@@ -131,7 +131,7 @@ export const AdminDashboard: React.FC = () => {
               Executive Provider Dashboard
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Manage online curriculum masterclasses, live summit registrations, and ticketing revenue.
+              Manage online curriculum courses, live workshop registrations, and ticketing revenue.
             </p>
           </div>
 
@@ -154,40 +154,34 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Overview Financial Metrics Grid (Prompt Section 37) */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* Overview Financial Metrics Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-sm">
             <span className="text-[11px] font-semibold text-slate-500">Total Net Revenue</span>
             <span className="text-2xl font-black text-emerald-700 block font-mono">
               R384 500
             </span>
             <span className="text-[10px] text-emerald-700 flex items-center gap-1 font-semibold">
-              <TrendingUp className="h-3 w-3" /> +24% vs last month
+              <TrendingUp className="h-3 w-3" /> Cohort target tracking
             </span>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-sm">
             <span className="text-[11px] font-semibold text-slate-500">Active Enrolments</span>
             <span className="text-2xl font-black text-slate-900 block">1 248</span>
-            <span className="text-[10px] text-slate-500">across 6 tracks</span>
+            <span className="text-[10px] text-slate-500">across active tracks</span>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-sm">
             <span className="text-[11px] font-semibold text-slate-500">Event Tickets Sold</span>
             <span className="text-2xl font-black text-blue-700 block">412</span>
-            <span className="text-[10px] text-blue-700 font-semibold">89% venue capacity</span>
+            <span className="text-[10px] text-blue-700 font-semibold">Workshop seat tracking</span>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-sm">
             <span className="text-[11px] font-semibold text-slate-500">Completion Rate</span>
             <span className="text-2xl font-black text-purple-700 block">78.4%</span>
-            <span className="text-[10px] text-purple-700 font-semibold">High engagement</span>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500">Average Rating</span>
-            <span className="text-2xl font-black text-amber-700 block">4.9 / 5</span>
-            <span className="text-[10px] text-slate-500">380+ verified reviews</span>
+            <span className="text-[10px] text-purple-700 font-semibold">Cohort engagement</span>
           </div>
         </div>
 
@@ -248,10 +242,10 @@ export const AdminDashboard: React.FC = () => {
                       Monthly Revenue Inflow by Delivery Channel
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Jan 2026 – Jun 2026 performance across self-paced & live tickets
+                      Jan 2027 – Apr 2027 projected revenue across self-paced & live workshop tickets
                     </p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-emerald-700">2026 YTD</span>
+                  <span className="text-xs font-mono font-bold text-emerald-700">2027 Cohort</span>
                 </div>
 
                 {/* Visual Bar Chart */}
@@ -264,7 +258,7 @@ export const AdminDashboard: React.FC = () => {
                   ].map((m) => (
                     <div key={m.month} className="space-y-1">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-slate-700">{m.month} 2026</span>
+                        <span className="text-slate-700">{m.month} 2027</span>
                         <span className="text-emerald-700 font-mono">{formatCurrency(m.total)}</span>
                       </div>
                       <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex">
@@ -276,7 +270,7 @@ export const AdminDashboard: React.FC = () => {
                         <div
                           className="bg-blue-600 h-full"
                           style={{ width: `${(m.inPerson / m.total) * 100}%` }}
-                          title="Physical Summit Tickets"
+                          title="Workshop Tickets"
                         />
                       </div>
                     </div>
@@ -290,7 +284,7 @@ export const AdminDashboard: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
-                    <span className="text-slate-600">Physical / Hybrid Summits (56%)</span>
+                    <span className="text-slate-600">Live Workshops (56%)</span>
                   </div>
                 </div>
               </div>
@@ -341,7 +335,7 @@ export const AdminDashboard: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Publish new training masterclasses, inspect enrollment figures, or remove outdated courses.
+                  Publish new training courses, inspect enrollment figures, or remove outdated courses.
                 </p>
               </div>
 
@@ -361,7 +355,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
                 <h3 className="text-sm font-bold text-slate-900">No Courses in the Catalogue</h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  All courses have been deleted. You can publish a new executive masterclass at any time.
+                  All courses have been deleted. You can publish a new practitioner course at any time.
                 </p>
                 <button
                   onClick={() => setIsCreateCourseOpen(true)}
@@ -508,11 +502,8 @@ export const AdminDashboard: React.FC = () => {
 
             <div className="divide-y divide-slate-100">
               {[
-                { name: 'Tebogo Ndlovu', course: 'Digital Marketing & Growth', progress: 65, cert: 'In Progress' },
-                { name: 'Sipho Khumalo', course: 'Executive Leadership Masterclass', progress: 100, cert: 'Issued' },
-                { name: 'Amina Yusuf', course: 'Generative AI Applications', progress: 40, cert: 'In Progress' },
-                { name: 'Liam van der Merwe', course: 'Financial Modeling & Valuation', progress: 85, cert: 'In Progress' },
-                { name: 'Zanele Mthembu', course: 'UI/UX Design Systems', progress: 100, cert: 'Issued' }
+                { name: 'Cohort 1 Registrations Open', course: 'Zero Waste To Landfill (ZWL) — Individuals & Consultants', progress: 0, cert: 'Enrolling (Feb 2027)' },
+                { name: 'Cohort 1 Registrations Open', course: 'Zero Waste To Landfill (ZWL) — Municipalities & Officials', progress: 0, cert: 'Enrolling (Mar 2027)' }
               ].map((learner, i) => (
                 <div key={i} className="py-3 flex items-center justify-between text-xs">
                   <div>
@@ -642,7 +633,7 @@ export const AdminDashboard: React.FC = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. African AI Leaders Executive Summit"
+                    placeholder="e.g. ZWL Practitioner Workshop"
                     value={newEvent.title}
                     onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-900 focus:border-emerald-700 focus:bg-white focus:outline-none"

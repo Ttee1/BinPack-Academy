@@ -24,7 +24,7 @@ export const FeaturedTraining: React.FC = () => {
               FEATURED TRAINING
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-2xl leading-relaxed">
-              Grounded in the ZWL Equation — <strong className="text-slate-900 font-bold">People + Process + Technology = Zero Waste To Landfill</strong>. Explore the accredited practitioner programme and standalone personal toolkit.
+              Grounded in the ZWL Equation — <strong className="text-slate-900 font-bold">People + Process + Technology = Zero Waste To Landfill</strong>. Explore the practitioner programme and standalone personal toolkit.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export const FeaturedTraining: React.FC = () => {
             onClick={() => {
               requireAuthForAction(
                 () => setActiveView('courses'),
-                'Create a profile to access courses and accredited learning modules.'
+                'Create a profile to access courses and learning modules.'
               );
             }}
             className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition self-start md:self-end"
@@ -92,7 +92,7 @@ export const FeaturedTraining: React.FC = () => {
                 featured={
                   course.id === 'course-zwl-individuals' ||
                   course.id === 'course-zwl-municipalities' ||
-                  course.badge === 'CORE ACCREDITATION' ||
+                  course.badge === 'ASSOCIATE TIER' ||
                   course.badge === 'PRACTITIONER TIER' ||
                   course.badge === 'BEST SELLER'
                 }
@@ -114,15 +114,15 @@ export const FeaturedTraining: React.FC = () => {
               <FormatBadge format="online" size="md" />
               <h4 className="text-sm font-bold text-slate-900">Online Interactive Courses</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Self-paced digital masterclasses with built-in interactive scenario checkpoints, scored quizzes, and instant certification.
+                Self-paced digital courses with built-in interactive scenario checkpoints, scored quizzes, and a Certificate of Completion.
               </p>
             </div>
 
             <div className="rounded-2xl border border-emerald-200/70 bg-white/95 p-5 space-y-2.5 shadow-xs hover:border-emerald-400 transition">
               <FormatBadge format="in-person" size="md" />
-              <h4 className="text-sm font-bold text-slate-900">Physical Training & Summits</h4>
+              <h4 className="text-sm font-bold text-slate-900">In-Person Workshops</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Tickets for live workshops, masterclasses, and executive roundtables in Johannesburg, Cape Town, and Nairobi with digital QR badges.
+                Tickets for live, in-person workshops in Johannesburg, with digital QR tickets.
               </p>
             </div>
 
@@ -130,7 +130,7 @@ export const FeaturedTraining: React.FC = () => {
               <FormatBadge format="hybrid" size="md" />
               <h4 className="text-sm font-bold text-slate-900">Hybrid Training Experiences</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                The ultimate blend: complete digital preparatory modules online, attend the live physical summit, and complete post-event capstones.
+                The ultimate blend: complete digital preparatory modules online, attend the live workshop, and complete post-event capstones.
               </p>
             </div>
           </div>

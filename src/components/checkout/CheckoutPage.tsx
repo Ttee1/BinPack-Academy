@@ -27,6 +27,7 @@ export const CheckoutPage: React.FC = () => {
   const {
     cart,
     cartTotal,
+    courses,
     removeFromCart,
     clearCart,
     user,
@@ -42,16 +43,16 @@ export const CheckoutPage: React.FC = () => {
   const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
 
-  // Form fields
+  // Form fields (populated from authenticated profile or blank)
   const [formData, setFormData] = useState({
-    firstName: user?.name ? user.name.split(' ')[0] : 'Tebogo',
-    lastName: user?.name ? user.name.split(' ').slice(1).join(' ') || 'Ndlovu' : 'Ndlovu',
-    email: user?.email || 'tebogo.ndlovu@growthstudio.co.za',
-    phone: user?.phone || '+27 82 555 0194',
-    company: user?.company || 'Horizon Media Labs',
-    cardNumber: '•••• •••• •••• 4242',
-    cardExp: '12/28',
-    cardCvc: '•••',
+    firstName: user?.name ? user.name.split(' ')[0] : '',
+    lastName: user?.name ? user.name.split(' ').slice(1).join(' ') : '',
+    email: user?.email || '',
+    phone: user?.phone || '',
+    company: user?.company || '',
+    cardNumber: '',
+    cardExp: '',
+    cardCvc: '',
     paymentMethod: 'card' as 'card' | 'eft' | 'instant'
   });
 
@@ -136,7 +137,7 @@ export const CheckoutPage: React.FC = () => {
         </div>
         <h2 className="text-xl font-bold text-slate-900">Your checkout cart is empty</h2>
         <p className="text-xs text-slate-600 mt-1 max-w-sm">
-          Browse our online masterclasses or upcoming live events to add items to your cart.
+          Browse our online courses or upcoming live workshops to add items to your cart.
         </p>
         <button
           onClick={() => setActiveView('courses')}
@@ -268,15 +269,16 @@ export const CheckoutPage: React.FC = () => {
               <button
                 onClick={() => {
                   const orderNum = confirmedOrderId || 'BNP-ORD-8924';
+                  const fallbackCourse = courses[0];
                   downloadInvoicePdf(orderNum, {
                     items: cart.length > 0 ? cart.map((item) => ({
                       title: item.title,
                       price: item.price,
                       quantity: 1
                     })) : [
-                      { title: 'Zero Waste Living: Complete Professional Accreditation', price: 3499, quantity: 1 }
+                      { title: fallbackCourse?.title || 'Binpack Academy Course', price: fallbackCourse?.price || 1850, quantity: 1 }
                     ],
-                    total: cartTotal > 0 ? cartTotal : 3499,
+                    total: cartTotal > 0 ? cartTotal : (fallbackCourse?.price || 1850),
                     date: new Date().toLocaleDateString('en-ZA'),
                     userName: `${formData.firstName} ${formData.lastName}`.trim() || user?.name || 'Valued Delegate',
                     userEmail: formData.email || user?.email || '',
@@ -469,7 +471,13 @@ export const CheckoutPage: React.FC = () => {
                   </div>
 
                   <button
-                    onClick={() => setCurrentStep(3)}
+                    onClick={() => {
+                      if (!formData.firstName.trim() || !formData.lastName.trim() || !formData.email.trim()) {
+                        showToast('Attendee Details Required', 'Please fill in your first name, last name, and email address before payment.', 'error');
+                        return;
+                      }
+                      setCurrentStep(3);
+                    }}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 text-xs font-bold text-white hover:bg-emerald-800 transition shadow-sm"
                   >
                     <span>Next: Payment Selection</span>
@@ -538,7 +546,7 @@ export const CheckoutPage: React.FC = () => {
                 </div>
 
                 <div className="flex justify-between text-slate-500">
-                  <span>Accredited Certificate</span>
+                  <span>Certificate of Completion</span>
                   <span className="text-emerald-700 font-semibold">Included</span>
                 </div>
 

@@ -74,7 +74,7 @@ const AppContent: React.FC = () => {
     if (requiresAuth) {
       const promptText =
         activeView === 'checkout'
-          ? 'Create a profile to complete your enrolment and claim certified tickets.'
+          ? 'Create a profile to complete your enrolment and claim your passes.'
           : activeView === 'dashboard'
           ? 'Log in or create a profile to track your course progress and certificates.'
           : activeView === 'my-events'

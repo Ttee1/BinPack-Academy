@@ -27,43 +27,38 @@ import {
 const BINPACK_TESTIMONIALS: ScrollReelTestimonial[] = [
   {
     quote:
-      "It's user friendly design makes all activities effortless. Every feature is built to make the process transparent. BinpackR has made recycling more accessible, efficient and rewarding.",
-    author: "Sipho • Registered Driver & Hauler, Gauteng",
+      "Its user-friendly design makes all activities effortless. Every feature is built to make the process transparent. BinpackR has made recycling more accessible, efficient and rewarding.",
     image:
       "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=400&q=80",
-    alt: "Portrait of Sipho, Registered Driver & Hauler",
+    alt: "BinpackR community user portrait",
   },
   {
     quote:
       "Using BinpackR has completely changed the way I deal with both my recyclables and waste at home. The convenience of scheduling pickups and tracking waste through the app makes the entire process effortless.",
-    author: "Lauren • Homeowner & Resident, Johannesburg",
     image:
       "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
-    alt: "Portrait of Lauren, Johannesburg Resident",
+    alt: "BinpackR resident portrait",
   },
   {
     quote:
       "As a waste collector using the BinpackR mobile platform, the experience has been transformative. The efficiency of the payment system stands out — there’s no need to wait until the end of the month.",
-    author: "James • Waste Collector & Transporter",
     image:
       "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=400&q=80",
-    alt: "Portrait of James, Transporter",
+    alt: "BinpackR collector portrait",
   },
   {
     quote:
       "BinpackM gives our municipal team real-time telemetry on bin fill levels across the metro area. Route dispatch is 34% faster, reducing fuel overhead and overflow incidents.",
-    author: "Naledi M. • Municipal Waste Operations Lead",
     image:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    alt: "Portrait of Naledi, Municipal Operations Lead",
+    alt: "BinpackM operations user portrait",
   },
   {
     quote:
       "BinpackE enabled our logistics distribution facilities to track, divert, and verify tons of packaging waste with auditable chain-of-custody certificates for ESG compliance.",
-    author: "David K. • Commercial ESG & Logistics Director",
     image:
       "https://images.unsplash.com/photo-1507152832244-10d45c7eda57?auto=format&fit=crop&w=400&q=80",
-    alt: "Portrait of David, ESG & Logistics Director",
+    alt: "BinpackE corporate user portrait",
   },
 ];
 
@@ -114,6 +109,9 @@ export const MainSiteHome: React.FC = () => {
             alt="Binpack recycling collection team"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover object-center opacity-90 brightness-95"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/assets/images/hero_banner_1789406693008.jpg';
+            }}
           />
           {/* Black Gradient Overlay with same opacity effect so image is visible */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/75 to-black/90 pointer-events-none" />
@@ -127,7 +125,7 @@ export const MainSiteHome: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg lg:text-xl text-emerald-50/95 leading-relaxed font-normal max-w-2xl mx-auto mb-8 drop-shadow-xs">
-            We aspire to lead the global transition towards greener, more efficient waste solutions that enhance the quality of life and preserve the planet for future generations.
+            Building South Africa&apos;s Zero Waste to Landfill workforce — from Soweto outward.
           </p>
 
           {/* CTAs */}
@@ -378,13 +376,13 @@ export const MainSiteHome: React.FC = () => {
                   </h3>
 
                   <p className="text-sm sm:text-base text-slate-200/95 leading-relaxed max-w-2xl">
-                    Explore accredited zero-waste-to-landfill courses, interactive diagnostic toolkits, and practitioner masterclasses designed for community champions, municipal officers, and ESG sustainability managers.
+                    Explore zero-waste-to-landfill courses, practical toolkits, and practitioner workshops designed for community champions, municipal officers, and ESG sustainability managers.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-white pt-2">
                     <span className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#009FE3] shadow-xs" />
-                      <span className="font-medium text-slate-200">12+ Specialized Modules</span>
+                      <span className="font-medium text-slate-200">5 Practical Modules</span>
                     </span>
                     <span className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FFD100] shadow-xs" />
@@ -428,10 +426,12 @@ export const MainSiteHome: React.FC = () => {
         {/* Background Image with Cinematic Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://hvtijepfqdowhvignrum.supabase.co/storage/v1/object/public/Binpack%20images/1788802843922-01a07cf4-b94b-771d-800a-8f1b2d1f776d.png"
+            src="/driver_hauler_bg.jpg"
             alt="Binpack driver and hauler bakkie on route"
             className="h-full w-full object-cover object-[center_35%]"
-            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/assets/images/driver_hauler_bg_1790159644440.jpg';
+            }}
           />
           {/* Multi-stage gradient overlays with opacity reduced by 30% so background image is much more visible */}
           <div className="absolute inset-0 opacity-70">
@@ -620,7 +620,7 @@ export const MainSiteHome: React.FC = () => {
                 <div className="space-y-3 pt-3 text-xs text-slate-700">
                   <div className="flex items-center gap-3">
                     <Phone className="h-4 w-4 text-[#229938]" />
-                    <span className="font-semibold">+27 81 466 4922</span>
+                    <span className="font-semibold">+27 71 865 7661</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="h-4 w-4 text-[#229938]" />

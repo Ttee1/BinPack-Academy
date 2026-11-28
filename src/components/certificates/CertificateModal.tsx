@@ -21,7 +21,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
 
   const handleDownloadPdf = () => {
     const studentName = certificate.recipientName || certificate.learnerName || 'Valued Practitioner';
-    const courseTitle = certificate.courseTitle || 'Zero Waste Living: Complete Professional Accreditation';
+    const courseTitle = certificate.courseTitle || 'Zero Waste To Landfill (ZWL) Practitioner Programme';
     const issueDate = certificate.issueDate || certificate.completionDate || new Date().toLocaleDateString('en-ZA');
     const credentialId = certificate.certificateNumber || certificate.certificateId || certificate.id || 'BNP-CERT-9402';
     const score = Number(certificate.finalGrade || certificate.finalScore || 94);
@@ -33,10 +33,10 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
       issueDate,
       credentialId,
       score,
-      instructor: certificate.instructorName || 'Dr. Phumzile Sithole'
+      instructor: certificate.instructorName || 'Duduzile Ntuli'
     });
 
-    showToast('Certificate Downloaded', 'Official accredited Certificate PDF downloaded successfully.', 'success');
+    showToast('Certificate Downloaded', 'Certificate PDF downloaded successfully.', 'success');
   };
 
   return (
@@ -79,7 +79,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
               <div className="flex items-center justify-center gap-2 text-emerald-800">
                 <ShieldCheck className="h-6 w-6 text-emerald-700" />
                 <span className="font-extrabold tracking-widest text-xs uppercase">
-                  Binpack Academy Verified Circular Accreditation
+                  Binpack Academy Certificate of Completion
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black tracking-wider text-slate-900 uppercase mt-2">
@@ -120,7 +120,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
                   ★
                 </div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                  Accreditation Seal
+                  Binpack Seal
                 </span>
               </div>
             </div>

@@ -49,6 +49,8 @@ export const CourseDetailPage: React.FC = () => {
     selectedCourseId,
     setActiveView,
     isEnrolled,
+    hasProfile,
+    openAuthModal,
     enrollInCourse,
     showToast,
     setSelectedLessonId,
@@ -156,36 +158,51 @@ export const CourseDetailPage: React.FC = () => {
   const isMunicipal = course.id === 'course-zwl-municipalities';
 
   const handleDownloadToolkitItem = (title: string, filename: string) => {
-    if (isMunicipal) {
-      if (filename.includes('Guide') || filename.includes('Item_1')) {
-        downloadMunicipalToolkitGuidePdf();
-      } else if (filename.includes('Checklist') || filename.includes('Item_5') || filename.includes('Readiness')) {
-        downloadMunicipalReadinessExcel();
-      } else if (filename.includes('Policy') || filename.includes('Item_2') || filename.includes('Stakeholder')) {
-        downloadMunicipalStakeholderPolicyExcel();
-      } else if (filename.includes('SOP') || filename.includes('Item_3') || filename.includes('Cooperative')) {
-        downloadMunicipalCooperativeSopDoc();
-      } else if (filename.includes('Roadmap') || filename.includes('Item_4')) {
-        downloadMunicipalRoadmapExcel();
-      } else {
-        downloadMunicipalToolkitGuidePdf();
+    requireAuthForAction(() => {
+      if (!enrolled) {
+        showToast(
+          'Enrolment Required',
+          'Please select a course package to unlock and download the full toolkit templates.',
+          'info'
+        );
+        const paygateCard = document.getElementById('course-ticket-paygate-card');
+        if (paygateCard) {
+          paygateCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
       }
-    } else {
-      if (filename.includes('Item_1') || filename.includes('Guide')) {
-        downloadToolkitGuidePdf();
-      } else if (filename.includes('Item_2') || filename.includes('Diagnostic')) {
-        downloadPersonalReadinessExcel();
-      } else if (filename.includes('Item_3') || filename.includes('Empathy') || filename.includes('Stakeholder')) {
-        downloadStakeholderMatrixExcel();
-      } else if (filename.includes('Item_4') || filename.includes('Roadmap')) {
-        downloadProjectRoadmapExcel();
-      } else if (filename.includes('Item_5') || filename.includes('Checklist') || filename.includes('Certification')) {
-        downloadCertificationChecklistPdf();
+
+      if (isMunicipal) {
+        if (filename.includes('Guide') || filename.includes('Item_1')) {
+          downloadMunicipalToolkitGuidePdf();
+        } else if (filename.includes('Checklist') || filename.includes('Item_5') || filename.includes('Readiness')) {
+          downloadMunicipalReadinessExcel();
+        } else if (filename.includes('Policy') || filename.includes('Item_2') || filename.includes('Stakeholder')) {
+          downloadMunicipalStakeholderPolicyExcel();
+        } else if (filename.includes('SOP') || filename.includes('Item_3') || filename.includes('Cooperative')) {
+          downloadMunicipalCooperativeSopDoc();
+        } else if (filename.includes('Roadmap') || filename.includes('Item_4')) {
+          downloadMunicipalRoadmapExcel();
+        } else {
+          downloadMunicipalToolkitGuidePdf();
+        }
       } else {
-        downloadToolkitGuidePdf();
+        if (filename.includes('Item_1') || filename.includes('Guide')) {
+          downloadToolkitGuidePdf();
+        } else if (filename.includes('Item_2') || filename.includes('Diagnostic')) {
+          downloadPersonalReadinessExcel();
+        } else if (filename.includes('Item_3') || filename.includes('Empathy') || filename.includes('Stakeholder')) {
+          downloadStakeholderMatrixExcel();
+        } else if (filename.includes('Item_4') || filename.includes('Roadmap')) {
+          downloadProjectRoadmapExcel();
+        } else if (filename.includes('Item_5') || filename.includes('Checklist') || filename.includes('Certification')) {
+          downloadCertificationChecklistPdf();
+        } else {
+          downloadToolkitGuidePdf();
+        }
       }
-    }
-    showToast('Toolkit Item Downloaded', `${title} (${filename}) downloaded successfully.`, 'success');
+      showToast('Toolkit Item Downloaded', `${title} (${filename}) downloaded successfully.`, 'success');
+    }, 'Sign in and enrol to download the ZWL Toolkit Vault items.');
   };
 
   const firstLessonId = course.modules?.[0]?.lessons?.[0]?.id || '';
@@ -261,7 +278,7 @@ export const CourseDetailPage: React.FC = () => {
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   A structured practitioner programme for waste and circular economy professionals who are designing, 
                   advising on, or resourcing an intervention. 90% of instructional hours are delivered as direct facilitator 
-                  talk-through masterclasses led by Duduzile Ntuli, paired with take-home diagnostic tools and multiple-choice assessment quizzes.
+                  talk-through sessions led by Duduzile Ntuli, paired with take-home diagnostic tools and multiple-choice assessment quizzes.
                 </p>
               </div>
 
@@ -755,10 +772,14 @@ export const CourseDetailPage: React.FC = () => {
                       </div>
                       <button
                         onClick={() => handleDownloadToolkitItem(item.title, item.filename)}
-                        className="flex items-center gap-1 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-emerald-700 hover:border-emerald-300 hover:bg-white transition shrink-0 shadow-2xs"
+                        className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition shrink-0 shadow-2xs ${
+                          enrolled
+                            ? 'bg-slate-50 border-slate-200 text-slate-700 hover:text-emerald-700 hover:border-emerald-300 hover:bg-white'
+                            : 'bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100'
+                        }`}
                       >
-                        <Download className="h-3 w-3" />
-                        <span>Download</span>
+                        {enrolled ? <Download className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
+                        <span>{enrolled ? 'Download' : hasProfile ? 'Enrol' : 'Locked'}</span>
                       </button>
                     </div>
                   ))}
@@ -766,7 +787,7 @@ export const CourseDetailPage: React.FC = () => {
 
                 <div className="border-t border-slate-100 pt-3 text-[11px] text-[#c1c1c2] leading-relaxed">
                   <strong className="text-[#d1d0d0]">Certification Note:</strong> Submitting deliverables based on these 5 toolkit items completes 
-                  your portfolio for {isMunicipal ? 'Practitioner tier' : 'Associate tier'} accreditation in the ZWL Certification pathway.
+                  your portfolio for {isMunicipal ? 'Practitioner tier' : 'Associate tier'} certification in the ZWL programme pathway.
                 </div>
               </div>
 
@@ -936,7 +957,26 @@ export const CourseDetailPage: React.FC = () => {
                     {/* Module Expanded Details & Lesson List */}
                     {isExpanded && (
                       <div className="p-5 sm:p-6 bg-slate-50/50 space-y-5 border-t border-slate-100">
-                        
+                        {!hasProfile ? (
+                          <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                            <div className="flex items-start gap-2.5">
+                              <Lock className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+                              <div>
+                                <p className="font-bold text-slate-900">Sign in to preview module activities and lesson structure</p>
+                                <p className="text-[11px] text-slate-600 mt-0.5">
+                                  Detailed module outlines, interactive labs, and toolkit downloads are restricted to signed-in and enrolled learners.
+                                </p>
+                              </div>
+                            </div>
+                            <button
+                              onClick={() => openAuthModal('signin', 'Sign in to view module details and enrol in this programme.')}
+                              className="rounded-lg bg-[#1e7637] hover:bg-emerald-800 px-3.5 py-2 text-[11px] font-bold text-white shrink-0 transition"
+                            >
+                              Log In / Register
+                            </button>
+                          </div>
+                        ) : (
+                          <>
                         {/* Module Interactive Tool & Assessment Deliverable Callout */}
                         {(mod.interactiveActivity || mod.moduleAssessment) && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -957,7 +997,7 @@ export const CourseDetailPage: React.FC = () => {
                             {mod.moduleAssessment && (
                               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1">
                                 <span className="font-mono text-[10px] font-bold text-amber-900 uppercase block">
-                                  Associate Tier Deliverable & Rubric
+                                  {isMunicipal ? 'Practitioner Tier' : 'Associate Tier'} Deliverable & Rubric
                                 </span>
                                 <p className="font-bold text-slate-900 text-xs">
                                   {mod.moduleAssessment.deliverable}
@@ -1064,6 +1104,8 @@ export const CourseDetailPage: React.FC = () => {
                             })}
                           </div>
                         </div>
+                          </>
+                        )}
 
                       </div>
                     )}
@@ -1099,32 +1141,30 @@ export const CourseDetailPage: React.FC = () => {
                   {course.instructor.bio}
                 </p>
                 <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-600 pt-1">
-                  <span>★ {course.instructor.rating} Facilitator Rating</span>
-                  <span>• {course.instructor.studentsCount}+ Practitioners Trained</span>
                   <span>• Southern African Circular Economy Lead</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* ASSOCIATE TIER CERTIFICATION ROADMAP */}
+          {/* CERTIFICATION ROADMAP */}
           <div className="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-6 sm:p-10 space-y-6">
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-900">
-                Accredited Professional Development
+                Practical Circular Development
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
-                ASSOCIATE TIER CERTIFICATION PATHWAY
+                {isMunicipal ? 'PRACTITIONER TIER' : 'ASSOCIATE TIER'} CERTIFICATION PATHWAY
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 mt-1">
-                How to complete and submit your portfolio for Associate tier accreditation in the Zero Waste To Landfill pathway.
+                How to complete and submit your portfolio for your Certificate of Completion in the Zero Waste To Landfill pathway.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
               <div className="bg-white rounded-xl p-4 border border-emerald-200 space-y-1.5 shadow-2xs">
                 <span className="font-mono text-[10px] font-bold text-emerald-800">STEP 1</span>
-                <h4 className="font-bold text-slate-900">Complete Facilitator Masterclasses</h4>
+                <h4 className="font-bold text-slate-900">Complete Facilitator Sessions</h4>
                 <p className="text-slate-600 leading-relaxed text-[11px]">
                   Watch 90% facilitator video walk-throughs across all 5 modules and internalize the ZWL Equation.
                 </p>
@@ -1140,17 +1180,17 @@ export const CourseDetailPage: React.FC = () => {
 
               <div className="bg-white rounded-xl p-4 border border-emerald-200 space-y-1.5 shadow-2xs">
                 <span className="font-mono text-[10px] font-bold text-emerald-800">STEP 3</span>
-                <h4 className="font-bold text-slate-900">Capstone Review & Credential</h4>
+                <h4 className="font-bold text-slate-900">Capstone Review & Certificate</h4>
                 <p className="text-slate-600 leading-relaxed text-[11px]">
-                  Submit your integrated Capstone Transformation Plan for evaluation. Pass with verified Associate credential.
+                  Submit your integrated Capstone Transformation Plan for evaluation to earn your Certificate of Completion.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-emerald-200 pt-4 text-xs">
               <p className="text-slate-700">
-                Questions about Associate tier certification? Contact Duduzile Ntuli directly at{' '}
-                <strong className="font-mono text-emerald-900">duduzile.ntuli@binpack.co.za</strong>
+                Questions about the programme? Contact Binpack Academy at{' '}
+                <strong className="font-mono text-emerald-900">info@binpack.co.za</strong>
               </p>
               <button
                 onClick={() => handleOpenLesson(firstLessonId)}
@@ -1159,6 +1199,14 @@ export const CourseDetailPage: React.FC = () => {
                 Enter Classroom Now
               </button>
             </div>
+          </div>
+
+          {/* LEARNER REVIEWS */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-2">
+            <h2 className="text-lg font-black text-slate-900 tracking-tight">LEARNER REVIEWS</h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Learner reviews will appear here after our first cohort in 2027.
+            </p>
           </div>
 
         </div>

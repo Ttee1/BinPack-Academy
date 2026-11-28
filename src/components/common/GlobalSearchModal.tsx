@@ -69,7 +69,7 @@ export const GlobalSearchModal: React.FC = () => {
       setSelectedEventId(eventId);
       setActiveView('event-detail');
       setIsSearchOpen(false);
-    }, 'Create a profile to purchase tickets and register for live summits.');
+    }, 'Create a profile to purchase tickets and register for live workshops.');
   };
 
   return (
@@ -125,7 +125,7 @@ export const GlobalSearchModal: React.FC = () => {
                 Try searching for "Circular Economy", "BinpackM", "Johannesburg", or "Zero Waste"
               </p>
               <div className="flex flex-wrap justify-center gap-2 mt-4">
-                {['Circular Economy', 'Johannesburg Summit', 'BinpackM IoT', 'Enterprise ESG', 'Township Recycling'].map(
+                {['Circular Economy', 'Johannesburg Workshop', 'BinpackM IoT', 'Enterprise ESG', 'Township Recycling'].map(
                   (tag) => (
                     <button
                       key={tag}

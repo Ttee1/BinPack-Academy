@@ -86,7 +86,7 @@ export const LearnerDashboard: React.FC = () => {
               <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
                 {(user.enrolledCourseIds || []).length > 0
                   ? 'Continue your circular training and complete interactive lessons to advance your skills.'
-                  : 'Start your circular economy journey from scratch. Explore accredited courses and interactive masterclasses below.'}
+                  : 'Start your circular economy journey from scratch. Explore practical courses and live workshops below.'}
               </p>
             </div>
 
@@ -127,7 +127,7 @@ export const LearnerDashboard: React.FC = () => {
           </div>
 
           <div className="rounded-2xl border border-emerald-200/70 bg-white/95 p-4 shadow-xs">
-            <span className="text-xs text-slate-500 font-medium">Accredited Certificates</span>
+            <span className="text-xs text-slate-500 font-medium">My Certificates</span>
             <span className="text-2xl font-black text-emerald-700 block mt-1">
               {safeCertificates.length}
             </span>
@@ -230,7 +230,7 @@ export const LearnerDashboard: React.FC = () => {
             <div>
               <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-emerald-700" />
-                UPCOMING PHYSICAL & HYBRID SUMMITS
+                UPCOMING IN-PERSON & ONLINE WORKSHOPS
               </h2>
               <p className="text-xs text-slate-500">
                 Your registered workshop passes, venues, and digital QR admission passes.
@@ -250,15 +250,15 @@ export const LearnerDashboard: React.FC = () => {
           {safeTickets.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white/90 p-8 text-center">
               <Calendar className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-              <p className="text-sm font-bold text-slate-700">No Summit Passes Yet</p>
+              <p className="text-sm font-bold text-slate-700">No Workshop Tickets Yet</p>
               <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                Explore upcoming physical masterclasses in Soweto and Johannesburg to secure your seat.
+                Explore upcoming live workshops in Johannesburg and online to secure your seat.
               </p>
               <button
                 onClick={() => setActiveView('events')}
                 className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#229938] px-4 py-2 text-xs font-bold text-white hover:bg-[#1a7b2e] transition"
               >
-                Browse Upcoming Summits
+                Browse Upcoming Workshops
               </button>
             </div>
           ) : (
@@ -304,7 +304,7 @@ export const LearnerDashboard: React.FC = () => {
             <div>
               <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <Trophy className="h-4 w-4 text-amber-600" />
-                ACCREDITATION BADGES & MILESTONES
+                CERTIFICATION BADGES & MILESTONES
               </h2>
               <p className="text-xs text-slate-500">
                 Progress incentives unlocked as you master real-world circular economy skills.
@@ -353,7 +353,7 @@ export const LearnerDashboard: React.FC = () => {
             <div>
               <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <Award className="h-4 w-4 text-emerald-700" />
-                YOUR ACCREDITED CERTIFICATES
+                YOUR CERTIFICATES
               </h2>
               <p className="text-xs text-slate-500">
                 Verified digital credentials backed by cryptographically verifiable serial identifiers.

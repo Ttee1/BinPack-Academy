@@ -125,9 +125,12 @@ export const TicketPassModal: React.FC<TicketPassModalProps> = ({ ticket, onClos
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#229938] border border-white/40 p-1 shadow-sm shrink-0">
                   <img
-                    src="https://binpack.co.za/wp-content/uploads/2026/01/Binpack-Logo-For-Dev-150px-x-150px.png"
+                    src="/Binpack-Logo-For-Dev-150px-x-150px.png"
                     alt="Binpack"
                     className="h-full w-full object-contain"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/logo.png';
+                    }}
                   />
                 </div>
                 <div>

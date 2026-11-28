@@ -8,9 +8,6 @@ export const EventsPage: React.FC = () => {
   const { events } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFormat, setSelectedFormat] = useState('All');
-  const [selectedCity, setSelectedCity] = useState('All');
-
-  const cities = ['All', 'Johannesburg', 'Cape Town', 'Nairobi'];
 
   const filteredEvents = useMemo(() => {
     return events.filter((e) => {
@@ -25,12 +22,9 @@ export const EventsPage: React.FC = () => {
       if (selectedFormat !== 'All' && e.format !== selectedFormat) {
         return false;
       }
-      if (selectedCity !== 'All' && e.locationCity !== selectedCity) {
-        return false;
-      }
       return true;
     });
-  }, [events, searchTerm, selectedFormat, selectedCity]);
+  }, [events, searchTerm, selectedFormat]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#edf2ee] via-[#ebf0ec] to-[#e4eae5] py-8 sm:py-12">
@@ -45,13 +39,13 @@ export const EventsPage: React.FC = () => {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
               <Calendar className="h-3.5 w-3.5 text-[#FFD100]" />
-              <span>CIRCULAR WORKSHOPS & SUMMITS</span>
+              <span>CIRCULAR WORKSHOPS & EVENTS</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
               EVENT TICKETING MARKETPLACE
             </h1>
             <p className="text-xs sm:text-sm text-slate-200/90 mt-2 max-w-2xl leading-relaxed">
-              Secure digital tickets for in-person masterclasses, physical workshops, and hybrid interactive conferences. Receive verified QR-code entry passes and delegate materials immediately upon checkout.
+              Secure digital tickets for in-person workshops and online training sessions. Receive verified QR-code entry passes and delegate materials immediately upon checkout.
             </p>
           </div>
         </div>
@@ -64,7 +58,7 @@ export const EventsPage: React.FC = () => {
             <input
               id="events-search-input"
               type="text"
-              placeholder="Search by city, venue, or topic..."
+              placeholder="Search by venue or topic..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full rounded-xl border border-emerald-100 bg-emerald-50/30 py-2 pl-9 pr-4 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
@@ -89,19 +83,6 @@ export const EventsPage: React.FC = () => {
                 </button>
               ))}
             </div>
-
-            {/* City filter */}
-            <select
-              value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-sky-600 focus:outline-none shadow-sm"
-            >
-              {cities.map((city) => (
-                <option key={city} value={city}>
-                  {city === 'All' ? 'All Cities' : city}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
 
@@ -110,7 +91,7 @@ export const EventsPage: React.FC = () => {
           <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-sm">
             <Calendar className="mx-auto h-12 w-12 text-slate-400 mb-3" />
             <h3 className="text-base font-bold text-slate-900">No events found matching your criteria</h3>
-            <p className="text-xs text-slate-600 mt-1">Try resetting the city or format filters.</p>
+            <p className="text-xs text-slate-600 mt-1">Try resetting the search or format filters.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

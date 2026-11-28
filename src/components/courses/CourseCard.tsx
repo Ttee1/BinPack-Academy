@@ -1,7 +1,7 @@
 import React from 'react';
 import { Course } from '../../types';
 import { FormatBadge, formatCurrency } from '../common/FormatBadge';
-import { Star, Clock, BookOpen, MapPin, Calendar, ArrowRight, Ticket, ShoppingBag } from 'lucide-react';
+import { Clock, BookOpen, MapPin, Calendar, ArrowRight, Ticket } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 interface CourseCardProps {
@@ -74,11 +74,13 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
     }, `Create a profile or log in to register and access course materials.`);
   };
 
-  const badgeStyles = {
+  const badgeStyles: Record<string, string> = {
     'BEST SELLER': 'bg-amber-100 text-amber-900 border border-amber-300 font-bold',
     'NEW': 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold',
     'POPULAR': 'bg-sky-100 text-sky-900 border border-sky-300 font-bold',
-    'LIMITED': 'bg-rose-100 text-rose-900 border border-rose-300 font-bold'
+    'LIMITED': 'bg-rose-100 text-rose-900 border border-rose-300 font-bold',
+    'ASSOCIATE TIER': 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold',
+    'PRACTITIONER TIER': 'bg-amber-100 text-amber-900 border border-amber-300 font-bold'
   };
 
   const isZwlCard =
@@ -206,21 +208,6 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
                 : 'border-slate-100 text-slate-500'
             }`}
           >
-            <div
-              className={`flex items-center gap-1 font-semibold ${
-                isZwlCard ? 'text-amber-300' : 'text-amber-600'
-              }`}
-            >
-              <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-              <span>{course.rating.toFixed(1)}</span>
-              <span
-                className={`font-normal ${
-                  isZwlCard ? 'text-slate-400' : 'text-slate-400'
-                }`}
-              >
-                ({course.reviewCount})
-              </span>
-            </div>
             <div className="flex items-center gap-1">
               <BookOpen
                 className={`h-3.5 w-3.5 ${

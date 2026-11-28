@@ -30,6 +30,8 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged,
   updateProfile,
@@ -212,9 +214,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Core Data - Cleared of dummy data and synced with authentic Course 1 & live events
   const [courses, setCourses] = useState<Course[]>(() => {
     try {
-      // Clear legacy dummy cache if present
+      // Clear legacy cache versions so updated course dates and credibility copy load immediately
       localStorage.removeItem('binpack_courses');
-      const saved = localStorage.getItem('binpack_courses_v3');
+      localStorage.removeItem('binpack_courses_v3');
+      const saved = localStorage.getItem('binpack_courses_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -227,7 +230,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [events, setEvents] = useState<TrainingEvent[]>(() => {
     try {
       localStorage.removeItem('binpack_events');
-      const saved = localStorage.getItem('binpack_events_v3');
+      localStorage.removeItem('binpack_events_v3');
+      const saved = localStorage.getItem('binpack_events_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -296,14 +300,55 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
+  const syncTicketWithCatalog = (ticket: UserTicket): UserTicket => {
+    const matchedCourse = COURSES.find(
+      (c) => c.id === ticket.courseId || c.id === ticket.eventId || c.title === ticket.eventTitle
+    );
+    const matchedEvent = EVENTS.find(
+      (e) => e.id === ticket.eventId || e.title === ticket.eventTitle
+    );
+    const legacyVenueRegex = /Sandton|Rivonia|Civic Centre|Braamfontein|Learning Pavilion|Online Reading Portal|4K|Soweto/i;
+    const legacyDateRegex = /2026/i;
+
+    const updatedVenue =
+      !ticket.venue || legacyVenueRegex.test(ticket.venue)
+        ? matchedCourse?.venue || matchedEvent?.venue || 'Johannesburg (venue to be confirmed) / Online'
+        : ticket.venue;
+
+    const updatedAddress =
+      !ticket.address || legacyVenueRegex.test(ticket.address)
+        ? matchedCourse?.address || matchedEvent?.address || 'Johannesburg (venue to be confirmed)'
+        : ticket.address;
+
+    const updatedCity =
+      !ticket.locationCity || /Sandton|Cape Town|Nairobi|Soweto/i.test(ticket.locationCity)
+        ? matchedCourse?.locationCity || matchedEvent?.locationCity || 'Johannesburg'
+        : ticket.locationCity;
+
+    const updatedDate =
+      !ticket.eventDate || legacyDateRegex.test(ticket.eventDate)
+        ? matchedCourse?.date || matchedEvent?.date || '16 February 2027'
+        : ticket.eventDate;
+
+    return {
+      ...ticket,
+      venue: updatedVenue,
+      address: updatedAddress,
+      locationCity: updatedCity,
+      eventDate: updatedDate
+    };
+  };
+
   const [tickets, setTickets] = useState<UserTicket[]>(() => {
     try {
       const saved = localStorage.getItem('binpack_tickets') || localStorage.getItem('apex_tickets');
-      if (!saved) return INITIAL_TICKETS;
+      if (!saved) return INITIAL_TICKETS.map(syncTicketWithCatalog);
       const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed : INITIAL_TICKETS;
+      return Array.isArray(parsed)
+        ? parsed.map(syncTicketWithCatalog)
+        : INITIAL_TICKETS.map(syncTicketWithCatalog);
     } catch {
-      return INITIAL_TICKETS;
+      return INITIAL_TICKETS.map(syncTicketWithCatalog);
     }
   });
 
@@ -386,6 +431,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Firebase Auth Lifecycle & Firestore Sync
   useEffect(() => {
+    // Handle Google redirect sign-in completion if triggered via redirect fallback
+    getRedirectResult(auth).catch((err) => {
+      console.warn('Google redirect result note:', err);
+    });
+
     const unsubscribe = onAuthStateChanged(auth, async (fUser) => {
       setFirebaseUser(fUser);
       setIsAuthLoading(false);
@@ -397,6 +447,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           if (userSnap.exists()) {
             const data = userSnap.data();
+            const resolvedAvatar =
+              data.photoURL ||
+              data.avatar ||
+              localStorage.getItem(`binpack_avatar_${fUser.uid}`) ||
+              fUser.photoURL ||
+              '/profile_pic.jpg';
+
             setUser((prev) => ({
               ...prev,
               id: fUser.uid,
@@ -406,6 +463,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               role: data.role || prev.role,
               company: data.company || prev.company,
               phone: data.phone || prev.phone,
+              avatar: resolvedAvatar,
               level: data.level ?? prev.level,
               xp: data.xp ?? prev.xp,
               streakDays: data.streakDays ?? prev.streakDays,
@@ -415,13 +473,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }));
           } else {
             // First time Firebase user - seed initial user profile in Firestore
+            const initialAvatar = fUser.photoURL || localStorage.getItem(`binpack_avatar_${fUser.uid}`) || '/profile_pic.jpg';
             const initialDoc = {
               uid: fUser.uid,
               email: fUser.email || '',
               displayName: fUser.displayName || 'Circular Learner',
               role: 'Circular Economy Practitioner',
               company: 'Binpack Academy',
-              phone: '+27 82 555 0194',
+              phone: '',
+              avatar: initialAvatar,
+              photoURL: initialAvatar,
               level: 1,
               xp: 0,
               streakDays: 0,
@@ -438,7 +499,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               email: initialDoc.email,
               role: initialDoc.role,
               company: initialDoc.company,
-              phone: initialDoc.phone
+              phone: initialDoc.phone,
+              avatar: initialAvatar
             }));
           }
 
@@ -448,12 +510,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             if (!ticketsSnap.empty) {
               const loadedTickets: UserTicket[] = [];
               ticketsSnap.forEach((tSnap) => {
-                loadedTickets.push(tSnap.data() as UserTicket);
+                const rawTicket = tSnap.data() as UserTicket;
+                const synced = syncTicketWithCatalog(rawTicket);
+                loadedTickets.push(synced);
+                if (
+                  synced.venue !== rawTicket.venue ||
+                  synced.address !== rawTicket.address ||
+                  synced.locationCity !== rawTicket.locationCity ||
+                  synced.eventDate !== rawTicket.eventDate
+                ) {
+                  updateDoc(doc(db, 'users', fUser.uid, 'tickets', tSnap.id), {
+                    venue: synced.venue,
+                    address: synced.address,
+                    locationCity: synced.locationCity,
+                    eventDate: synced.eventDate
+                  }).catch(() => {});
+                }
               });
               if (loadedTickets.length > 0) {
                 setTickets((prev) => {
                   const map = new Map<string, UserTicket>();
-                  prev.forEach((t) => map.set(t.id, t));
+                  prev.map(syncTicketWithCatalog).forEach((t) => map.set(t.id, t));
                   loadedTickets.forEach((t) => map.set(t.id, t));
                   return Array.from(map.values());
                 });
@@ -531,7 +608,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const finalName = displayName?.trim() || email.split('@')[0];
     const finalRole = role?.trim() || 'Circular Economy Practitioner';
     const finalCompany = company?.trim() || 'Binpack Academy';
-    const finalPhone = phone?.trim() || '+27 82 555 0194';
+    const finalPhone = phone?.trim() || '';
 
     if (cred.user) {
       try {
@@ -583,10 +660,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const signInWithGoogle = async () => {
-    const cred = await signInWithPopup(auth, googleProvider);
-    if (cred.user) {
+    let cred;
+    try {
+      cred = await signInWithPopup(auth, googleProvider);
+    } catch (popupErr: any) {
+      if (
+        popupErr?.code === 'auth/popup-blocked' ||
+        popupErr?.code === 'auth/cancelled-popup-request' ||
+        popupErr?.message?.includes('popup')
+      ) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      throw popupErr;
+    }
+
+    if (cred && cred.user) {
       const userDocRef = doc(db, 'users', cred.user.uid);
       const snap = await getDoc(userDocRef);
+      const storedAvatar =
+        (snap.exists() ? (snap.data().photoURL || snap.data().avatar) : null) ||
+        localStorage.getItem(`binpack_avatar_${cred.user.uid}`) ||
+        cred.user.photoURL ||
+        '/profile_pic.jpg';
+
       if (!snap.exists()) {
         const initialName = cred.user.displayName || 'Circular Learner';
         const newDoc = {
@@ -595,7 +692,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           displayName: initialName,
           role: 'Circular Economy Practitioner',
           company: 'Binpack Academy',
-          phone: '+27 82 555 0194',
+          phone: cred.user.phoneNumber || '',
+          avatar: storedAvatar,
+          photoURL: storedAvatar,
           level: 1,
           xp: 0,
           streakDays: 0,
@@ -611,14 +710,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           email: cred.user.email || '',
           role: 'Circular Economy Practitioner',
           company: 'Binpack Academy',
-          phone: '+27 82 555 0194',
-          avatar: cred.user.photoURL || '/profile_pic.jpg',
+          phone: cred.user.phoneNumber || '',
+          avatar: storedAvatar,
           level: 1,
           xp: 0,
           streakDays: 0,
           lastActiveDate: new Date().toISOString(),
           enrolledCourseIds: []
         });
+      } else {
+        const data = snap.data();
+        setUser((prev) => ({
+          ...prev,
+          id: cred.user.uid,
+          uid: cred.user.uid,
+          name: data.displayName || cred.user.displayName || prev.name,
+          email: cred.user.email || prev.email,
+          role: data.role || prev.role,
+          company: data.company || prev.company,
+          phone: data.phone || prev.phone,
+          avatar: storedAvatar,
+          level: data.level ?? prev.level,
+          xp: data.xp ?? prev.xp,
+          streakDays: data.streakDays ?? prev.streakDays,
+          enrolledCourseIds: Array.isArray(data.enrolledCourseIds) && data.enrolledCourseIds.length > 0
+            ? Array.from(new Set([...prev.enrolledCourseIds, ...data.enrolledCourseIds]))
+            : prev.enrolledCourseIds
+        }));
       }
     }
     showToast('Google Sign-In Successful', 'Authenticated with Google via Firebase Auth.', 'success');
@@ -696,6 +814,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Persist to Firestore if user has a Firebase UID
     const activeUid = firebaseUser?.uid || user.uid || (auth.currentUser ? auth.currentUser.uid : null);
     if (activeUid) {
+      if (data.avatar) {
+        try {
+          localStorage.setItem(`binpack_avatar_${activeUid}`, data.avatar);
+        } catch (e) {
+          console.warn('Local avatar cache note:', e);
+        }
+      }
       try {
         const userDocRef = doc(db, 'users', activeUid);
         updateDoc(userDocRef, {
@@ -1022,8 +1147,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }),
       finalScore,
       certificateId: certNumber,
-      instructorName: course?.instructor.name || 'Simphiwe Mthembu',
-      instructorTitle: course?.instructor.role || 'Lead Circular Practitioner'
+      instructorName: course?.instructor.name || 'Duduzile Ntuli',
+      instructorTitle: course?.instructor.role || 'Founder & Circular Economy Lead'
     };
 
     setCertificates((prev) => [newCert, ...prev]);
@@ -1046,7 +1171,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }));
 
-    addXP(200, 'Course Mastered & Certified! +200 XP');
+    addXP(200, 'Course Completed! +200 XP');
 
     // Add notification
     const certNotif: AppNotification = {
@@ -1150,7 +1275,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses(updatedCourses);
 
     try {
-      localStorage.setItem('binpack_courses_v3', JSON.stringify(updatedCourses));
+      localStorage.setItem('binpack_courses_v4', JSON.stringify(updatedCourses));
     } catch (e) {
       console.error(e);
     }
@@ -1191,7 +1316,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses((prev) => {
       const updated = [newCourseData, ...prev];
       try {
-        localStorage.setItem('binpack_courses_v3', JSON.stringify(updated));
+        localStorage.setItem('binpack_courses_v4', JSON.stringify(updated));
       } catch (e) {
         console.error(e);
       }
@@ -1248,9 +1373,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         eventTitle: item.title,
         eventDate: item.eventDate || matchedCourse?.date || 'Upcoming Saturday',
         eventTime: matchedCourse?.time || '09:00 – 16:30 SAST',
-        venue: item.venue || matchedCourse?.venue || 'Binpack Circular Innovation Hub, Soweto',
-        address: matchedCourse?.address || '8114 Vilakazi Precinct, Orlando West, Soweto, 1804',
-        locationCity: matchedCourse?.locationCity || 'Soweto',
+        venue: item.venue || matchedCourse?.venue || 'Johannesburg (venue to be confirmed)',
+        address: matchedCourse?.address || 'Johannesburg, Gauteng (venue details confirmed upon registration)',
+        locationCity: matchedCourse?.locationCity || 'Johannesburg',
         ticketTypeName: item.ticketTypeName || 'STANDARD SEAT',
         price: item.price,
         purchasedAt: new Date().toISOString(),

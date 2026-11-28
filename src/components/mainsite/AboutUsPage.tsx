@@ -26,7 +26,7 @@ export const AboutUsPage: React.FC = () => {
       id: '03',
       title: 'Community Education',
       fullTitle: 'Foster Community Engagement and Education',
-      desc: 'An informed community is essential for effective waste minimization. We aim to enhance public awareness and education through accredited workshops and masterclasses in townships and neighborhoods.',
+      desc: 'An informed community is essential for effective waste minimization. We aim to enhance public awareness and education through practical workshops in townships and neighborhoods.',
       imgSrc: '/assets/about/sa_community_education_1790413911129.jpg'
     },
     {
@@ -58,10 +58,12 @@ export const AboutUsPage: React.FC = () => {
       <section className="relative py-20 sm:py-28 bg-slate-950 overflow-hidden border-b border-black/20">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://hvtijepfqdowhvignrum.supabase.co/storage/v1/object/public/Binpack%20images/1790257216654-01a0d3a4-fd20-70d4-9bb7-96300c893c78.jpeg"
+            src="/hero_banner.jpg"
             alt="About Binpack Mission and Operations"
             className="h-full w-full object-cover object-center"
-            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/assets/about/sa_resource_recovery_1790413892323.jpg';
+            }}
           />
           {/* Subtle multi-layer overlay with opacity reduced by 5% so the image is more visible */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/25 lg:to-slate-950/15" />
@@ -74,7 +76,7 @@ export const AboutUsPage: React.FC = () => {
               Transforming waste into a <span className="text-[#229938] drop-shadow-sm">valuable resource</span>.
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed drop-shadow-sm max-w-2xl">
-              Leading the transition towards a zero-waste-to-landfill circular economy across South Africa through smart logistics, community empowerment, and accredited education.
+              Leading the transition towards a zero-waste-to-landfill circular economy across South Africa through smart logistics, community empowerment, and practical education.
             </p>
           </div>
         </div>
@@ -104,7 +106,7 @@ export const AboutUsPage: React.FC = () => {
                   Vision Statement
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  At Binpack, we envision a world where waste is a resource, not a burden. Our goal is to create a sustainable future by revolutionizing waste management practices and promoting a circular economy. We aspire to lead the global transition towards greener, more efficient waste solutions that enhance the quality of life and preserve the planet for future generations.
+                  We envision South African communities where waste is valued as a resource, not a burden — and where young people and local residents are the skilled practitioners, collectors and entrepreneurs building the circular economy. Starting in Soweto, we want every township, town and city to keep its waste out of landfill through the work of its own people.
                 </p>
               </div>
 
@@ -113,7 +115,7 @@ export const AboutUsPage: React.FC = () => {
                   Mission Statement
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Our mission at Binpack is to innovate and implement cutting-edge waste management technologies that reduce environmental impact and optimize resource recovery. We are committed to fostering partnerships with communities, businesses, and governments to develop sustainable waste solutions. Through education, collaboration, and responsible practices, we aim to empower people to make informed choices that contribute to a cleaner, healthier world.
+                  Binpack puts people at the centre of waste transformation. We train and certify community members, young people, municipal officials and practitioners in the ZWL Equation™ — People + Process + Technology = Zero Waste To Landfill. We create fair, dignified livelihoods for collectors and reclaimers. And we work alongside communities, municipalities and businesses so that every waste solution is designed with the people who will live with it.
                 </p>
               </div>
             </ScrollReveal>
@@ -161,7 +163,7 @@ export const AboutUsPage: React.FC = () => {
                     Explore the Binpack Academy
                   </h3>
                   <p className="text-sm text-slate-200/95 max-w-2xl leading-relaxed">
-                    Binpack Academy directly operationalizes our education and capacity-building objectives by delivering accredited training, toolkits, and practitioner certificates to learners across South Africa.
+                    Binpack Academy directly operationalizes our education and capacity-building objectives by delivering training, toolkits and Binpack practitioner certificates to learners across South Africa.
                   </p>
                 </div>
                 <button

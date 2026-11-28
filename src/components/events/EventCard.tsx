@@ -9,10 +9,12 @@ interface EventCardProps {
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
-  const { setActiveView, setSelectedEventId, requireAuthForAction } = useApp();
+  const { setActiveView, setSelectedEventId, requireAuthForAction, tickets } = useApp();
 
   const minPrice = event.ticketTypes?.length ? Math.min(...event.ticketTypes.map((t) => t.price)) : 0;
-  const totalAvailable = event.ticketTypes?.reduce((acc, t) => acc + (t.availableTickets || 0), 0) ?? 0;
+  const bookedForEvent = (tickets || []).filter((t) => t.eventId === event.id && t.status !== 'CANCELLED').length;
+  const baseAvailable = event.ticketTypes?.reduce((acc, t) => acc + (t.availableTickets || 0), 0) ?? 0;
+  const totalAvailable = Math.max(0, baseAvailable - bookedForEvent);
 
   const handleClick = () => {
     requireAuthForAction(() => {
