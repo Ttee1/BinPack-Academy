@@ -3,6 +3,7 @@ import { Course } from '../../types';
 import { FormatBadge, formatCurrency } from '../common/FormatBadge';
 import { Clock, BookOpen, MapPin, Calendar, ArrowRight, Ticket } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { isCohortUpcoming } from '../../data/mockData';
 
 interface CourseCardProps {
   course: Course;
@@ -84,7 +85,17 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
   };
 
   const isZwlCard =
-    course.id === 'course-zwl-individuals' || course.id === 'course-zwl-municipalities';
+    course.id === 'course-zwl-individuals' ||
+    course.id === 'course-zwl-municipalities' ||
+    course.id === 'course-zwl-private-sector';
+
+  const nextUpcomingCohort = course.upcomingCohorts?.find((c) =>
+    isCohortUpcoming(c.endIsoDate, c.isoDate)
+  );
+  const displayCohortDate =
+    course.endIsoDate && !isCohortUpcoming(course.endIsoDate, course.isoDate) && nextUpcomingCohort
+      ? nextUpcomingCohort.dates
+      : course.date;
 
   return (
     <div
@@ -187,7 +198,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
                       isZwlCard ? 'text-white' : 'text-sky-600'
                     }`}
                   />
-                  {course.date}
+                  {displayCohortDate}
                 </span>
                 <span
                   className={`font-semibold ${

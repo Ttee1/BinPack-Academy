@@ -504,11 +504,11 @@ export const UserProfilePage: React.FC = () => {
                             <div className="flex items-center gap-3 text-[11px] text-slate-600 pl-6 pt-1">
                               <span className="flex items-center gap-1">
                                 <Calendar className="h-3 w-3 text-slate-400" />
-                                {course.date || '16 February 2027'}
+                                {course.date || '15 February 2027'}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3 w-3 text-slate-400" />
-                                {course.time || '09:00 – 16:30 SAST'}
+                                {course.time || 'Mon–Fri, 09:00 – 13:00 SAST, lunch included'}
                               </span>
                             </div>
                           </div>

@@ -1,13 +1,16 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { EventCard } from '../events/EventCard';
-import { LEARNING_PATHWAY } from '../../data/mockData';
+import { LEARNING_PATHWAY, isCohortUpcoming } from '../../data/mockData';
 import { Calendar, ArrowRight, CheckCircle2, Lock, Sparkles, Trophy, Award } from 'lucide-react';
 import { formatCurrency } from '../common/FormatBadge';
 
 export const HomeEventSpotlight: React.FC = () => {
   const { events, setActiveView, setSelectedCourseId, setSelectedEventId, hasProfile, requireAuthForAction } = useApp();
-  const spotlightEvents = events.slice(0, 2);
+  const spotlightEvents = events
+    .filter((e) => isCohortUpcoming(e.endIsoDate, e.isoDate))
+    .sort((a, b) => (a.isoDate || '').localeCompare(b.isoDate || ''))
+    .slice(0, 3);
 
   return (
     <section className="py-16 sm:py-20 border-b border-slate-200/80 bg-gradient-to-b from-[#e6ece7] via-[#ebf0ec] to-[#e1e7e2]">
@@ -19,13 +22,13 @@ export const HomeEventSpotlight: React.FC = () => {
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">
                 <Calendar className="h-3.5 w-3.5 text-emerald-600" />
-                <span>IN-PERSON WORKSHOPS</span>
+                <span>2027 IN-PERSON COHORTS</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                UPCOMING LIVE WORKSHOPS
+                UPCOMING 2027 COHORTS
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-                Reserve your seat at our practical, in-person workshops in Johannesburg or online, with verified digital tickets.
+                Reserve your in-person seat in Johannesburg (Mon–Fri, 09:00–13:00 SAST, lunch included), capped at 25 seats per cohort.
               </p>
             </div>
 
@@ -33,17 +36,17 @@ export const HomeEventSpotlight: React.FC = () => {
               onClick={() => {
                 requireAuthForAction(
                   () => setActiveView('events'),
-                  'Create a profile to purchase tickets and register for live workshops.'
+                  'Create a profile to purchase tickets and register for 2027 in-person cohorts.'
                 );
               }}
               className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 hover:text-emerald-900 transition"
             >
-              <span>Explore all events & tickets</span>
+              <span>Explore all 14 cohorts in 2027</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {spotlightEvents.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}

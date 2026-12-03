@@ -107,9 +107,9 @@ export const LearningFormatBadge: React.FC<LearningFormatBadgeProps> = ({
 
 export const formatCurrency = (amount?: number | null): string => {
   if (amount === undefined || amount === null || isNaN(Number(amount))) {
-    return 'R 0';
+    return 'R0';
   }
-  return `R ${Number(amount).toLocaleString('en-ZA')}`;
+  return `R${Number(amount).toLocaleString('en-ZA')}`;
 };
 
 

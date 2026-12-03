@@ -223,12 +223,20 @@ export interface Course {
   hybridInPersonDate?: string;
   hybridVenue?: string;
 
-  // Physical In-Person Training & Ticket Details
+  whyBinpack?: string[];
+  upcomingCohorts?: {
+    cohortNumber: number;
+    dates: string;
+    isoDate: string;
+    endIsoDate: string;
+    eventId: string;
+  }[];
   venue: string;
   address: string;
   locationCity: string;
   date: string;
   isoDate?: string;
+  endIsoDate?: string;
   time: string;
   ticketTypes: TicketType[];
   agenda?: EventAgendaItem[];
@@ -259,9 +267,13 @@ export interface TrainingEvent {
   title: string;
   slug: string;
   format: 'in-person' | 'hybrid';
-  date: string; // e.g. '14 October 2026'
+  cohortNumber?: number;
+  courseId?: string;
+  capacity?: number;
+  date: string; // e.g. 'Mon 15 – Fri 19 February 2027'
   isoDate: string;
-  time: string; // e.g. '09:00 - 17:00 SAST'
+  endIsoDate?: string;
+  time: string; // e.g. 'Mon–Fri, 09:00 – 13:00 SAST, lunch included'
   locationCity: string;
   venue: string;
   address: string;

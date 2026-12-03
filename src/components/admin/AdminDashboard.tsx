@@ -54,7 +54,7 @@ export const AdminDashboard: React.FC = () => {
     title: '',
     city: 'Johannesburg',
     venue: 'Johannesburg (venue to be confirmed)',
-    date: '16 February 2027',
+    date: '15 February 2027',
     format: 'in-person' as any,
     price: 999
   });
@@ -94,8 +94,8 @@ export const AdminDashboard: React.FC = () => {
       venue: 'Johannesburg (venue to be confirmed)',
       address: 'Johannesburg, Gauteng (venue details confirmed upon registration)',
       locationCity: 'Johannesburg',
-      date: '16 February 2027',
-      time: 'Self-Paced / Scheduled Workshops',
+      date: '15 February 2027',
+      time: 'Mon–Fri, 09:00 – 13:00 SAST, lunch included',
       ticketTypes: []
     };
     addCourse(created);

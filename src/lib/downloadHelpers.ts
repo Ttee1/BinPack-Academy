@@ -303,7 +303,7 @@ export function downloadInvoicePdf(orderNumber: string, orderData?: {
   // Line items
   const items = orderData?.items?.length
     ? orderData.items
-    : [{ title: 'ZWL Zero Waste Living Cohort Workshop & Toolkit Vault', price: 4500, quantity: 1 }];
+    : [{ title: 'ZWL Zero Waste To Landfill Cohort Workshop & Toolkit Vault', price: 4500, quantity: 1 }];
 
   let itemY = tableY + 14;
   let subtotal = 0;
@@ -516,7 +516,7 @@ export function downloadToolkitGuidePdf(): void {
   doc.setFontSize(12);
   doc.text('Why Transformation Efforts Fail in Waste & Municipal Management', 15, 28);
   doc.setFontSize(9);
-  doc.text('Official Binpack Zero Waste Living (ZWL) Curriculum • Module 1 Foundation', 15, 36);
+  doc.text('Official Binpack Zero Waste To Landfill (ZWL) Curriculum • Module 1 Foundation', 15, 36);
 
   let curY = 58;
 

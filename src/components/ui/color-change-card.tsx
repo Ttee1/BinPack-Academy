@@ -19,9 +19,9 @@ export interface CardProps {
   accentColor?: CardAccentColor;
 }
 
-const letterVariants: Variants = {
+const headingVariants: Variants = {
   hover: {
-    y: "-50%",
+    y: -3,
   },
 };
 
@@ -79,24 +79,6 @@ const accentStyles: Record<
   }
 };
 
-export const AnimatedLetter = ({ letter }: { letter: string; key?: React.Key }) => {
-  if (letter === " ") {
-    return <span className="inline-block w-1.5">&nbsp;</span>;
-  }
-  return (
-    <div className="inline-block h-[26px] sm:h-[30px] overflow-hidden font-bold text-lg sm:text-xl">
-      <motion.span
-        className="flex min-w-[2px] flex-col"
-        style={{ y: "0%" }}
-        variants={letterVariants}
-        transition={{ duration: 0.4 }}
-      >
-        <span>{letter}</span>
-        <span>{letter}</span>
-      </motion.span>
-    </div>
-  );
-};
 
 export const Card: React.FC<CardProps> = ({
   number: _number,
@@ -148,18 +130,13 @@ export const Card: React.FC<CardProps> = ({
                 {tag}
               </p>
             )}
-            <h4
-              aria-label={heading}
-              className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-white font-extrabold text-2xl sm:text-3xl lg:text-[2rem] drop-shadow-md tracking-tight leading-tight"
+            <motion.h4
+              variants={headingVariants}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="text-white font-bold text-lg sm:text-xl drop-shadow-md tracking-tight leading-tight"
             >
-              {heading.split(" ").map((word, wIdx) => (
-                <span key={wIdx} aria-hidden="true" className="inline-flex whitespace-nowrap">
-                  {word.split("").map((letter, lIdx) => (
-                    <AnimatedLetter letter={letter} key={lIdx} />
-                  ))}
-                </span>
-              ))}
-            </h4>
+              {heading}
+            </motion.h4>
           </div>
 
           {/* Action Arrow Icon Button with sharp corners matching the card style */}

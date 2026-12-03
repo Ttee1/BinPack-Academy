@@ -1,5 +1,32 @@
-import { Course, TrainingEvent, Instructor, BadgeAchievement, UserProfile, AppNotification, UserCourseProgress, UserTicket } from '../types';
-import { ZWL_INDIVIDUAL_MODULES, ZWL_MUNICIPAL_MODULES } from './zwlCurriculumData';
+import {
+  Course,
+  TrainingEvent,
+  Instructor,
+  BadgeAchievement,
+  UserProfile,
+  AppNotification,
+  UserCourseProgress,
+  UserTicket
+} from '../types';
+import {
+  ZWL_INDIVIDUAL_MODULES,
+  ZWL_MUNICIPAL_MODULES,
+  ZWL_PRIVATE_SECTOR_MODULES
+} from './zwlCurriculumData';
+
+export function getTodayLocalIso(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function isCohortUpcoming(endIsoDate?: string, isoDate?: string): boolean {
+  const cutoff = endIsoDate || isoDate;
+  if (!cutoff) return true;
+  return cutoff >= getTodayLocalIso();
+}
 
 export const INSTRUCTORS: Instructor[] = [
   {
@@ -7,13 +34,36 @@ export const INSTRUCTORS: Instructor[] = [
     name: 'Duduzile Ntuli',
     role: 'Founder & Circular Economy Lead',
     company: 'Binpack',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    avatar: '/assets/aistudio/Screenshot_2026-09-10_at_20.07.06_8fb49a7c.png',
     bio: "Developer of the ZWL Equation — Africa's first structured practitioner framework for human change management in the waste and circular economy sector. Co-designing sustainable interventions across Southern African municipalities, enterprise supply chains, and green micro-enterprises.",
-    coursesCount: 1,
+    coursesCount: 3,
     socials: {
       linkedin: 'https://linkedin.com',
       website: 'https://www.binpack.co.za'
     }
+  }
+];
+
+const COHORT_VENUE = 'Johannesburg (venue to be confirmed)';
+const COHORT_TIME = 'Mon–Fri, 09:00 – 13:00 SAST, lunch included';
+
+const MON_FRI_DAILY_SCHEDULE = [
+  {
+    time: '08:30 – 09:00',
+    title: 'Registration & Morning Welcome (Daily Mon–Fri)',
+    description: 'Check-in with digital QR pass, tea/coffee, printed learning materials, and printed ZWL Toolkit handover on Day 1.'
+  },
+  {
+    time: '09:00 – 13:00',
+    title: 'Half-Day Facilitator-Led Module (1 Module per Day, Mon–Fri)',
+    speakerName: 'Duduzile Ntuli',
+    description:
+      'Mon: Module 1 (Diagnosing Risk) • Tue: Module 2 (Stakeholder & Empathy Mapping) • Wed: Module 3 (Policy & SOP Design) • Thu: Module 4 (Resourcing & Buy-In) • Fri: Module 5 (Sequencing & Capstone Plan).'
+  },
+  {
+    time: '13:00 – 14:00',
+    title: 'Lunch & Practitioner Peer Exchange (Included Daily)',
+    description: 'Daily seated lunch included for all 25 cohort participants, with informal peer networking and facilitator Q&A.'
   }
 ];
 
@@ -28,8 +78,10 @@ export const COURSES: Course[] = [
     format: 'reading',
     level: 'Intermediate',
     durationHours: 17.5,
-    shortDescription: 'A change-management and transformation design course grounded in the ZWL Equation: People + Process + Technology = Zero Waste To Landfill. Five half-day modules aligned to the Associate tier.',
-    description: 'This course equips individual waste management professionals, sustainability consultants, students, and entrepreneurs with a structured, practitioner-tested framework for designing and delivering waste and circular economy work that succeeds on the first attempt.\n\nGrounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen repeatedly across the waste sector: technically sound projects, proposals, and pitches stalling or failing because the human and procedural groundwork was never laid before implementation.\n\nUsing a design thinking approach, participants learn to rethink and redesign their own projects and client engagements with people at the centre of the value chain. This is not a waste engineering or technical operations course. It is a change-management and transformation design course, purpose-built for anyone applying the ZWL Equation in their own capacity — whether consulting, freelancing, studying, or building a venture.',
+    shortDescription:
+      'A change-management and transformation design course grounded in the ZWL Equation: People + Process + Technology = Zero Waste To Landfill. Five half-day modules aligned to the Associate tier.',
+    description:
+      'This course equips individual waste management professionals, sustainability consultants, students, and entrepreneurs with a structured, practitioner-tested framework for designing and delivering waste and circular economy work that succeeds on the first attempt.\n\nGrounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen repeatedly across the waste sector: technically sound projects, proposals, and pitches stalling or failing because the human and procedural groundwork was never laid before implementation.\n\nUsing a design thinking approach, participants learn to rethink and redesign their own projects and client engagements with people at the centre of the value chain. This is not a waste engineering or technical operations course. It is a change-management and transformation design course, purpose-built for anyone applying the ZWL Equation in their own capacity — whether consulting, freelancing, studying, or building a venture.',
     statHighlights: [
       {
         value: '90%',
@@ -42,12 +94,14 @@ export const COURSES: Course[] = [
         source: 'AGSA 2024-25'
       }
     ],
-    whoItsFor: 'Individual waste management professionals, sustainability consultants, students and early-career practitioners, and entrepreneurs building a circular economy venture, who want to build applied, credentialed skill in people-centred transformation design.',
+    whoItsFor:
+      'Individual waste management professionals, sustainability consultants, students and early-career practitioners, and entrepreneurs building a circular economy venture, who want to build applied, credentialed skill in people-centred transformation design.',
     formatPoints: [
-      'Five half-day modules, delivered as a cohort programme or condensed workshop format',
+      'Five half-day modules, Monday to Friday (09:00–13:00), in person in Johannesburg',
       'Practical, applied methodology — design thinking exercises, not lecture-only delivery',
       'Aligned to the Associate tier of the ZWL Certification pathway',
-      'Facilitator-led, with templates and take-home tools for immediate application to your own projects'
+      'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+      '25 seats per cohort, facilitator-led with templates applied directly to your own projects'
     ],
     learningOutcomes: [
       'Diagnose where a waste or circular economy project is at risk of failure by identifying gaps between the People, Process, and Technology dimensions of the ZWL Equation, before committing time or resources.',
@@ -88,24 +142,67 @@ export const COURSES: Course[] = [
         duration: 'Half-day'
       }
     ],
+    whyBinpack: [
+      "Binpack is the developer of the ZWL Equation — Africa's first structured practitioner framework for human change management in the waste and circular economy sector. The framework is positioned as complementary to, not competing with, technical and engineering training: it addresses the human and procedural layer that determines whether a technically sound project actually succeeds.",
+      'As demand grows for practitioners who can work across the human, policy, and technical dimensions of circular economy work, individuals who build this foundation early are better positioned for consulting, employment, and entrepreneurial opportunities in the sector. This course is aligned to the Associate tier of the ZWL Certification pathway.'
+    ],
+    upcomingCohorts: [
+      {
+        cohortNumber: 1,
+        dates: 'Mon 15 – Fri 19 February 2027',
+        isoDate: '2027-02-15',
+        endIsoDate: '2027-02-19',
+        eventId: 'cohort-01-zwl-individuals-feb-2027'
+      },
+      {
+        cohortNumber: 4,
+        dates: 'Mon 19 – Fri 23 April 2027',
+        isoDate: '2027-04-19',
+        endIsoDate: '2027-04-23',
+        eventId: 'cohort-04-zwl-individuals-apr-2027'
+      },
+      {
+        cohortNumber: 6,
+        dates: 'Mon 7 – Fri 11 June 2027',
+        isoDate: '2027-06-07',
+        endIsoDate: '2027-06-11',
+        eventId: 'cohort-06-zwl-individuals-jun-2027'
+      },
+      {
+        cohortNumber: 9,
+        dates: 'Mon 16 – Fri 20 August 2027',
+        isoDate: '2027-08-16',
+        endIsoDate: '2027-08-20',
+        eventId: 'cohort-09-zwl-individuals-aug-2027'
+      },
+      {
+        cohortNumber: 12,
+        dates: 'Mon 11 – Fri 15 October 2027',
+        isoDate: '2027-10-11',
+        endIsoDate: '2027-10-15',
+        eventId: 'cohort-12-zwl-individuals-oct-2027'
+      }
+    ],
     price: 1850,
     coverImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
     badge: 'ASSOCIATE TIER',
-    venue: 'Johannesburg (venue to be confirmed) / Online',
-    address: 'Johannesburg (venue to be confirmed)',
+    venue: COHORT_VENUE,
+    address: COHORT_VENUE,
     locationCity: 'Johannesburg',
-    date: '16 February 2027',
-    isoDate: '2027-02-16',
-    time: '09:00 – 16:30 SAST',
-    onlineAccessIncluded: true,
+    date: '15 February 2027',
+    isoDate: '2027-02-15',
+    endIsoDate: '2027-02-19',
+    time: COHORT_TIME,
+    onlineAccessIncluded: false,
     supportedFormats: ['reading'],
     ticketTypes: [
       {
         id: 'tkt-zwl-toolkit',
         name: 'DIGITAL TOOLKIT & INDIVIDUAL ACCESS',
         price: 1250,
-        description: 'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Associate certification.',
-        availableTickets: 50,
+        description:
+          'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Associate certification.',
+        availableTickets: 25,
         perks: [
           'All 5 Fillable Toolkits (Diagnostic, Mapping, Guide, Roadmap, Checklist)',
           'Self-Paced Digital LMS Vault Access',
@@ -117,67 +214,32 @@ export const COURSES: Course[] = [
         id: 'tkt-zwl-associate',
         name: 'ASSOCIATE TIER PACKAGE PASS',
         price: 1850,
-        description: 'Full 5 half-day programme package access (17.5 hours), live facilitator-led design thinking workshops, assessment of 5 submissions, and official Associate Tier Credential.',
+        description:
+          'Full 5 half-day in-person cohort (Mon–Fri, 09:00–13:00), lunch each day, printed learning materials, printed toolkit, and Associate Tier Certificate of Completion.',
         availableTickets: 25,
         perks: [
-          'Full 5 Half-Day Programme Package (17.5 Total Hours)',
-          'Facilitated Design Thinking Breakouts & Mentor Reviews',
-          'Assessment on all 5 module submissions + Capstone plan',
-          'Official Associate Tier Credential upon completion',
-          'In-person seat or live online attendance'
+          'In-person seat',
+          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+          'Full 5 Half-Day Programme Package (Mon–Fri, 09:00–13:00)',
+          'Facilitated Design Thinking Breakouts & Assessment of 5 Submissions'
         ]
       },
       {
         id: 'tkt-zwl-vip',
         name: 'PRACTITIONER UPGRADE & ADVISORY PASS',
         price: 3200,
-        description: 'Includes Associate Package plus a dedicated 1-on-1 Transformation Plan Audit with Duduzile Ntuli for your actual client or municipal project.',
-        availableTickets: 8,
+        description:
+          'Includes the full Mon–Fri Associate Tier in-person cohort plus a dedicated 1-on-1 Transformation Plan Audit with Duduzile Ntuli for your project.',
+        availableTickets: 25,
         perks: [
-          'Everything in Associate Tier Package Pass',
+          'In-person seat',
+          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
           '1-on-1 Project Diagnostic & Strategy Review with Duduzile Ntuli',
-          'Dedicated Stakeholder Roadmap Review for your venture',
-          'Fast-Track Evaluation for Tier 2 Practitioner Pathway',
-          'Extended Practitioner Networking Session'
+          'Fast-Track Evaluation for Tier 2 Practitioner Pathway'
         ]
       }
     ],
-    agenda: [
-      {
-        time: '08:30 – 09:15',
-        title: 'Registration & Cohort Onboarding',
-        description: 'Check-in with digital QR ticket, refreshments, and distribution of the ZWL Equation Practitioner Handbook.'
-      },
-      {
-        time: '09:15 – 10:45',
-        title: 'Module 1: The ZWL Equation & SA Evidence Base',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Why 90% of SA waste still goes to landfill (DSI/CSIR) and 97% of sites are non-compliant (AGSA). Personal Readiness Diagnostic lab.'
-      },
-      {
-        time: '11:00 – 13:00',
-        title: 'Module 2: People — Stakeholder & Empathy Mapping',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Hands-on design thinking clinic mapping direct users, indirect stakeholders, decision-makers, and financiers.'
-      },
-      {
-        time: '13:00 – 14:00',
-        title: 'Networking Break & Practitioners Circle',
-        description: 'Refreshments and peer exchange with sustainability consultants, municipal delegates, and circular entrepreneurs.'
-      },
-      {
-        time: '14:00 – 15:30',
-        title: 'Modules 3 & 4: Policy & SOP Design + Building the Case for Buy-In',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Principle 1 (Naming accountability explicitly) and Principle 2 (Anchoring cases in verifiable evidence).'
-      },
-      {
-        time: '15:45 – 17:00',
-        title: 'Module 5: 4-Phase Roadmap Sequencing & Capstone Review',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Sequencing Stakeholder Alignment → Training → Pilot → Scale. Capstone integration and Associate certification guidelines.'
-      }
-    ],
+    agenda: MON_FRI_DAILY_SCHEDULE,
     instructor: INSTRUCTORS[0],
     outcomes: [
       'Diagnose where a waste or circular economy project is at risk of failure by identifying gaps between People, Process, and Technology before committing time or resources.',
@@ -203,8 +265,10 @@ export const COURSES: Course[] = [
     format: 'reading',
     level: 'Advanced',
     durationHours: 17.5,
-    shortDescription: 'A change-management and transformation design course purpose-built for the realities of municipal governance, budget cycles, and workforce dynamics. Practitioner tier certification.',
-    description: 'This course equips municipal officials, waste management practitioners, and departmental leadership with a structured, practitioner-tested framework for designing and implementing waste management transformation that succeeds on the first attempt.\n\nGrounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen repeatedly across the South African waste sector: technically sound interventions (new systems, routes, technologies, or infrastructure) stalling or failing because the human and procedural groundwork was never laid before implementation.\n\nUsing a design thinking approach, participants learn to rethink and redesign municipal waste management plans with people at the centre of the value chain — directly responding to the National Waste Management Strategy\'s call for structural transformation, not incremental fixes. This is not a waste engineering or technical operations course. It is a change-management and transformation design course, purpose-built for the realities of municipal governance, budget cycles, and workforce dynamics.',
+    shortDescription:
+      'A change-management and transformation design course purpose-built for the realities of municipal governance, budget cycles, and workforce dynamics. Practitioner tier certification.',
+    description:
+      "This course equips municipal officials, waste management practitioners, and departmental leadership with a structured, practitioner-tested framework for designing and implementing waste management transformation that succeeds on the first attempt.\n\nGrounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen repeatedly across the South African waste sector: technically sound interventions (new systems, routes, technologies, or infrastructure) stalling or failing because the human and procedural groundwork was never laid before implementation.\n\nUsing a design thinking approach, participants learn to rethink and redesign municipal waste management plans with people at the centre of the value chain — directly responding to the National Waste Management Strategy's call for structural transformation, not incremental fixes. This is not a waste engineering or technical operations course. It is a change-management and transformation design course, purpose-built for the realities of municipal governance, budget cycles, and workforce dynamics.",
     statHighlights: [
       {
         value: '90%',
@@ -217,12 +281,14 @@ export const COURSES: Course[] = [
         source: 'AGSA 2024-25'
       }
     ],
-    whoItsFor: 'Municipal waste management officials, department heads, IDP and transformation area leads, technical services managers, and supervisors responsible for implementing new systems, technologies, or service delivery models.',
+    whoItsFor:
+      'Municipal waste management officials, department heads, IDP and transformation area leads, technical services managers, and supervisors responsible for implementing new systems, technologies, or service delivery models.',
     formatPoints: [
-      'Five half-day modules, delivered as a cohort programme or condensed workshop format',
+      'Five half-day modules, Monday to Friday (09:00–13:00), in person in Johannesburg',
       'Practical, applied methodology — design thinking exercises, not lecture-only delivery',
       'Aligned to the Practitioner tier of the ZWL Certification pathway',
-      'Facilitator-led, with templates and take-home tools for immediate on-the-job application'
+      'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+      '25 seats per cohort, facilitator-led with templates applied directly to municipal operations'
     ],
     learningOutcomes: [
       'Diagnose where a municipal waste plan or intervention is at risk of failure by identifying gaps between the People, Process, and Technology dimensions of the ZWL Equation, before resources are committed.',
@@ -263,24 +329,67 @@ export const COURSES: Course[] = [
         duration: 'Half-day'
       }
     ],
+    whyBinpack: [
+      "Binpack is the developer of the ZWL Equation — Africa's first structured practitioner framework for human change management in the waste and circular economy sector. The framework is positioned as complementary to, not competing with, technical and engineering partners: it addresses the human and procedural layer that determines whether technically sound interventions — new systems, routes, or infrastructure — actually succeed.",
+      'Course content and evidence are anchored in independently verifiable sources, including the AGSA MFMA 2024-25 municipal audit outcomes and the DSI/CSIR Waste RDI Roadmap Annual Progress Report.'
+    ],
+    upcomingCohorts: [
+      {
+        cohortNumber: 2,
+        dates: 'Mon 15 – Fri 19 March 2027',
+        isoDate: '2027-03-15',
+        endIsoDate: '2027-03-19',
+        eventId: 'cohort-02-zwl-municipalities-mar-2027'
+      },
+      {
+        cohortNumber: 5,
+        dates: 'Mon 10 – Fri 14 May 2027',
+        isoDate: '2027-05-10',
+        endIsoDate: '2027-05-14',
+        eventId: 'cohort-05-zwl-municipalities-may-2027'
+      },
+      {
+        cohortNumber: 8,
+        dates: 'Mon 19 – Fri 23 July 2027',
+        isoDate: '2027-07-19',
+        endIsoDate: '2027-07-23',
+        eventId: 'cohort-08-zwl-municipalities-jul-2027'
+      },
+      {
+        cohortNumber: 11,
+        dates: 'Mon 13 – Fri 17 September 2027',
+        isoDate: '2027-09-13',
+        endIsoDate: '2027-09-17',
+        eventId: 'cohort-11-zwl-municipalities-sep-2027'
+      },
+      {
+        cohortNumber: 14,
+        dates: 'Mon 8 – Fri 12 November 2027',
+        isoDate: '2027-11-08',
+        endIsoDate: '2027-11-12',
+        eventId: 'cohort-14-zwl-municipalities-nov-2027'
+      }
+    ],
     price: 3450,
     coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
     badge: 'PRACTITIONER TIER',
-    venue: 'Johannesburg (venue to be confirmed) / Online',
-    address: 'Johannesburg (venue to be confirmed)',
+    venue: COHORT_VENUE,
+    address: COHORT_VENUE,
     locationCity: 'Johannesburg',
-    date: '16 March 2027',
-    isoDate: '2027-03-16',
-    time: '09:00 – 16:30 SAST',
-    onlineAccessIncluded: true,
+    date: '15 March 2027',
+    isoDate: '2027-03-15',
+    endIsoDate: '2027-03-19',
+    time: COHORT_TIME,
+    onlineAccessIncluded: false,
     supportedFormats: ['reading'],
     ticketTypes: [
       {
         id: 'tkt-zwl-muni-toolkit',
         name: 'MUNICIPAL TOOLKIT & SINGLE ACCESS',
         price: 2450,
-        description: 'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Practitioner certification.',
-        availableTickets: 40,
+        description:
+          'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Practitioner certification.',
+        availableTickets: 25,
         perks: [
           'All 5 Municipal Framework Templates (Policy, SOPs, Roadmap, Risk Diagnostic)',
           'Full Digital LMS Vault with Municipal Guides & Case Studies',
@@ -292,83 +401,53 @@ export const COURSES: Course[] = [
         id: 'tkt-zwl-muni-practitioner',
         name: 'PRACTITIONER TIER COHORT PASS',
         price: 3450,
-        description: 'Full 5 half-day cohort programme (17.5 hours), live facilitated breakouts, municipal review of 5 deliverables, and official Practitioner Tier Credential.',
-        availableTickets: 20,
+        description:
+          'Full 5 half-day in-person municipal cohort (Mon–Fri, 09:00–13:00), lunch each day, printed materials, printed toolkit, and Practitioner Tier Certificate.',
+        availableTickets: 25,
         perks: [
-          'Full 5 Half-Day Municipal Programme Package (17.5 Total Hours)',
+          'In-person seat',
+          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
           'Facilitated IDP/MTREF Municipal Budget & SOP Review Labs',
-          'Assessment on all 5 module submissions + Capstone Transformation Plan',
-          'Official Practitioner Tier Credential upon completion',
-          'In-person seat or live online attendance'
+          'Assessment on all 5 module submissions + Capstone Transformation Plan'
         ]
       },
       {
         id: 'tkt-zwl-muni-delegation',
         name: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
         price: 8500,
-        description: 'Group registration for 3 municipal officials with dedicated on-site facilitation and customized IDP alignment advisory.',
-        availableTickets: 6,
+        description:
+          'Group registration for 3 municipal delegates in Johannesburg with dedicated IDP/MTREF alignment advisory and printed materials.',
+        availableTickets: 25,
         perks: [
-          'Everything in Practitioner Tier for 3 Delegates',
-          'Dedicated On-Site Implementation Workshop with Duduzile Ntuli',
-          'Customized Ward-Level Reclaimer Integration Review',
-          'Municipal Council Compliance Briefing'
+          'In-person seat (3 Municipal Delegates)',
+          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+          'Dedicated Implementation Clinic with Duduzile Ntuli',
+          'Customized Ward-Level Reclaimer Integration Review'
         ]
       }
     ],
-    agenda: [
-      {
-        time: '08:30 – 09:15',
-        title: 'Municipal Registration & Cohort Opening',
-        description: 'Check-in with digital QR ticket, ZWL municipal practitioner handbook handover, and morning briefing.'
-      },
-      {
-        time: '09:15 – 10:45',
-        title: 'Module 1: Diagnosing Transformation Risk & AGSA Audit Findings',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Deep-dive into the 97% non-compliance findings, CSIR benchmarks, and municipal readiness scorecard calibration.'
-      },
-      {
-        time: '11:00 – 13:00',
-        title: 'Module 2: People — Municipal Stakeholder & Empathy Mapping',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Hands-on design thinking clinic mapping depot crews, informal waste reclaimers, ward councilors, and rate-payers.'
-      },
-      {
-        time: '13:00 – 14:00',
-        title: 'Networking Break & Municipal Innovation Exchange',
-        description: 'Refreshments and peer discussions on inter-departmental collaboration (Waste, Finance, Fleet, LED).'
-      },
-      {
-        time: '14:00 – 15:15',
-        title: 'Module 3: Process — Co-operative Onboarding SOPs',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Drafting enforceable standard operating procedures for reclaimer integration and exception handling.'
-      },
-      {
-        time: '15:30 – 16:30',
-        title: 'Modules 4 & 5: IDP/MTREF Budget Justification & 4-Phase Roadmap',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Securing council capital/opex buy-in, structuring phased pilot milestones, and Capstone Plan presentation.'
-      }
-    ],
+    agenda: MON_FRI_DAILY_SCHEDULE,
     instructor: INSTRUCTORS[0],
     faqs: [
       {
         question: 'Who should attend the ZWL for Municipalities course?',
-        answer: 'Waste management officials, department heads, IDP and transformation area leads, technical services managers, and supervisors responsible for implementing new systems, technologies, or service delivery models in South African local government.'
+        answer:
+          'Waste management officials, department heads, IDP and transformation area leads, technical services managers, and supervisors responsible for implementing new systems, technologies, or service delivery models in South African local government.'
       },
       {
         question: 'Is this programme accredited?',
-        answer: 'Not yet. Participants receive a Binpack ZWL Certificate of Completion. We are working towards formal accreditation and will update this page once it is confirmed.'
+        answer:
+          'Not yet. Participants receive a Binpack ZWL Certificate of Completion. We are working towards formal accreditation and will update this page once it is confirmed.'
       },
       {
         question: 'If we buy the standalone Municipal Toolkit first, can we upgrade later?',
-        answer: 'Yes. The purchase price of the ZWL Toolkit for Municipalities can be 100% credited toward your subsequent enrolment in the full Practitioner Tier course.'
+        answer:
+          'Yes. The purchase price of the ZWL Toolkit for Municipalities can be 100% credited toward your subsequent enrolment in the full Practitioner Tier course.'
       },
       {
         question: 'How does this course handle informal waste reclaimers?',
-        answer: 'Module 2 and Module 3 provide complete, practitioner-tested frameworks and ready-made SOP templates for integrating informal reclaimers into municipal collection streams without displacing their livelihoods or creating labour unrest.'
+        answer:
+          'Module 2 and Module 3 provide complete, practitioner-tested frameworks and ready-made SOP templates for integrating informal reclaimers into municipal collection streams without displacing their livelihoods or creating labour unrest.'
       }
     ],
     outcomes: [
@@ -391,112 +470,545 @@ export const COURSES: Course[] = [
     ],
     modules: ZWL_MUNICIPAL_MODULES,
     reviews: []
-  }
-];
-
-export const EVENTS: TrainingEvent[] = [
+  },
   {
-    id: 'event-zwl-associate-cohort-workshop',
-    title: 'ZWL Associate Tier: Live Cohort Launch & Waste Transformation Workshop',
-    slug: 'zwl-associate-cohort-launch-workshop',
-    format: 'hybrid',
-    date: '16 February 2027',
-    isoDate: '2027-02-16',
-    time: '09:00 – 16:30 SAST',
-    locationCity: 'Johannesburg',
-    venue: 'Johannesburg (venue to be confirmed) / Live online session',
-    address: 'Johannesburg (venue to be confirmed)',
-    coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-    shortDescription: 'Official live cohort launch for the ZWL for Individuals programme. Join circular economy practitioners, municipal consultants, and sustainability leaders in Johannesburg or via live online session.',
-    description: 'The official live cohort launch and practical design workshop for the Zero Waste To Landfill (ZWL) Practitioner Programme (Associate Tier). Led by Duduzile Ntuli, this intensive workshop walks attendees through real-time application of the ZWL Equation: People + Process + Technology = Zero Waste To Landfill.\n\nParticipants will conduct live personal readiness diagnostics, build stakeholder empathy maps with peer groups, draft accountable SOP clauses, and structure their 4-phase project roadmap. Includes complete digital toolkit, workbook materials, refreshments, and Associate credential evaluation.',
-    instructor: INSTRUCTORS[0],
-    onlineAccessIncluded: true,
-    outcomes: [
-      'Live facilitated execution of the 5 ZWL Equation toolkit items',
-      'Direct feedback on your project risk list from Duduzile Ntuli',
-      'Peer breakout sessions mapping reclaimer, municipal, and corporate stakeholders',
-      'Certification prep review for the Associate Tier of the ZWL Certification Pathway'
-    ],
-    agenda: [
+    id: 'course-zwl-private-sector',
+    title: 'ZWL FOR PRIVATE SECTOR',
+    subtitle: 'People-Centred Design for Corporate Waste & Circular Economy Transformation',
+    programmeHeader: 'BINPACK Zero Waste To Landfill (ZWL) Practitioner Programme',
+    slug: 'zwl-for-private-sector-people-centred-design',
+    category: 'Enterprise & Corporate ESG',
+    format: 'reading',
+    level: 'Intermediate',
+    durationHours: 17.5,
+    shortDescription:
+      'Built for businesses turning waste, recycling and EPR obligations into real performance, not just reporting.',
+    description:
+      'This course equips sustainability and ESG managers, operations and facilities managers, and procurement and CSI teams with a structured, practitioner-tested framework for delivering waste and circular economy initiatives that succeed on the first attempt.\n\nGrounded in the ZWL Equation™ — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen again and again in business: recycling systems, supplier programmes and new technology that stall because the people and processes around them were never prepared.\n\nUsing a design thinking approach, participants learn to redesign their organisation’s waste and circular economy initiatives with people at the centre: employees, contractors, suppliers, recyclers and the communities around their operations. This is not a waste engineering course. It is a change management and transformation design course that works alongside your technical partners.',
+    statHighlights: [
       {
-        time: '08:30 - 09:15',
-        title: 'Registration & Delegate Check-In',
-        description: 'Delegate check-in in Johannesburg with QR pass, refreshments, and distribution of the ZWL Handbook.'
-      },
-      {
-        time: '09:15 - 10:45',
-        title: 'Keynote: Why 90% of Waste Still Goes to Landfill',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Analyzing the SA evidence base (NWMS 2026, AGSA MFMA audits, CSIR) and why technology stalls without groundwork.'
-      },
-      {
-        time: '11:00 - 13:00',
-        title: 'Design Thinking Breakout: People & Stakeholder Mapping',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Interactive group mapping of direct users, indirect groups, and informal reclaimer integration.'
-      },
-      {
-        time: '13:00 - 14:00',
-        title: 'Networking Break & Circular Founders Roundtable',
-        description: 'Workshop refreshments and networking between sustainability consultants and circular enterprise leaders.'
-      },
-      {
-        time: '14:00 - 15:30',
-        title: 'Policy & SOP Drafting Clinic: Naming Accountability Explicitly',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Live redrafting of vague operational clauses into enforceable standard operating procedures.'
-      },
-      {
-        time: '15:45 - 16:30',
-        title: '4-Phase Roadmap Sequencing & Capstone Briefing',
-        speakerName: 'Duduzile Ntuli',
-        description: 'Submission guidelines for Associate Tier certification and next steps for Tier 2 Practitioner pathway.'
+        value: '90%',
+        label: "of South Africa's waste still goes to landfill",
+        source: 'DSI/CSIR'
       }
     ],
+    whoItsFor:
+      'Sustainability and ESG managers, operations and facilities managers, supply chain and procurement leads, and CSI teams who are responsible for a waste, recycling or Extended Producer Responsibility (EPR) initiative and need it to work in practice.',
+    formatPoints: [
+      'Five half-day modules, Monday to Friday, in person in Johannesburg',
+      'Practical, applied methods: design thinking exercises, not lecture-only delivery',
+      'Aligned to the Practitioner tier of the ZWL Certification pathway',
+      'Lunch, printed learning materials and the printed ZWL Private Sector Toolkit included',
+      'Facilitator-led, with templates you apply to your own organisation’s initiative'
+    ],
+    learningOutcomes: [
+      'Diagnose risk early: identify where a waste or circular economy initiative is at risk of failure across People, Process and Technology, before committing budget.',
+      'Put people at the centre: map employees, contractors, suppliers, recyclers and community partners, and understand how the initiative will affect their daily work.',
+      'Turn insight into policy and SOPs: draft policies and standard operating procedures with clear accountability for each role, including for onboarding new recyclers and service providers.',
+      'Build the business case: develop an evidence-based case that secures executive buy-in and resourcing, linked to ESG and compliance goals.',
+      'Sequence and sustain change: design a phased pilot with monitoring and feedback loops, and present a complete transformation plan for your organisation.'
+    ],
+    programmeStructure: [
+      {
+        moduleNumber: 1,
+        title: 'Diagnosing Transformation Risk',
+        focus: 'Identify where an initiative is at risk across People, Process and Technology before you commit budget',
+        duration: 'Half-day'
+      },
+      {
+        moduleNumber: 2,
+        title: 'People — Stakeholder & Empathy Mapping',
+        focus: 'Understand the people affected across your operations and value chain before designing solutions',
+        duration: 'Half-day'
+      },
+      {
+        moduleNumber: 3,
+        title: 'Process — Policy & SOP Design',
+        focus: 'Translate insight into policies and SOPs with clear accountability for staff, contractors and suppliers',
+        duration: 'Half-day'
+      },
+      {
+        moduleNumber: 4,
+        title: 'Resourcing the Transformation',
+        focus: 'Build the business case that secures buy-in and resourcing, aligned to ESG and compliance goals',
+        duration: 'Half-day'
+      },
+      {
+        moduleNumber: 5,
+        title: 'Sequencing Implementation & Sustaining Change',
+        focus: 'Sequence a phased pilot with monitoring and feedback loops; capstone transformation plan',
+        duration: 'Half-day'
+      }
+    ],
+    whyBinpack: [
+      'Binpack is the developer of the ZWL Equation™, a structured practitioner framework for human change management in the waste and circular economy sector. It works alongside technical and engineering partners, not in competition with them: it addresses the human and process layer that decides whether a technically sound initiative actually succeeds.',
+      'As Extended Producer Responsibility requirements and stakeholder expectations grow, businesses that build the people and process foundation early are better placed to meet their obligations and turn them into real ESG performance.'
+    ],
+    upcomingCohorts: [
+      {
+        cohortNumber: 3,
+        dates: 'Mon 12 – Fri 16 April 2027',
+        isoDate: '2027-04-12',
+        endIsoDate: '2027-04-16',
+        eventId: 'cohort-03-zwl-private-sector-apr-2027'
+      },
+      {
+        cohortNumber: 7,
+        dates: 'Mon 21 – Fri 25 June 2027',
+        isoDate: '2027-06-21',
+        endIsoDate: '2027-06-25',
+        eventId: 'cohort-07-zwl-private-sector-jun-2027'
+      },
+      {
+        cohortNumber: 10,
+        dates: 'Mon 23 – Fri 27 August 2027',
+        isoDate: '2027-08-23',
+        endIsoDate: '2027-08-27',
+        eventId: 'cohort-10-zwl-private-sector-aug-2027'
+      },
+      {
+        cohortNumber: 13,
+        dates: 'Mon 18 – Fri 22 October 2027',
+        isoDate: '2027-10-18',
+        endIsoDate: '2027-10-22',
+        eventId: 'cohort-13-zwl-private-sector-oct-2027'
+      }
+    ],
+    price: 3450,
+    coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
+    badge: 'PRACTITIONER TIER',
+    venue: COHORT_VENUE,
+    address: COHORT_VENUE,
+    locationCity: 'Johannesburg',
+    date: '12 April 2027',
+    isoDate: '2027-04-12',
+    endIsoDate: '2027-04-16',
+    time: COHORT_TIME,
+    onlineAccessIncluded: false,
+    supportedFormats: ['reading'],
     ticketTypes: [
       {
-        id: 'tkt-event-zwl-std',
-        name: 'STANDARD HYBRID / PHYSICAL PASS',
-        price: 1850,
-        description: 'Full workshop day pass in Johannesburg or live online session, digital toolkit download, and Associate assessment submission.',
-        availableTickets: 30,
+        id: 'tkt-zwl-corp-toolkit',
+        name: 'PRIVATE SECTOR TOOLKIT & ACCESS',
+        price: 2450,
+        description:
+          'Digital ZWL Private Sector Toolkit templates for diagnosing corporate waste & EPR risk, mapping value chains, and onboarding recyclers.',
+        availableTickets: 25,
         perks: [
-          'In-person seat or live online attendance',
-          'Complete 5-Item ZWL Toolkit & Templates',
-          'Workshop materials and refreshments',
-          'Official Associate Tier Assessment Entry'
+          'Corporate Risk Diagnostic, Value-Chain Empathy Map & Recycler SOP Templates',
+          'Full Digital LMS Vault Access',
+          'Purchase price credited toward Practitioner Tier cohort enrolment',
+          'Binpack Certificate of Completion'
         ]
       },
       {
-        id: 'tkt-event-zwl-vip',
-        name: 'EXECUTIVE PRACTITIONER PASS',
-        price: 3200,
-        description: 'Includes priority seating, private 1-on-1 Transformation Plan Audit with Duduzile Ntuli, and fast-track Tier 2 evaluation.',
-        availableTickets: 8,
+        id: 'tkt-zwl-corp-practitioner',
+        name: 'PRACTITIONER TIER COHORT PASS',
+        price: 3450,
+        description:
+          'Full 5 half-day in-person corporate cohort in Johannesburg (Mon–Fri, 09:00–13:00), lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, and Practitioner Tier Certificate.',
+        availableTickets: 25,
         perks: [
-          'Priority Seating',
-          '1-on-1 Transformation Plan Advisory with Duduzile Ntuli',
-          'Fast-Track Evaluation for Tier 2 Practitioner Pathway',
-          'Extended Practitioner Networking Session'
+          'In-person seat',
+          'Lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, Binpack Certificate of Completion',
+          'Applied design thinking templates tailored to your own organisation’s initiative',
+          'Facilitated assessment of all 5 module submissions + Capstone Transformation Plan'
+        ]
+      },
+      {
+        id: 'tkt-zwl-corp-team',
+        name: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
+        price: 8500,
+        description:
+          'Group registration for 3 corporate delegates across ESG, Operations, and Procurement with joint organisation capstone feedback.',
+        availableTickets: 25,
+        perks: [
+          'In-person seat (3 Organisational Delegates)',
+          'Lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, Binpack Certificate of Completion',
+          'Joint ESG, Operations & Procurement Implementation Clinic',
+          'Dedicated Capstone Plan Review with Duduzile Ntuli'
+        ]
+      }
+    ],
+    agenda: MON_FRI_DAILY_SCHEDULE,
+    instructor: INSTRUCTORS[0],
+    faqs: [
+      {
+        question: 'Who should attend the ZWL for Private Sector course?',
+        answer:
+          'Sustainability and ESG managers, operations and facilities managers, supply chain and procurement leads, and CSI teams who are responsible for a waste, recycling or Extended Producer Responsibility (EPR) initiative and need it to work in practice.'
+      },
+      {
+        question: 'Is this a waste engineering course?',
+        answer:
+          'No. This is not a waste engineering course. It is a change management and transformation design course that works alongside your technical and engineering partners to ensure the human and process layer succeeds.'
+      },
+      {
+        question: 'What is included with an in-person cohort seat?',
+        answer:
+          'Every cohort includes 5 half-day modules (Monday to Friday, 09:00–13:00 SAST), lunch each day (13:00–14:00), printed learning materials, the printed ZWL Private Sector Toolkit, and a Binpack Certificate of Completion.'
+      },
+      {
+        question: 'When are the 2027 Private Sector cohorts?',
+        answer:
+          'Upcoming 2027 cohorts run Mon 12–Fri 16 April, Mon 21–Fri 25 June, Mon 23–Fri 27 August, and Mon 18–Fri 22 October 2027 in Johannesburg.'
+      }
+    ],
+    outcomes: [
+      'Diagnose risk early: identify where a waste or circular economy initiative is at risk of failure across People, Process and Technology, before committing budget.',
+      'Put people at the centre: map employees, contractors, suppliers, recyclers and community partners, and understand how the initiative will affect their daily work.',
+      'Turn insight into policy and SOPs: draft policies and standard operating procedures with clear accountability for each role, including for onboarding new recyclers and service providers.',
+      'Build the business case: develop an evidence-based case that secures executive buy-in and resourcing, linked to ESG and compliance goals.',
+      'Sequence and sustain change: design a phased pilot with monitoring and feedback loops, and present a complete transformation plan for your organisation.'
+    ],
+    learningObjectives: [
+      'Diagnose risk early: identify where a waste or circular economy initiative is at risk of failure across People, Process and Technology, before committing budget.',
+      'Put people at the centre: map employees, contractors, suppliers, recyclers and community partners, and understand how the initiative will affect their daily work.',
+      'Turn insight into policy and SOPs: draft policies and standard operating procedures with clear accountability for each role, including for onboarding new recyclers and service providers.',
+      'Build the business case: develop an evidence-based case that secures executive buy-in and resourcing, linked to ESG and compliance goals.',
+      'Sequence and sustain change: design a phased pilot with monitoring and feedback loops, and present a complete transformation plan for your organisation.'
+    ],
+    prerequisites: [
+      'Responsible for or supporting a corporate waste, recycling, supply chain, or EPR initiative.',
+      'No engineering background required — designed for ESG, operations, facilities, procurement, and CSI teams.'
+    ],
+    modules: ZWL_PRIVATE_SECTOR_MODULES,
+    reviews: []
+  }
+];
+
+interface CohortDefinition {
+  cohortNumber: number;
+  id: string;
+  slug: string;
+  courseId: 'course-zwl-individuals' | 'course-zwl-municipalities' | 'course-zwl-private-sector';
+  courseName: string;
+  tier: 'Associate' | 'Practitioner';
+  date: string;
+  isoDate: string;
+  endIsoDate: string;
+  coverImage: string;
+  basePrice: number;
+  upgradePrice: number;
+  upgradeLabel: string;
+  upgradeDesc: string;
+  toolkitName: string;
+}
+
+const COHORT_CALENDAR_2027: CohortDefinition[] = [
+  {
+    cohortNumber: 1,
+    id: 'cohort-01-zwl-individuals-feb-2027',
+    slug: 'cohort-1-zwl-for-individuals-february-2027',
+    courseId: 'course-zwl-individuals',
+    courseName: 'ZWL for Individuals',
+    tier: 'Associate',
+    date: 'Mon 15 – Fri 19 February 2027',
+    isoDate: '2027-02-15',
+    endIsoDate: '2027-02-19',
+    coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
+    basePrice: 1850,
+    upgradePrice: 3200,
+    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
+    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 2,
+    id: 'cohort-02-zwl-municipalities-mar-2027',
+    slug: 'cohort-2-zwl-for-municipalities-march-2027',
+    courseId: 'course-zwl-municipalities',
+    courseName: 'ZWL for Municipalities',
+    tier: 'Practitioner',
+    date: 'Mon 15 – Fri 19 March 2027',
+    isoDate: '2027-03-15',
+    endIsoDate: '2027-03-19',
+    coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 3,
+    id: 'cohort-03-zwl-private-sector-apr-2027',
+    slug: 'cohort-3-zwl-for-private-sector-april-2027',
+    courseId: 'course-zwl-private-sector',
+    courseName: 'ZWL for Private Sector',
+    tier: 'Practitioner',
+    date: 'Mon 12 – Fri 16 April 2027',
+    isoDate: '2027-04-12',
+    endIsoDate: '2027-04-16',
+    coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
+    toolkitName: 'printed ZWL Private Sector Toolkit'
+  },
+  {
+    cohortNumber: 4,
+    id: 'cohort-04-zwl-individuals-apr-2027',
+    slug: 'cohort-4-zwl-for-individuals-april-2027',
+    courseId: 'course-zwl-individuals',
+    courseName: 'ZWL for Individuals',
+    tier: 'Associate',
+    date: 'Mon 19 – Fri 23 April 2027',
+    isoDate: '2027-04-19',
+    endIsoDate: '2027-04-23',
+    coverImage: '/assets/about/sa_community_education_1790413911129.jpg',
+    basePrice: 1850,
+    upgradePrice: 3200,
+    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
+    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 5,
+    id: 'cohort-05-zwl-municipalities-may-2027',
+    slug: 'cohort-5-zwl-for-municipalities-may-2027',
+    courseId: 'course-zwl-municipalities',
+    courseName: 'ZWL for Municipalities',
+    tier: 'Practitioner',
+    date: 'Mon 10 – Fri 14 May 2027',
+    isoDate: '2027-05-10',
+    endIsoDate: '2027-05-14',
+    coverImage: '/assets/binpackm/sa_muni_truck_1790415581891.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 6,
+    id: 'cohort-06-zwl-individuals-jun-2027',
+    slug: 'cohort-6-zwl-for-individuals-june-2027',
+    courseId: 'course-zwl-individuals',
+    courseName: 'ZWL for Individuals',
+    tier: 'Associate',
+    date: 'Mon 7 – Fri 11 June 2027',
+    isoDate: '2027-06-07',
+    endIsoDate: '2027-06-11',
+    coverImage: '/assets/about/sa_resource_recovery_1790413892323.jpg',
+    basePrice: 1850,
+    upgradePrice: 3200,
+    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
+    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 7,
+    id: 'cohort-07-zwl-private-sector-jun-2027',
+    slug: 'cohort-7-zwl-for-private-sector-june-2027',
+    courseId: 'course-zwl-private-sector',
+    courseName: 'ZWL for Private Sector',
+    tier: 'Practitioner',
+    date: 'Mon 21 – Fri 25 June 2027',
+    isoDate: '2027-06-21',
+    endIsoDate: '2027-06-25',
+    coverImage: '/assets/about/sa_partnerships_1790413921966.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
+    toolkitName: 'printed ZWL Private Sector Toolkit'
+  },
+  {
+    cohortNumber: 8,
+    id: 'cohort-08-zwl-municipalities-jul-2027',
+    slug: 'cohort-8-zwl-for-municipalities-july-2027',
+    courseId: 'course-zwl-municipalities',
+    courseName: 'ZWL for Municipalities',
+    tier: 'Practitioner',
+    date: 'Mon 19 – Fri 23 July 2027',
+    isoDate: '2027-07-19',
+    endIsoDate: '2027-07-23',
+    coverImage: '/assets/binpackm/sa_muni_sensors_1790415562107.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 9,
+    id: 'cohort-09-zwl-individuals-aug-2027',
+    slug: 'cohort-9-zwl-for-individuals-august-2027',
+    courseId: 'course-zwl-individuals',
+    courseName: 'ZWL for Individuals',
+    tier: 'Associate',
+    date: 'Mon 16 – Fri 20 August 2027',
+    isoDate: '2027-08-16',
+    endIsoDate: '2027-08-20',
+    coverImage: '/assets/about/sa_waste_tech_1790413881152.jpg',
+    basePrice: 1850,
+    upgradePrice: 3200,
+    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
+    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 10,
+    id: 'cohort-10-zwl-private-sector-aug-2027',
+    slug: 'cohort-10-zwl-for-private-sector-august-2027',
+    courseId: 'course-zwl-private-sector',
+    courseName: 'ZWL for Private Sector',
+    tier: 'Practitioner',
+    date: 'Mon 23 – Fri 27 August 2027',
+    isoDate: '2027-08-23',
+    endIsoDate: '2027-08-27',
+    coverImage: '/assets/about/sa_policy_advocacy_1790413934443.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
+    toolkitName: 'printed ZWL Private Sector Toolkit'
+  },
+  {
+    cohortNumber: 11,
+    id: 'cohort-11-zwl-municipalities-sep-2027',
+    slug: 'cohort-11-zwl-for-municipalities-september-2027',
+    courseId: 'course-zwl-municipalities',
+    courseName: 'ZWL for Municipalities',
+    tier: 'Practitioner',
+    date: 'Mon 13 – Fri 17 September 2027',
+    isoDate: '2027-09-13',
+    endIsoDate: '2027-09-17',
+    coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 12,
+    id: 'cohort-12-zwl-individuals-oct-2027',
+    slug: 'cohort-12-zwl-for-individuals-october-2027',
+    courseId: 'course-zwl-individuals',
+    courseName: 'ZWL for Individuals',
+    tier: 'Associate',
+    date: 'Mon 11 – Fri 15 October 2027',
+    isoDate: '2027-10-11',
+    endIsoDate: '2027-10-15',
+    coverImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
+    basePrice: 1850,
+    upgradePrice: 3200,
+    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
+    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
+    toolkitName: 'printed toolkit'
+  },
+  {
+    cohortNumber: 13,
+    id: 'cohort-13-zwl-private-sector-oct-2027',
+    slug: 'cohort-13-zwl-for-private-sector-october-2027',
+    courseId: 'course-zwl-private-sector',
+    courseName: 'ZWL for Private Sector',
+    tier: 'Practitioner',
+    date: 'Mon 18 – Fri 22 October 2027',
+    isoDate: '2027-10-18',
+    endIsoDate: '2027-10-22',
+    coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
+    toolkitName: 'printed ZWL Private Sector Toolkit'
+  },
+  {
+    cohortNumber: 14,
+    id: 'cohort-14-zwl-municipalities-nov-2027',
+    slug: 'cohort-14-zwl-for-municipalities-november-2027',
+    courseId: 'course-zwl-municipalities',
+    courseName: 'ZWL for Municipalities',
+    tier: 'Practitioner',
+    date: 'Mon 8 – Fri 12 November 2027',
+    isoDate: '2027-11-08',
+    endIsoDate: '2027-11-12',
+    coverImage: '/assets/binpackm/sa_muni_truck_1790415581891.jpg',
+    basePrice: 3450,
+    upgradePrice: 8500,
+    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
+    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
+    toolkitName: 'printed toolkit'
+  }
+];
+
+function createCohortEvent(def: CohortDefinition): TrainingEvent {
+  return {
+    id: def.id,
+    title: `Cohort ${def.cohortNumber}: ${def.courseName} (${def.tier} Tier)`,
+    slug: def.slug,
+    format: 'in-person',
+    cohortNumber: def.cohortNumber,
+    courseId: def.courseId,
+    capacity: 25,
+    date: def.date,
+    isoDate: def.isoDate,
+    endIsoDate: def.endIsoDate,
+    time: COHORT_TIME,
+    locationCity: 'Johannesburg',
+    venue: COHORT_VENUE,
+    address: COHORT_VENUE,
+    coverImage: def.coverImage,
+    shortDescription: `5 half-day modules in person in Johannesburg (${def.date}). Registration 08:30, training 09:00–13:00, lunch 13:00–14:00 included daily. Limited to 25 seats.`,
+    description: `In-person weekly cohort for ${def.courseName} (${def.tier} Tier) in Johannesburg. Runs Monday to Friday across five half-day modules grounded in the ZWL Equation™: People + Process + Technology = Zero Waste To Landfill.\n\nDaily Schedule: Registration 08:30 · Training 09:00–13:00 · Lunch 13:00–14:00. Includes lunch each day, printed learning materials, the ${def.toolkitName}, and a Binpack Certificate of Completion upon finishing the course assessments. Capped at 25 seats per cohort.`,
+    instructor: INSTRUCTORS[0],
+    onlineAccessIncluded: false,
+    outcomes: [
+      `Complete all 5 half-day modules of ${def.courseName} in person in Johannesburg`,
+      'Apply the ZWL Equation toolkit exercises directly to your own project or workplace initiative',
+      'Receive printed learning materials, printed toolkit, and daily lunch (13:00–14:00)',
+      `Complete your capstone transformation plan for the ${def.tier} tier Binpack Certificate of Completion`
+    ],
+    agenda: MON_FRI_DAILY_SCHEDULE,
+    ticketTypes: [
+      {
+        id: `${def.id}-std`,
+        name: `STANDARD IN-PERSON COHORT PASS (${def.tier.toUpperCase()})`,
+        price: def.basePrice,
+        description: `Full Mon–Fri in-person cohort seat (${def.date}) in Johannesburg with lunch each day, printed learning materials, and ${def.toolkitName}.`,
+        availableTickets: 25,
+        perks: [
+          'In-person seat',
+          `Lunch each day, printed learning materials, ${def.toolkitName}, Binpack Certificate of Completion`,
+          '5 Half-Day Modules (Mon–Fri, 09:00–13:00 SAST)'
+        ]
+      },
+      {
+        id: `${def.id}-vip`,
+        name: def.upgradeLabel,
+        price: def.upgradePrice,
+        description: def.upgradeDesc,
+        availableTickets: 25,
+        perks: [
+          'In-person seat',
+          `Lunch each day, printed learning materials, ${def.toolkitName}, Binpack Certificate of Completion`,
+          def.upgradeDesc
         ]
       }
     ],
     faq: [
       {
-        question: 'What is the format of the workshop?',
-        answer: 'It is a hybrid event. You can attend in person in Johannesburg (venue to be confirmed) or join via our live online session.'
+        question: 'What is the daily schedule for this cohort?',
+        answer:
+          'Every cohort runs Monday to Friday: Registration opens at 08:30, facilitator-led training runs 09:00–13:00, and lunch is included daily from 13:00–14:00.'
       },
       {
-        question: 'Does this workshop include the full Course 1 certification?',
-        answer: 'Yes! Attending the workshop or buying the pass includes full access to the digital course, all 5 module assessments, and eligibility for Associate Tier certification.'
+        question: 'How many seats are available per cohort?',
+        answer: 'Each cohort is capped at 25 in-person seats to keep the design thinking breakouts interactive and practical.'
       },
       {
-        question: 'What should I bring to the workshop?',
-        answer: 'Bring a laptop or tablet, plus a real or hypothetical waste/circular project, proposal, or client brief that you are currently working on.'
+        question: 'What is included in the cohort pass?',
+        answer: `Every seat includes an in-person seat in Johannesburg, lunch each day, printed learning materials, the ${def.toolkitName}, and a Binpack Certificate of Completion.`
       }
     ]
-  }
-];
+  };
+}
+
+export const EVENTS: TrainingEvent[] = COHORT_CALENDAR_2027.map(createCohortEvent);
 
 export const GUEST_USER: UserProfile = {
   id: 'guest',
@@ -560,7 +1072,7 @@ export const BADGES: BadgeAchievement[] = [
   {
     id: 'badge-knowledge-builder',
     title: 'ZWL EQUATION PRACTITIONER',
-    description: 'Complete all 5 modules of the ZWL for Individuals curriculum.',
+    description: 'Complete all 5 modules of the ZWL curriculum.',
     icon: 'Layers',
     isUnlocked: false,
     category: 'learning'
@@ -568,7 +1080,7 @@ export const BADGES: BadgeAchievement[] = [
   {
     id: 'badge-expert',
     title: 'ASSOCIATE TIER COMPLETE',
-    description: 'Submit your Capstone Transformation Plan to earn your Associate Tier Certificate of Completion.',
+    description: 'Submit your Capstone Transformation Plan to earn your Binpack Certificate of Completion.',
     icon: 'Award',
     isUnlocked: false,
     category: 'completion'
@@ -587,7 +1099,7 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'notif-welcome',
     title: '🌱 Welcome to Binpack Academy!',
-    message: 'Welcome to ZWL for Individuals. Ground your circular projects in People + Process + Technology = Zero Waste To Landfill.',
+    message: 'Welcome to Binpack Academy. Ground your circular projects in People + Process + Technology = Zero Waste To Landfill.',
     type: 'course',
     date: 'Just now',
     isRead: false

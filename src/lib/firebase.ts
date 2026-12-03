@@ -14,7 +14,6 @@ import {
   type User as FirebaseUser
 } from 'firebase/auth';
 import {
-  initializeFirestore,
   getFirestore,
   doc,
   getDoc,
@@ -54,19 +53,10 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-// Initialize Firestore with specific databaseId and long-polling transport for proxy/iframe stability
-let firestoreDb: Firestore;
-try {
-  const settings = { experimentalForceLongPolling: true };
-  firestoreDb = firebaseConfig.firestoreDatabaseId
-    ? initializeFirestore(app, settings, firebaseConfig.firestoreDatabaseId)
-    : initializeFirestore(app, settings);
-} catch {
-  firestoreDb = firebaseConfig.firestoreDatabaseId
-    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-    : getFirestore(app);
-}
-export const db: Firestore = firestoreDb;
+// Initialize Firestore with the verified databaseId (auto-detects optimal WebChannel/Fetch transport)
+export const db: Firestore = firebaseConfig.firestoreDatabaseId
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
 
 // Error handling according to Firebase integration guidelines
 export enum OperationType {

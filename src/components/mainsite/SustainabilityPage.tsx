@@ -10,28 +10,28 @@ export const SustainabilityPage: React.FC = () => {
   const sdgInitiatives = [
     {
       number: '01',
-      title: 'SDG 1: No Poverty',
+      title: 'No Poverty',
       tag: 'SDG 1 · Grassroots Livelihoods',
       desc: 'Binpack’s initiatives aim to create economic opportunities within local communities by supporting waste collectors, recyclers, and small-scale entrepreneurs. Through fair pricing models and inclusive partnerships, the company ensures that individuals at the grassroots level benefit directly from the circular economy. This approach not only uplifts livelihoods but also fosters long-term financial stability for vulnerable groups.',
       imgSrc: '/assets/sustainability/sdg1.jpg'
     },
     {
       number: '11',
-      title: 'SDG 11: Sustainable Cities & Communities',
+      title: 'Sustainable Cities & Communities',
       tag: 'SDG 11 · Urban Resiliency & Dumpsite Eradication',
       desc: 'Urban sustainability lies at the heart of Binpack’s mission. By promoting efficient waste management systems and encouraging community participation, the company contributes to cleaner, safer, and more resilient cities. The Adopt A Community Zero Waste to Landfill program empowers neighborhoods to take ownership of their open spaces by eradicating illegal dumping and converting them into functional open spaces and waste streams, transforming them into models of sustainable living.',
       imgSrc: '/assets/sustainability/sdg11.jpg'
     },
     {
       number: '12',
-      title: 'SDG 12: Responsible Consumption & Production',
+      title: 'Responsible Consumption & Production',
       tag: 'SDG 12 · Material Recovery & Circular Economy',
       desc: 'Binpack champions responsible production and consumption by promoting recycling, reuse, and resource efficiency. The company’s operations are designed to minimize waste generation and maximize material recovery. Through education, innovation, and collaboration with businesses and municipalities, Binpack drives a shift toward circular economy practices that reduce environmental impact and conserve natural resources.',
       imgSrc: '/assets/sustainability/sdg12.jpg'
     },
     {
       number: '13',
-      title: 'SDG 13: Climate Action',
+      title: 'Climate Action',
       tag: 'SDG 13 · Emissions Reduction & Decarbonization',
       desc: 'Addressing climate change is integral to Binpack’s sustainability agenda. By diverting waste from landfills, the company significantly reduces greenhouse gas emissions associated with decomposition and incineration. The Zero Waste to Landfill initiative directly contributes to lowering carbon footprints while fostering climate resilience within communities.',
       imgSrc: '/assets/sustainability/sdg13.jpg'

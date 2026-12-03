@@ -33,6 +33,13 @@ export const EventDetailPage: React.FC = () => {
   const [ticketQuantity, setTicketQuantity] = useState<number>(1);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
+  React.useEffect(() => {
+    if (event?.ticketTypes?.[0]?.id) {
+      setSelectedTicketId(event.ticketTypes[0].id);
+      setTicketQuantity(1);
+    }
+  }, [event?.id]);
+
   const selectedTicket = event?.ticketTypes?.find((t) => t.id === selectedTicketId) || event?.ticketTypes?.[0];
 
   if (!event || !selectedTicket) {
@@ -46,7 +53,17 @@ export const EventDetailPage: React.FC = () => {
     );
   }
 
+  const cohortCapacity = event.capacity ?? 25;
+  const cohortBookedCount = (tickets || []).filter(
+    (t) => t.eventId === event.id && t.status !== 'CANCELLED'
+  ).length;
+  const cohortRemainingSeats = Math.max(0, cohortCapacity - cohortBookedCount);
+
   const handleBuyTickets = () => {
+    if (cohortRemainingSeats <= 0) {
+      showToast('Cohort Full', 'All 25 seats in this cohort are booked. Please choose another cohort week.', 'info');
+      return;
+    }
     addToCart({
       type: 'event',
       productId: event.id,
@@ -58,12 +75,17 @@ export const EventDetailPage: React.FC = () => {
       ticketTypeName: selectedTicket.name,
       eventDate: event.date,
       eventLocation: `${event.locationCity} (${event.venue})`,
+      venue: event.venue,
       quantity: ticketQuantity
     });
     setActiveView('checkout');
   };
 
   const handleAddToCart = () => {
+    if (cohortRemainingSeats <= 0) {
+      showToast('Cohort Full', 'All 25 seats in this cohort are booked. Please choose another cohort week.', 'info');
+      return;
+    }
     addToCart({
       type: 'event',
       productId: event.id,
@@ -75,6 +97,7 @@ export const EventDetailPage: React.FC = () => {
       ticketTypeName: selectedTicket.name,
       eventDate: event.date,
       eventLocation: `${event.locationCity} (${event.venue})`,
+      venue: event.venue,
       quantity: ticketQuantity
     });
   };
@@ -135,28 +158,28 @@ export const EventDetailPage: React.FC = () => {
               </p>
 
               {/* Event Logistics Info Box */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs shadow-sm">
-                <div className="flex items-start gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-xs shadow-sm overflow-hidden">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <Calendar className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="font-bold text-slate-900 block">Date</span>
-                    <span className="text-slate-500 text-[11px]">{event.date}</span>
+                    <span className="text-slate-500 text-[11px] leading-snug block break-words">{event.date}</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <Clock className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="font-bold text-slate-900 block">Time</span>
-                    <span className="text-slate-500 text-[11px]">{event.time}</span>
+                    <span className="text-slate-500 text-[11px] leading-snug block break-words">{event.time}</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <MapPin className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="font-bold text-slate-900 block">Venue</span>
-                    <span className="text-slate-500 text-[11px] truncate block">{event.venue}</span>
+                    <span className="text-slate-500 text-[11px] leading-snug block break-words">{event.venue}</span>
                   </div>
                 </div>
               </div>
@@ -164,7 +187,7 @@ export const EventDetailPage: React.FC = () => {
               {/* Address details */}
               <p className="text-xs text-slate-500 flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                <span>{event.address}</span>
+                <span>{event.address} • Registration 08:30 · Training 09:00–13:00 · Lunch 13:00–14:00</span>
               </p>
             </div>
 
@@ -176,17 +199,15 @@ export const EventDetailPage: React.FC = () => {
                     <Ticket className="h-4 w-4 text-emerald-700" />
                     SELECT YOUR TICKET TIER
                   </h3>
-                  <span className="text-[11px] text-emerald-700 font-semibold">Verified Entry</span>
+                  <span className="text-[11px] text-emerald-700 font-semibold">
+                    {cohortRemainingSeats} / {cohortCapacity} spots left
+                  </span>
                 </div>
 
                 {/* Ticket options */}
                 <div className="mt-4 space-y-3">
                   {event.ticketTypes.map((tier) => {
                     const isSelected = selectedTicketId === tier.id;
-                    const tierBooked = (tickets || []).filter(
-                      (t) => t.eventId === event.id && t.status !== 'CANCELLED' && t.ticketTypeId === tier.id
-                    ).length;
-                    const remainingTickets = Math.max(0, (tier.availableTickets || 0) - tierBooked);
                     return (
                       <div
                         key={tier.id}
@@ -197,16 +218,16 @@ export const EventDetailPage: React.FC = () => {
                             : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                         }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <span className="text-xs font-black tracking-wider text-slate-900">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <span className="text-xs font-black tracking-wider text-slate-900 block leading-snug">
                               {tier.name} TICKET
                             </span>
                             <span className="text-[10px] text-slate-500 block mt-0.5">
-                              {remainingTickets} tickets remaining
+                              {cohortRemainingSeats} of {cohortCapacity} cohort seats available
                             </span>
                           </div>
-                          <span className="text-base font-black text-slate-900">
+                          <span className="text-base font-black text-slate-900 whitespace-nowrap shrink-0">
                             {formatCurrency(tier.price)}
                           </span>
                         </div>
@@ -241,7 +262,7 @@ export const EventDetailPage: React.FC = () => {
                     </button>
                     <span className="text-xs font-bold text-slate-900">{ticketQuantity}</span>
                     <button
-                      onClick={() => setTicketQuantity(Math.min(10, ticketQuantity + 1))}
+                      onClick={() => setTicketQuantity(Math.min(Math.max(1, cohortRemainingSeats), ticketQuantity + 1))}
                       className="h-7 w-7 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 shadow-sm"
                     >
                       +
@@ -250,9 +271,9 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 {/* Total */}
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total</span>
-                  <span className="text-xl font-black text-slate-900">
+                  <span className="text-xl font-black text-slate-900 whitespace-nowrap shrink-0">
                     {formatCurrency(selectedTicket.price * ticketQuantity)}
                   </span>
                 </div>
@@ -262,15 +283,17 @@ export const EventDetailPage: React.FC = () => {
                   <button
                     id="event-get-tickets-btn"
                     onClick={handleBuyTickets}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3.5 text-sm font-bold text-white hover:bg-emerald-800 transition shadow-sm"
+                    disabled={cohortRemainingSeats <= 0}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50 transition shadow-sm"
                   >
-                    <span>GET TICKETS NOW</span>
+                    <span>{cohortRemainingSeats > 0 ? 'GET TICKETS NOW' : 'COHORT FULL'}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
                   <button
                     onClick={handleAddToCart}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition shadow-sm"
+                    disabled={cohortRemainingSeats <= 0}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition shadow-sm"
                   >
                     <ShoppingBag className="h-3.5 w-3.5 text-emerald-700" />
                     <span>ADD TICKET TO CART</span>
@@ -278,7 +301,7 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 <p className="text-center text-[10px] text-slate-500 mt-3">
-                  ✓ Instant QR Pass generated • Add to Google / Apple Calendar • Transfers permitted
+                  ✓ Instant QR Pass generated • Lunch each day &amp; printed toolkit included
                 </p>
               </div>
             </div>
@@ -353,7 +376,7 @@ export const EventDetailPage: React.FC = () => {
               <img
                 src={event.instructor.avatar}
                 alt={event.instructor.name}
-                className="h-20 w-20 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0"
+                className="h-20 w-20 rounded-2xl object-cover object-[36%_15%] border border-slate-200 shadow-sm shrink-0"
               />
               <div className="space-y-2">
                 <h3 className="text-base font-bold text-slate-900">{event.instructor.name}</h3>

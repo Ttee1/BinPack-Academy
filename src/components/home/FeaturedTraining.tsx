@@ -57,7 +57,7 @@ export const FeaturedTraining: React.FC = () => {
                 SELECT YOUR PACKAGE
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Register for in-person workshops, live training sessions, or individual digital access.
+                Register for in-person cohorts in Johannesburg (Mon–Fri, 09:00–13:00 SAST, lunch included) or standalone digital toolkits.
               </p>
             </div>
 
@@ -92,6 +92,7 @@ export const FeaturedTraining: React.FC = () => {
                 featured={
                   course.id === 'course-zwl-individuals' ||
                   course.id === 'course-zwl-municipalities' ||
+                  course.id === 'course-zwl-private-sector' ||
                   course.badge === 'ASSOCIATE TIER' ||
                   course.badge === 'PRACTITIONER TIER' ||
                   course.badge === 'BEST SELLER'

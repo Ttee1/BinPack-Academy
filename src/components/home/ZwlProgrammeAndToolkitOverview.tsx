@@ -28,7 +28,9 @@ import {
   zwlCourseProgrammeData,
   zwlToolkitOverviewData,
   zwlMunicipalCourseProgrammeData,
-  zwlMunicipalToolkitOverviewData
+  zwlMunicipalToolkitOverviewData,
+  zwlPrivateSectorCourseProgrammeData,
+  zwlPrivateSectorToolkitOverviewData
 } from '../../data/zwlOverviewData';
 import {
   downloadCourseGuidePdf,
@@ -38,14 +40,27 @@ import {
 import { useApp } from '../../context/AppContext';
 
 export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
-  const [selectedTrack, setSelectedTrack] = useState<'individuals' | 'municipalities'>('individuals');
+  const [selectedTrack, setSelectedTrack] = useState<'individuals' | 'municipalities' | 'private-sector'>('individuals');
   const [activeTab, setActiveTab] = useState<'programme' | 'toolkit'>('programme');
   const { setActiveView, setSelectedCourseId, requireAuthForAction, courses, showToast } = useApp();
 
   const isMunicipal = selectedTrack === 'municipalities';
-  const currentCourseData = isMunicipal ? zwlMunicipalCourseProgrammeData : zwlCourseProgrammeData;
-  const currentToolkitData = isMunicipal ? zwlMunicipalToolkitOverviewData : zwlToolkitOverviewData;
-  const currentCourseId = isMunicipal ? 'course-zwl-municipalities' : 'course-zwl-individuals';
+  const isPrivateSector = selectedTrack === 'private-sector';
+  const currentCourseData = isMunicipal
+    ? zwlMunicipalCourseProgrammeData
+    : isPrivateSector
+    ? zwlPrivateSectorCourseProgrammeData
+    : zwlCourseProgrammeData;
+  const currentToolkitData = isMunicipal
+    ? zwlMunicipalToolkitOverviewData
+    : isPrivateSector
+    ? zwlPrivateSectorToolkitOverviewData
+    : zwlToolkitOverviewData;
+  const currentCourseId = isMunicipal
+    ? 'course-zwl-municipalities'
+    : isPrivateSector
+    ? 'course-zwl-private-sector'
+    : 'course-zwl-individuals';
   const matchedCourse = courses.find((c) => c.id === currentCourseId) || courses[0];
 
   const handleScrollToEnrollment = () => {
@@ -94,11 +109,11 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
             </h3>
           </div>
           <span className="text-[11px] font-semibold text-slate-500 hidden sm:inline">
-            2 Structured Courses Aligned to the ZWL Equation
+            3 Structured Courses Aligned to the ZWL Equation
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* COURSE 1 CARD */}
           <button
             type="button"
@@ -214,6 +229,64 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
               </span>
             </div>
           </button>
+
+          {/* COURSE 3 CARD */}
+          <button
+            type="button"
+            id="track-btn-private-sector"
+            onClick={() => setSelectedTrack('private-sector')}
+            className={`text-left rounded-2xl border-2 p-5 sm:p-6 transition-all relative ${
+              selectedTrack === 'private-sector'
+                ? 'border-l-4 border-l-[#FFD100] border-t border-r border-b border-blue-900/40 bg-gradient-to-br from-[#0c1b30] via-[#0f233d] to-[#081324] text-white shadow-xl'
+                : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className={`rounded-md font-mono font-bold text-[10px] tracking-wider uppercase px-2 py-0.5 border ${
+                selectedTrack === 'private-sector'
+                  ? 'bg-[#FFD100]/15 text-[#FFD100] border-[#FFD100]/40'
+                  : 'bg-emerald-100 text-emerald-900 border-emerald-300'
+              }`}>
+                COURSE 3 • PRACTITIONER TIER
+              </span>
+              {selectedTrack === 'private-sector' && (
+                <span className="flex items-center gap-1 text-[11px] font-bold text-[#FFD100]">
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>Active Track</span>
+                </span>
+              )}
+            </div>
+
+            <h4 className={`text-lg sm:text-xl font-black tracking-tight ${
+              selectedTrack === 'private-sector' ? 'text-white' : 'text-slate-900'
+            }`}>
+              ZWL FOR PRIVATE SECTOR
+            </h4>
+            <p className={`text-xs font-medium italic mt-0.5 ${
+              selectedTrack === 'private-sector' ? 'text-cyan-300' : 'text-emerald-800'
+            }`}>
+              People-Centred Design for Corporate Waste & Circular Economy Transformation
+            </p>
+            <p className={`text-xs mt-2 line-clamp-2 leading-relaxed ${
+              selectedTrack === 'private-sector' ? 'text-slate-200/90' : 'text-slate-600'
+            }`}>
+              Built for businesses turning waste, recycling and EPR obligations into real performance, not just reporting.
+            </p>
+
+            <div className={`flex flex-wrap items-center gap-3 mt-4 text-[11px] font-medium pt-3 border-t ${
+              selectedTrack === 'private-sector' ? 'text-slate-300 border-blue-900/40' : 'text-slate-500 border-slate-100'
+            }`}>
+              <span className={`flex items-center gap-1.5 ${selectedTrack === 'private-sector' ? 'text-white' : 'text-slate-700'}`}>
+                <Briefcase className={`h-3.5 w-3.5 ${selectedTrack === 'private-sector' ? 'text-white' : 'text-emerald-700'}`} />
+                <span>ESG, Operations & Procurement Leads</span>
+              </span>
+              <span>•</span>
+              <span className={`flex items-center gap-1.5 ${selectedTrack === 'private-sector' ? 'text-white' : 'text-slate-700'}`}>
+                <Clock className={`h-3.5 w-3.5 ${selectedTrack === 'private-sector' ? 'text-white' : 'text-emerald-700'}`} />
+                <span>5 Half-Day Modules (17.5h)</span>
+              </span>
+            </div>
+          </button>
         </div>
       </div>
 
@@ -233,6 +306,8 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
               <span>
                 {isMunicipal
                   ? 'ZWL For Municipalities (Course Overview)'
+                  : isPrivateSector
+                  ? 'ZWL For Private Sector (Course Overview)'
                   : 'ZWL For Individuals (Course Overview)'}
               </span>
             </button>
@@ -248,6 +323,8 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
               <span>
                 {isMunicipal
                   ? 'ZWL Toolkit For Municipalities (Overview)'
+                  : isPrivateSector
+                  ? 'ZWL Private Sector Toolkit (Overview)'
                   : 'ZWL Toolkit For Individuals (Overview)'}
               </span>
             </button>
@@ -259,8 +336,10 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
               {activeTab === 'programme'
                 ? isMunicipal
                   ? '5 Half-Day Municipal Programme Package'
+                  : isPrivateSector
+                  ? '5 Half-Day Private Sector Package'
                   : '5 Half-Day Individual Programme Package'
-                : 'Digital Download + 5 Practical Templates'}
+                : 'Included in Print + Digital Templates'}
             </span>
             <button
               onClick={handleScrollToEnrollment}
@@ -289,7 +368,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
                 <span>{currentCourseData.programmeHeader}</span>
               </div>
               <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-bold text-emerald-800">
-                {isMunicipal ? 'Practitioner Tier Certification Pathway' : 'Associate Tier Certification Pathway'}
+                {isMunicipal || isPrivateSector ? 'Practitioner Tier Certification Pathway' : 'Associate Tier Certification Pathway'}
               </span>
             </div>
 
@@ -317,7 +396,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
           </div>
 
           {/* National Evidence Data Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className={`grid gap-4 ${currentCourseData.nationalStats.length === 1 ? 'grid-cols-1 max-w-md mx-auto' : 'grid-cols-1 sm:grid-cols-2'}`}>
             {currentCourseData.nationalStats.map((stat, idx) => (
               <div
                 key={idx}
@@ -493,7 +572,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
                 onClick={handleScrollToEnrollment}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#187935] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#135f29] transition shadow-md"
               >
-                <span>Select {isMunicipal ? 'Municipal' : 'Individual'} Package Below</span>
+                <span>Select {isMunicipal ? 'Municipal' : isPrivateSector ? 'Private Sector' : 'Individual'} Package Below</span>
                 <ArrowDown className="h-4 w-4" />
               </button>
 
@@ -561,7 +640,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
           </div>
 
           {/* National Evidence Data Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className={`grid gap-4 ${currentToolkitData.nationalStats.length === 1 ? 'grid-cols-1 max-w-md mx-auto' : 'grid-cols-1 sm:grid-cols-2'}`}>
             {currentToolkitData.nationalStats.map((stat, idx) => (
               <div
                 key={idx}

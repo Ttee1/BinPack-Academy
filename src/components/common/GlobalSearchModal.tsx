@@ -244,7 +244,7 @@ export const GlobalSearchModal: React.FC = () => {
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer group"
                   >
                     <div className="flex items-center gap-3">
-                      <img src={inst.avatar} alt={inst.name} className="h-9 w-9 rounded-full object-cover shrink-0 border border-slate-200" />
+                      <img src={inst.avatar} alt={inst.name} className="h-9 w-9 rounded-full object-cover object-[36%_15%] shrink-0 border border-slate-200" />
                       <div>
                         <p className="text-xs font-semibold text-slate-800 group-hover:text-purple-700 transition">
                           {inst.name}

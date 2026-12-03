@@ -367,3 +367,150 @@ export const zwlMunicipalToolkitOverviewData: ZwlToolkitOverview = {
     phone: '+27 71 865 7661'
   }
 };
+
+export const zwlPrivateSectorCourseProgrammeData: ZwlCourseProgramme = {
+  organisation: 'BINPACK',
+  programmeHeader: 'Zero Waste To Landfill (ZWL) Practitioner Programme',
+  title: 'ZWL FOR PRIVATE SECTOR',
+  subtitle: 'People-Centred Design for Corporate Waste & Circular Economy Transformation',
+  courseOverviewParagraphs: [
+    'This course equips sustainability and ESG managers, operations and facilities managers, and procurement and CSI teams with a structured, practitioner-tested framework for delivering waste and circular economy initiatives that succeed on the first attempt.',
+    'Grounded in the ZWL Equation™ — People + Process + Technology = Zero Waste To Landfill — the course addresses a pattern seen again and again in business: recycling systems, supplier programmes and new technology that stall because the people and processes around them were never prepared.',
+    'Using a design thinking approach, participants learn to redesign their organisation’s waste and circular economy initiatives with people at the centre: employees, contractors, suppliers, recyclers and the communities around their operations. This is not a waste engineering course. It is a change management and transformation design course that works alongside your technical partners.'
+  ],
+  nationalStats: [
+    {
+      value: '90%',
+      label: "of South Africa's waste still goes to landfill",
+      source: 'DSI/CSIR'
+    }
+  ],
+  whoItsFor:
+    'Sustainability and ESG managers, operations and facilities managers, supply chain and procurement leads, and CSI teams who are responsible for a waste, recycling or Extended Producer Responsibility (EPR) initiative and need it to work in practice.',
+  format: [
+    'Five half-day modules, Monday to Friday, in person in Johannesburg',
+    'Practical, applied methods: design thinking exercises, not lecture-only delivery',
+    'Aligned to the Practitioner tier of the ZWL Certification pathway',
+    'Lunch, printed learning materials and the printed ZWL Private Sector Toolkit included',
+    'Facilitator-led, with templates you apply to your own organisation’s initiative'
+  ],
+  learningOutcomes: [
+    'Diagnose risk early: identify where a waste or circular economy initiative is at risk of failure across People, Process and Technology, before committing budget.',
+    'Put people at the centre: map employees, contractors, suppliers, recyclers and community partners, and understand how the initiative will affect their daily work.',
+    'Turn insight into policy and SOPs: draft policies and standard operating procedures with clear accountability for each role, including for onboarding new recyclers and service providers.',
+    'Build the business case: develop an evidence-based case that secures executive buy-in and resourcing, linked to ESG and compliance goals.',
+    'Sequence and sustain change: design a phased pilot with monitoring and feedback loops, and present a complete transformation plan for your organisation.'
+  ],
+  programmeStructure: [
+    {
+      moduleNumber: 1,
+      module: '1. Diagnosing Transformation Risk',
+      focus: 'Identify where an initiative is at risk across People, Process and Technology before you commit budget',
+      duration: 'Half-day'
+    },
+    {
+      moduleNumber: 2,
+      module: '2. People — Stakeholder & Empathy Mapping',
+      focus: 'Understand the people affected across your operations and value chain before designing solutions',
+      duration: 'Half-day'
+    },
+    {
+      moduleNumber: 3,
+      module: '3. Process — Policy & SOP Design',
+      focus: 'Translate insight into policies and SOPs with clear accountability for staff, contractors and suppliers',
+      duration: 'Half-day'
+    },
+    {
+      moduleNumber: 4,
+      module: '4. Resourcing the Transformation',
+      focus: 'Build the business case that secures buy-in and resourcing, aligned to ESG and compliance goals',
+      duration: 'Half-day'
+    },
+    {
+      moduleNumber: 5,
+      module: '5. Sequencing Implementation & Sustaining Change',
+      focus: 'Sequence a phased pilot with monitoring and feedback loops; capstone transformation plan',
+      duration: 'Half-day'
+    }
+  ],
+  whyBinpack: [
+    'Binpack is the developer of the ZWL Equation™, a structured practitioner framework for human change management in the waste and circular economy sector. It works alongside technical and engineering partners, not in competition with them: it addresses the human and process layer that decides whether a technically sound initiative actually succeeds.',
+    'As Extended Producer Responsibility requirements and stakeholder expectations grow, businesses that build the people and process foundation early are better placed to meet their obligations and turn them into real ESG performance.'
+  ],
+  contactInfo: {
+    brand: 'Binpack',
+    website: 'www.binpack.co.za',
+    email: 'info@binpack.co.za',
+    phone: '+27 71 865 7661'
+  }
+};
+
+export const zwlPrivateSectorToolkitOverviewData: ZwlToolkitOverview = {
+  organisation: 'BINPACK',
+  productSuite: 'ZWL Equation Product Suite',
+  title: 'ZWL PRIVATE SECTOR TOOLKIT',
+  subtitle: 'A Practitioner Framework & Template Set for Corporate Waste, Recycling and EPR Programmes',
+  whatThisToolkitIsParagraphs: [
+    'The ZWL Private Sector Toolkit equips ESG, operations, facilities, procurement, and CSI teams with a structured template set to diagnose risk, align employees, contractors, suppliers, and recyclers, and turn Extended Producer Responsibility (EPR) obligations into operational performance.',
+    'Included in print with every in-person Private Sector cohort (alongside printed learning materials and daily lunch), and available digitally inside the Academy platform for enrolled teams.'
+  ],
+  nationalStats: [
+    {
+      value: '90%',
+      label: "of South Africa's waste still goes to landfill",
+      source: 'DSI/CSIR'
+    }
+  ],
+  whoItsFor:
+    'Sustainability and ESG managers, operations and facilities managers, supply chain and procurement leads, and CSI teams responsible for making corporate waste, recycling, or EPR initiatives work on the ground.',
+  format: [
+    'Printed ZWL Private Sector Toolkit included with in-person Johannesburg cohorts',
+    'Digital templates in Word, Excel, and PDF formats',
+    'Designed to apply directly to your own organisation’s waste and EPR initiative',
+    'Aligned to the Practitioner tier of the ZWL Certification pathway'
+  ],
+  whatYoullWalkAwayWith: [
+    'Diagnose risk across People, Process, and Technology before committing corporate budget.',
+    'Map employees, cleaning/waste contractors, suppliers, recyclers, and community partners.',
+    'Draft operational SOPs and service provider onboarding agreements with clear named accountability.',
+    'Build an evidence-based business case linked to ESG and statutory EPR goals.',
+    'Sequence a phased site pilot with monitoring and feedback loops prior to group-wide rollout.'
+  ],
+  whatsIncluded: [
+    {
+      itemNumber: 1,
+      item: 'Guide — People-Centred Corporate Waste & EPR Transformation',
+      whatItIs: 'The ZWL Equation™ applied to corporate operations, supplier programmes, and EPR obligations'
+    },
+    {
+      itemNumber: 2,
+      item: 'Corporate Transformation Risk Diagnostic',
+      whatItIs: 'Scored diagnostic identifying gaps across staff, contractors, suppliers, and systems before budget sign-off'
+    },
+    {
+      itemNumber: 3,
+      item: 'Value-Chain Stakeholder & Empathy Mapping Template',
+      whatItIs: 'Mapping tool covering employees, contractors, suppliers, recyclers, and community partners'
+    },
+    {
+      itemNumber: 4,
+      item: 'Policy, SOP & Recycler Onboarding Template',
+      whatItIs: 'Practical template with explicit accountability for internal staff, contractors, and newly onboarded service providers'
+    },
+    {
+      itemNumber: 5,
+      item: '4-Phase Corporate Roadmap & Capstone Guide',
+      whatItIs: 'Sequencing framework from stakeholder alignment and training through bounded site pilot and multi-site scale'
+    }
+  ],
+  whyBinpack: [
+    'Binpack is the developer of the ZWL Equation™, a structured practitioner framework for human change management in the waste and circular economy sector that works alongside your technical and engineering partners.',
+    'Building the people and process foundation early equips businesses to turn Extended Producer Responsibility (EPR) obligations into measurable ESG performance.'
+  ],
+  contactInfo: {
+    brand: 'Binpack',
+    website: 'www.binpack.co.za',
+    email: 'info@binpack.co.za',
+    phone: '+27 71 865 7661'
+  }
+};

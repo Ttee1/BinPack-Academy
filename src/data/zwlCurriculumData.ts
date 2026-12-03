@@ -1228,3 +1228,456 @@ export const ZWL_MUNICIPAL_MODULES: Module[] = [
   }
 ];
 
+export const ZWL_PRIVATE_SECTOR_MODULES: Module[] = [
+  {
+    id: 'mod-zwl-corp-1',
+    title: 'Module 1: Diagnosing Transformation Risk',
+    description: 'Identify where an initiative is at risk across People, Process and Technology before you commit budget.',
+    durationHours: 3.5,
+    durationLabel: 'Half-day',
+    phase: 'UNDERSTAND',
+    focus: 'Identify where an initiative is at risk across People, Process and Technology before you commit budget',
+    interactiveActivity: {
+      tool: 'Corporate & EPR Readiness Diagnostic',
+      task: 'Evaluate your corporate waste, recycling, or EPR initiative across People, Process, and Technology (scores 1-5) before committing capital or vendor budget.',
+      templateFileName: 'Toolkit_Item_2_Personal_Readiness_Diagnostic.xlsx',
+      templateFileSize: '380 KB Excel'
+    },
+    moduleAssessment: {
+      deliverable: 'Corporate Transformation Risk Scorecard & Value-Chain Gap Summary',
+      criteria: 'Assessed on: identification of People, Process, and Technology risks across corporate operations, suppliers, and EPR partners.'
+    },
+    lessons: [
+      {
+        id: 'les-zwl-corp-1-guide',
+        title: 'Module 1 Guide: Diagnosing Corporate Transformation Risk',
+        durationMinutes: 45,
+        type: 'reading',
+        summaryText: 'Why corporate recycling, supplier, and EPR initiatives stall when businesses buy equipment or reporting software without preparing the people and processes around them.',
+        keyTakeaways: [
+          'The Core Equation: People + Process + Technology = Zero Waste To Landfill.',
+          'South Africa Context: 90% of South Africa’s waste still goes to landfill (DSI/CSIR Waste RDI Roadmap).',
+          'Real Performance vs Reporting: Turning EPR and ESG compliance into operational waste diversion rather than paper exercises.',
+          'Early Risk Diagnosis: Spotting operational friction across staff, contractors, suppliers, and recyclers before committing budget.'
+        ],
+        readingContent: {
+          overview: 'Facilitated by Duduzile Ntuli, Lead Developer of the ZWL Equation at Binpack. Built for sustainability and ESG managers, operations and facilities managers, and procurement and CSI teams.',
+          readTimeMinutes: 15,
+          coreSections: [
+            {
+              heading: '1. Why Business Waste Initiatives Stall',
+              body: 'Grounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — this module addresses a pattern seen repeatedly in corporate environments: colour-coded bin rollouts, supplier recycling programmes, and waste tracking software stalling because the employees, cleaning contractors, and procurement processes around them were never aligned first.'
+            },
+            {
+              heading: '2. South Africa Evidence & EPR Obligations',
+              body: 'With 90% of South Africa’s waste still going to landfill (Source: DSI/CSIR) and Extended Producer Responsibility (EPR) obligations tightening across packaging, paper, e-waste, and lighting sectors, compliance reporting alone is no longer enough. Technical partners deliver hardware and collection; the ZWL Equation equips your internal team to make the human and operational layer work on the first attempt.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'les-zwl-corp-1-tool',
+        title: 'Interactive Activity: Corporate Readiness & EPR Risk Diagnostic',
+        durationMinutes: 30,
+        type: 'exercise',
+        summaryText: 'Score your organisation’s waste or EPR initiative across People, Process, and Technology to flag failure risks before budget sign-off.',
+        exerciseContent: {
+          objective: 'Identify where your corporate waste, recycling, or EPR initiative is exposed to contamination, contractor bypass, or reporting gaps.',
+          instructions: 'Score each statement 1 to 5. Carry every item scoring 2 or below into Module 2 stakeholder mapping.',
+          deliverablePrompt: 'Submit completed corporate risk scorecard with flagged priority interventions.',
+          templateFileName: 'Toolkit_Item_2_Personal_Readiness_Diagnostic.xlsx',
+          templateFileSize: '380 KB Excel'
+        }
+      },
+      {
+        id: 'les-zwl-corp-1-quiz',
+        title: 'Quiz 1: Corporate Transformation Risk Knowledge Check',
+        durationMinutes: 15,
+        type: 'quiz',
+        quiz: {
+          id: 'quiz-corp-1',
+          title: 'Module 1 Knowledge Check: Diagnosing Transformation Risk',
+          description: 'Assess your grasp of corporate waste transformation risks and the ZWL Equation sequencing rule.',
+          passingScore: 75,
+          questions: [
+            {
+              id: 'qc1-1',
+              type: 'multiple-choice',
+              prompt: 'Why do corporate recycling systems and supplier waste programmes commonly stall after rollout?',
+              options: [
+                'Because technology and bins are deployed before preparing the people and processes around them.',
+                'Because Extended Producer Responsibility (EPR) regulations prohibit workplace recycling.',
+                'Because employees prefer generating contaminated general waste.',
+                'Because CSIR benchmarks only apply to residential suburbs.'
+              ],
+              correctAnswerIndex: 0,
+              explanation: 'Under the ZWL Equation, People + Process must be aligned before Technology is deployed, or initiatives stall on unprepared operational ground.'
+            },
+            {
+              id: 'qc1-2',
+              type: 'multiple-choice',
+              prompt: 'According to DSI/CSIR, what share of South Africa’s waste still goes to landfill?',
+              options: ['35%', '55%', '90%', '15%'],
+              correctAnswerIndex: 2,
+              explanation: '90% of South Africa’s waste still goes directly to landfill (Source: DSI/CSIR).'
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'mod-zwl-corp-2',
+    title: 'Module 2: People — Stakeholder & Empathy Mapping',
+    description: 'Understand the people affected across your operations and value chain before designing solutions.',
+    durationHours: 3.5,
+    durationLabel: 'Half-day',
+    phase: 'EMPATHISE',
+    focus: 'Understand the people affected across your operations and value chain before designing solutions',
+    interactiveActivity: {
+      tool: 'Corporate Value-Chain Stakeholder & Empathy Map',
+      task: 'Map employees, cleaning and waste contractors, suppliers, recyclers, and community partners around your operations.',
+      templateFileName: 'Toolkit_Item_3_Stakeholder_Empathy_Mapping_Template.xlsx',
+      templateFileSize: '420 KB Excel'
+    },
+    moduleAssessment: {
+      deliverable: 'Corporate Value-Chain Empathy Map & Core Friction Insight',
+      criteria: 'Assessed on: depth of insight across internal staff, contractors, suppliers, recyclers, and community partners.'
+    },
+    lessons: [
+      {
+        id: 'les-zwl-corp-2-guide',
+        title: 'Module 2 Guide: Mapping Employees, Contractors, Suppliers & Recyclers',
+        durationMinutes: 45,
+        type: 'reading',
+        summaryText: 'Using design thinking to understand how a waste or EPR initiative impacts daily workflows across your operations and external partners.',
+        keyTakeaways: [
+          'Five Core Corporate Value-Chain Groups: Employees, contractors, suppliers, recyclers, and host communities.',
+          'Frontline Reality Check: Why cleaning teams and warehouse loaders remix separated bins when shift timing or dock space is ignored.',
+          'Contractor & Recycler Alignment: Designing collection workflows that work cleanly for off-takers and local community partners.'
+        ],
+        readingContent: {
+          overview: 'Learn how to map operational stakeholders across factories, offices, retail sites, and logistics hubs before signing vendor SLAs.',
+          readTimeMinutes: 15,
+          coreSections: [
+            {
+              heading: '1. Putting People at the Centre of Corporate Waste',
+              body: 'A corporate circular economy strategy can look impeccable in an ESG report while failing on the loading bay floor. If warehouse teams have nowhere to store baled cardboard without blocking forklifts, or if contracted cleaners are penalised for taking extra minutes to separate streams, sorted waste ends up right back in the compactor skip.'
+            },
+            {
+              heading: '2. Mapping Across the Full Value Chain',
+              body: 'Participants map what employees, outsourced facilities contractors, packaging suppliers, downstream recyclers, and neighbouring communities Say, Do, Think, and Feel so every friction point is surfaced before procedures are written.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'les-zwl-corp-2-tool',
+        title: 'Interactive Activity: Value-Chain Stakeholder & Empathy Map',
+        durationMinutes: 30,
+        type: 'exercise',
+        summaryText: 'Map employees, contractors, suppliers, recyclers, and community partners using the 4 empathy quadrants.',
+        exerciseContent: {
+          objective: 'Surface real workflow barriers across your facility and value chain before designing SOPs.',
+          instructions: 'Select your priority site or value stream and map at least three stakeholder groups across Say, Do, Think, and Feel.',
+          deliverablePrompt: 'Submit your Value-Chain Empathy Map with one actionable operational insight.',
+          templateFileName: 'Toolkit_Item_3_Stakeholder_Empathy_Mapping_Template.xlsx',
+          templateFileSize: '420 KB Excel'
+        }
+      },
+      {
+        id: 'les-zwl-corp-2-quiz',
+        title: 'Quiz 2: Value-Chain Stakeholder Mapping Check',
+        durationMinutes: 15,
+        type: 'quiz',
+        quiz: {
+          id: 'quiz-corp-2',
+          title: 'Module 2 Knowledge Check: People Across Operations & Value Chain',
+          description: 'Evaluate ability to surface operational friction among staff, contractors, suppliers, and recyclers.',
+          passingScore: 75,
+          questions: [
+            {
+              id: 'qc2-1',
+              type: 'multiple-choice',
+              prompt: 'Which groups must be mapped when applying people-centred design to a corporate waste initiative?',
+              options: [
+                'Only the ESG reporting team and external auditors.',
+                'Employees, contractors, suppliers, recyclers, and community partners around operations.',
+                'Marketing agencies and social media managers only.',
+                'Software developers only.'
+              ],
+              correctAnswerIndex: 1,
+              explanation: 'Effective corporate circular initiatives require mapping everyone impacted across operations and the value chain: employees, contractors, suppliers, recyclers, and community partners.'
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'mod-zwl-corp-3',
+    title: 'Module 3: Process — Policy & SOP Design',
+    description: 'Translate insight into policies and SOPs with clear accountability for staff, contractors and suppliers.',
+    durationHours: 3.5,
+    durationLabel: 'Half-day',
+    phase: 'DESIGN',
+    focus: 'Translate insight into policies and SOPs with clear accountability for staff, contractors and suppliers',
+    interactiveActivity: {
+      tool: 'Corporate Policy, Contractor & Recycler Onboarding SOP Builder',
+      task: 'Draft a site waste policy or SOP with explicit named accountability for internal staff, facilities contractors, and newly onboarded recyclers.',
+      templateFileName: 'Module_3_Policy_SOP_Recommendation_Template.docx',
+      templateFileSize: '210 KB Word'
+    },
+    moduleAssessment: {
+      deliverable: 'Corporate SOP with Explicit Accountability & Recycler Onboarding Clause',
+      criteria: 'Assessed on: named accountability across staff, contractors, and suppliers plus clear onboarding and contamination protocols.'
+    },
+    lessons: [
+      {
+        id: 'les-zwl-corp-3-guide',
+        title: 'Module 3 Guide: Corporate Policies, Contractor SLAs & Recycler Onboarding SOPs',
+        durationMinutes: 45,
+        type: 'reading',
+        summaryText: 'Drafting policies and standard operating procedures with named accountability for staff, contractors, suppliers, and new recycling partners.',
+        keyTakeaways: [
+          'Principle 1: Name accountability explicitly across employees, outsourced contractors, and suppliers.',
+          'Onboarding New Recyclers & Service Providers: Turning vendor vetting, weighbridge receipts, and site safety inductions into clear SOP steps.',
+          'Procurement & Supplier Clauses: Embedding source-separation and take-back obligations directly into supplier SLAs.'
+        ],
+        readingContent: {
+          overview: 'Turn Module 2 empathy findings into crystal-clear SOPs that govern daily floor operations, contractor accountability, and recycler onboarding.',
+          readTimeMinutes: 15,
+          coreSections: [
+            {
+              heading: '1. Closing Accountability Gaps Across Contractors & Suppliers',
+              body: 'In private sector facilities, waste handling is frequently split across internal staff, outsourced cleaning contractors, facilities management firms, and third-party recyclers. When SOPs use passive language, contamination gets blamed on "the other contractor". Explicit accountability names exact roles, inspection gates, and sign-off points.'
+            },
+            {
+              heading: '2. Onboarding Recyclers and Service Providers Safely',
+              body: 'Participants design onboarding procedures covering PPE and site SHEQ compliance, calibrated weighing verification, data handovers for EPR audits, and fair service terms for local recycling partners.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'les-zwl-corp-3-tool',
+        title: 'Interactive Activity: Corporate Policy & SOP Drafter',
+        durationMinutes: 30,
+        type: 'exercise',
+        summaryText: 'Draft an enforceable corporate SOP with clear accountability for staff, contractors, and service providers.',
+        exerciseContent: {
+          objective: 'Write a practical SOP that governs sorting, contractor handovers, and onboarding of a recycling service provider.',
+          instructions: 'Specify named roles, frontline steps, exception protocols for contaminated loads, and recycler verification steps.',
+          deliverablePrompt: 'Submit drafted Corporate Policy / SOP Recommendation.',
+          templateFileName: 'Module_3_Policy_SOP_Recommendation_Template.docx',
+          templateFileSize: '210 KB Word'
+        }
+      },
+      {
+        id: 'les-zwl-corp-3-quiz',
+        title: 'Quiz 3: Corporate Policy & SOP Design Check',
+        durationMinutes: 15,
+        type: 'quiz',
+        quiz: {
+          id: 'quiz-corp-3',
+          title: 'Module 3 Knowledge Check: Explicit Accountability Across Operations',
+          description: 'Check understanding of named accountability and recycler onboarding SOPs.',
+          passingScore: 75,
+          questions: [
+            {
+              id: 'qc3-1',
+              type: 'multiple-choice',
+              prompt: 'Why must corporate waste SOPs explicitly name accountability for outsourced contractors and newly onboarded recyclers?',
+              options: [
+                'Because multi-party handovers fail when responsibility is implied rather than assigned to specific roles and steps.',
+                'Because contractors prefer having no defined handover procedures.',
+                'Only to increase legal paperwork length.',
+                'To prevent facilities managers from checking weighbridge slips.'
+              ],
+              correctAnswerIndex: 0,
+              explanation: 'Explicitly naming accountability ensures internal teams, contractors, and recyclers know exactly who owns sorting, verification, and exception escalation.'
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'mod-zwl-corp-4',
+    title: 'Module 4: Resourcing the Transformation',
+    description: 'Build the business case that secures buy-in and resourcing, aligned to ESG and compliance goals.',
+    durationHours: 3.5,
+    durationLabel: 'Half-day',
+    phase: 'MOBILISE',
+    focus: 'Build the business case that secures buy-in and resourcing, aligned to ESG and compliance goals',
+    interactiveActivity: {
+      tool: 'Executive ESG & Compliance Business Case Builder',
+      task: 'Develop an evidence-based one-page business case linking People + Process investment to landfill cost avoidance, EPR compliance, and ESG performance.',
+      templateFileName: 'Module_4_One_Page_Motivation_Template.docx',
+      templateFileSize: '240 KB Word'
+    },
+    moduleAssessment: {
+      deliverable: 'Executive Business Case Aligned to ESG & EPR Compliance Goals',
+      criteria: 'Assessed on: verifiable evidence base, commercial and compliance framing, and specificity of resource ask.'
+    },
+    lessons: [
+      {
+        id: 'les-zwl-corp-4-guide',
+        title: 'Module 4 Guide: Securing Executive Buy-In & Resourcing for ESG Goals',
+        durationMinutes: 45,
+        type: 'reading',
+        summaryText: 'Structuring an evidence-based business case that wins CFO, ExCo, and procurement sign-off by linking human groundwork to ESG and EPR performance.',
+        keyTakeaways: [
+          'Principle 2: Anchor every business case in verifiable data and regulatory obligations.',
+          'From CSI Cost to Operational Performance: Linking landfill diversion to skip-haul savings, EPR rebates, and audit readiness.',
+          'The 4-Part Business Case: Problem, Evidence, People-First Approach, and The Ask.'
+        ],
+        readingContent: {
+          overview: 'Equip sustainability and operations leads to pitch transformation budgets with commercial rigour and verifiable South African compliance drivers.',
+          readTimeMinutes: 15,
+          coreSections: [
+            {
+              heading: '1. Turning EPR & ESG Obligations Into a Commercial Case',
+              body: 'Executive committees rarely approve vague sustainability requests. They approve quantified risk mitigation, haulage cost reduction, and verifiable ESG performance. Anchor your motivation in baseline landfill tonnages, disposal fee trends, DSI/CSIR benchmarks, and statutory EPR reporting requirements.'
+            },
+            {
+              heading: '2. Protecting Capital & Vendor Spend',
+              body: 'Position change management, staff training, and supplier alignment as the operational safeguard that ensures waste equipment and recycling contracts actually deliver measurable diversion rates.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'les-zwl-corp-4-tool',
+        title: 'Interactive Activity: Executive Business Case Builder',
+        durationMinutes: 30,
+        type: 'exercise',
+        summaryText: 'Draft a one-page business case linking your transformation plan to ESG metrics and compliance obligations.',
+        exerciseContent: {
+          objective: 'Build an executive motivation that secures resourcing for your corporate waste or EPR programme.',
+          instructions: 'Complete Problem, Verifiable Evidence, People + Process Approach, and Exact Budget/Resource Ask.',
+          deliverablePrompt: 'Submit your One-Page Executive Business Case.',
+          templateFileName: 'Module_4_One_Page_Motivation_Template.docx',
+          templateFileSize: '240 KB Word'
+        }
+      },
+      {
+        id: 'les-zwl-corp-4-quiz',
+        title: 'Quiz 4: Corporate Business Case & ESG Alignment Check',
+        durationMinutes: 15,
+        type: 'quiz',
+        quiz: {
+          id: 'quiz-corp-4',
+          title: 'Module 4 Knowledge Check: Securing Corporate Buy-In',
+          description: 'Assess ability to frame waste transformation as measurable ESG and compliance performance.',
+          passingScore: 75,
+          questions: [
+            {
+              id: 'qc4-1',
+              type: 'multiple-choice',
+              prompt: 'How should people-and-process preparation be positioned in an executive business case?',
+              options: [
+                'As risk mitigation that protects capital spend and turns EPR/ESG obligations into measurable operational performance.',
+                'As an optional social event unrelated to operations.',
+                'Only after hardware contracts have stalled.',
+                'Without referencing any verifiable metrics or baseline tonnages.'
+              ],
+              correctAnswerIndex: 0,
+              explanation: 'Positioning human and process groundwork as risk mitigation aligned to ESG and EPR targets secures executive buy-in and protects operational spend.'
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'mod-zwl-corp-5',
+    title: 'Module 5: Sequencing Implementation & Sustaining Change',
+    description: 'Sequence a phased pilot with monitoring and feedback loops; capstone transformation plan.',
+    durationHours: 3.5,
+    durationLabel: 'Half-day',
+    phase: 'IMPLEMENT',
+    focus: 'Sequence a phased pilot with monitoring and feedback loops; capstone transformation plan',
+    interactiveActivity: {
+      tool: '4-Phase Corporate Transformation Roadmap & Capstone Plan',
+      task: 'Sequence your initiative across Alignment, Training, Site Pilot, and Enterprise Scale with day-one monitoring and feedback loops.',
+      templateFileName: 'Toolkit_Item_4_4_Phase_Project_Roadmap_Template.xlsx',
+      templateFileSize: '480 KB Excel'
+    },
+    moduleAssessment: {
+      deliverable: 'Complete Corporate Capstone Transformation Plan (Integrating Modules 1–4)',
+      criteria: 'Assessed on: coherent integration of all five modules into a phased, verifiable organisational pilot and scale plan.'
+    },
+    lessons: [
+      {
+        id: 'les-zwl-corp-5-guide',
+        title: 'Module 5 Guide: Phased Corporate Pilots, Feedback Loops & Capstone Plan',
+        durationMinutes: 45,
+        type: 'reading',
+        summaryText: 'Designing a bounded facility or supply-chain pilot with real-time monitoring before multi-site rollout.',
+        keyTakeaways: [
+          'The Four Sequential Phases: Phase 1 Alignment → Phase 2 Training → Phase 3 Bounded Pilot → Phase 4 Multi-Site Scale.',
+          'Day-One Feedback Loops: Daily shift checks, contamination spot-audits, and recycler rejection tracking.',
+          'Practitioner Tier Capstone: Presenting an executable transformation blueprint for your own organisation.'
+        ],
+        readingContent: {
+          overview: 'Bring together Modules 1–4 into a sequenced implementation plan tailored to your company’s sites, contractors, and EPR goals.',
+          readTimeMinutes: 15,
+          coreSections: [
+            {
+              heading: '1. Why Bounded Pilots Beat Big-Bang Rollouts',
+              body: 'Rolling out a new separation programme across 20 branches overnight multiplies any unspotted SOP flaw by 20. Starting with one flagship facility or distribution centre lets you validate bin placement, contractor handovers, and recycler pickups with daily feedback loops before scaling across the group.'
+            },
+            {
+              heading: '2. Your Practitioner Tier Capstone Plan',
+              body: 'Integrate your Module 1 Risk Diagnostic, Module 2 Value-Chain Empathy Map, Module 3 Policy & SOP Design, and Module 4 Business Case into a complete, board-ready Capstone Transformation Plan.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'les-zwl-corp-5-tool',
+        title: 'Interactive Activity: 4-Phase Corporate Roadmap & Capstone Builder',
+        durationMinutes: 30,
+        type: 'exercise',
+        summaryText: 'Sequence Phase 1 Alignment, Phase 2 Training, Phase 3 Pilot, and Phase 4 Enterprise Scale with monitoring KPIs.',
+        exerciseContent: {
+          objective: 'Design an executable 4-phase rollout plan for your organisation with clear gateway checks between phases.',
+          instructions: 'Define accountable owners, training milestones, pilot feedback loops, and scale criteria for your corporate initiative.',
+          deliverablePrompt: 'Submit your Corporate Capstone Transformation Plan and 4-Phase Roadmap.',
+          templateFileName: 'Toolkit_Item_4_4_Phase_Project_Roadmap_Template.xlsx',
+          templateFileSize: '480 KB Excel'
+        }
+      },
+      {
+        id: 'les-zwl-corp-5-quiz',
+        title: 'Quiz 5: Corporate Capstone Certification Check',
+        durationMinutes: 20,
+        type: 'quiz',
+        quiz: {
+          id: 'quiz-corp-5',
+          title: 'Module 5 Knowledge Check: Sequencing & Sustaining Corporate Change',
+          description: 'Final certification knowledge check for the ZWL for Private Sector Practitioner Tier course.',
+          passingScore: 80,
+          questions: [
+            {
+              id: 'qc5-1',
+              type: 'multiple-choice',
+              prompt: 'Before scaling a waste or recycling programme across multiple corporate sites, what must Phase 3 (Pilot) prove?',
+              options: [
+                'That daily workflows, contractor SOPs, and feedback loops hold up in practice at a single bounded site.',
+                'Only that a marketing press release was published.',
+                'That no training was needed for cleaning or warehouse contractors.',
+                'That landfill disposal fees fell to zero on day one.'
+              ],
+              correctAnswerIndex: 0,
+              explanation: 'Scale should only begin once a bounded pilot’s monitoring and feedback loops prove the process works reliably in practice.'
+            }
+          ]
+        }
+      }
+    ]
+  }
+];
+
+

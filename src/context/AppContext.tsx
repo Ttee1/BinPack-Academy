@@ -15,6 +15,7 @@ import {
 import {
   COURSES,
   EVENTS,
+  INSTRUCTORS,
   INITIAL_USER,
   GUEST_USER,
   INITIAL_USER_PROGRESS,
@@ -211,16 +212,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Toast
   const [activeToast, setActiveToast] = useState<{ title: string; message: string; type?: string } | null>(null);
 
-  // Core Data - Cleared of dummy data and synced with authentic Course 1 & live events
+  // Core Data - Cleared of dummy data and synced with 3 Courses & 14-cohort 2027 calendar
   const [courses, setCourses] = useState<Course[]>(() => {
     try {
-      // Clear legacy cache versions so updated course dates and credibility copy load immediately
+      // Clear legacy cache versions so updated 3-course catalog & 2027 dates load immediately
       localStorage.removeItem('binpack_courses');
       localStorage.removeItem('binpack_courses_v3');
-      const saved = localStorage.getItem('binpack_courses_v4');
+      localStorage.removeItem('binpack_courses_v4');
+      const saved = localStorage.getItem('binpack_courses_v5');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const leadAvatar = INSTRUCTORS[0]?.avatar;
+          return parsed.map((c: Course) =>
+            c?.instructor?.id === 'inst-duduzile' && leadAvatar
+              ? { ...c, instructor: { ...c.instructor, avatar: leadAvatar } }
+              : c
+          );
+        }
       }
     } catch {
       // fallback
@@ -231,10 +240,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       localStorage.removeItem('binpack_events');
       localStorage.removeItem('binpack_events_v3');
-      const saved = localStorage.getItem('binpack_events_v4');
+      localStorage.removeItem('binpack_events_v4');
+      const saved = localStorage.getItem('binpack_events_v5');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const leadAvatar = INSTRUCTORS[0]?.avatar;
+          return parsed.map((e: TrainingEvent) =>
+            e?.instructor?.id === 'inst-duduzile' && leadAvatar
+              ? { ...e, instructor: { ...e.instructor, avatar: leadAvatar } }
+              : e
+          );
+        }
       }
     } catch {
       // fallback
@@ -301,41 +318,52 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const syncTicketWithCatalog = (ticket: UserTicket): UserTicket => {
-    const matchedCourse = COURSES.find(
-      (c) => c.id === ticket.courseId || c.id === ticket.eventId || c.title === ticket.eventTitle
-    );
     const matchedEvent = EVENTS.find(
       (e) => e.id === ticket.eventId || e.title === ticket.eventTitle
     );
-    const legacyVenueRegex = /Sandton|Rivonia|Civic Centre|Braamfontein|Learning Pavilion|Online Reading Portal|4K|Soweto/i;
-    const legacyDateRegex = /2026/i;
+    const matchedCourse = COURSES.find(
+      (c) =>
+        c.id === ticket.courseId ||
+        c.id === matchedEvent?.courseId ||
+        c.id === ticket.eventId ||
+        c.title === ticket.eventTitle
+    );
+    const legacyVenueRegex = /Sandton|Rivonia|Civic Centre|Braamfontein|Learning Pavilion|Online Reading Portal|4K|Soweto|Live online|\/ Online/i;
+    const legacyDateRegex = /2026|16 February 2027|16 March 2027/i;
+    const legacyTimeRegex = /09:00\s*[–-]\s*16:30/i;
 
     const updatedVenue =
       !ticket.venue || legacyVenueRegex.test(ticket.venue)
-        ? matchedCourse?.venue || matchedEvent?.venue || 'Johannesburg (venue to be confirmed) / Online'
+        ? matchedEvent?.venue || matchedCourse?.venue || 'Johannesburg (venue to be confirmed)'
         : ticket.venue;
 
     const updatedAddress =
       !ticket.address || legacyVenueRegex.test(ticket.address)
-        ? matchedCourse?.address || matchedEvent?.address || 'Johannesburg (venue to be confirmed)'
+        ? matchedEvent?.address || matchedCourse?.address || 'Johannesburg (venue to be confirmed)'
         : ticket.address;
 
     const updatedCity =
       !ticket.locationCity || /Sandton|Cape Town|Nairobi|Soweto/i.test(ticket.locationCity)
-        ? matchedCourse?.locationCity || matchedEvent?.locationCity || 'Johannesburg'
+        ? matchedEvent?.locationCity || matchedCourse?.locationCity || 'Johannesburg'
         : ticket.locationCity;
 
     const updatedDate =
       !ticket.eventDate || legacyDateRegex.test(ticket.eventDate)
-        ? matchedCourse?.date || matchedEvent?.date || '16 February 2027'
+        ? matchedEvent?.date || matchedCourse?.date || 'Mon 15 – Fri 19 February 2027'
         : ticket.eventDate;
+
+    const updatedTime =
+      !ticket.eventTime || legacyTimeRegex.test(ticket.eventTime)
+        ? matchedEvent?.time || matchedCourse?.time || 'Mon–Fri, 09:00 – 13:00 SAST, lunch included'
+        : ticket.eventTime;
 
     return {
       ...ticket,
       venue: updatedVenue,
       address: updatedAddress,
       locationCity: updatedCity,
-      eventDate: updatedDate
+      eventDate: updatedDate,
+      eventTime: updatedTime
     };
   };
 
@@ -1275,7 +1303,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses(updatedCourses);
 
     try {
-      localStorage.setItem('binpack_courses_v4', JSON.stringify(updatedCourses));
+      localStorage.setItem('binpack_courses_v5', JSON.stringify(updatedCourses));
     } catch (e) {
       console.error(e);
     }
@@ -1316,7 +1344,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses((prev) => {
       const updated = [newCourseData, ...prev];
       try {
-        localStorage.setItem('binpack_courses_v4', JSON.stringify(updated));
+        localStorage.setItem('binpack_courses_v5', JSON.stringify(updated));
       } catch (e) {
         console.error(e);
       }
@@ -1355,14 +1383,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Fulfill items: each ticket purchase grants physical admission AND enrolls user into the course under their profile
     cart.forEach((item) => {
-      // Find matching course
-      const matchedCourse = courses.find((c) => c.id === item.productId || c.title === item.title) || courses[0];
+      const matchedEvent = events.find((e) => e.id === item.productId || e.title === item.title);
+      const matchedCourse =
+        courses.find(
+          (c) =>
+            c.id === item.productId ||
+            c.id === matchedEvent?.courseId ||
+            c.title === item.title
+        ) || courses[0];
       const targetCourseId = matchedCourse.id;
 
-      // Always enroll user in the course
+      // Always enroll user in the resolved course
       enrollInCourse(targetCourseId);
 
-      const cityPrefix = matchedCourse?.locationCity?.slice(0, 3).toUpperCase() || 'JHB';
+      const cityPrefix = (matchedEvent?.locationCity || matchedCourse?.locationCity || 'JHB').slice(0, 3).toUpperCase();
       const ticketNum = `BNP-${new Date().getFullYear()}-${cityPrefix}-${Math.floor(10000 + Math.random() * 90000)}`;
 
       const newTicket: UserTicket = {
@@ -1371,11 +1405,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         eventId: item.productId,
         courseId: targetCourseId,
         eventTitle: item.title,
-        eventDate: item.eventDate || matchedCourse?.date || 'Upcoming Saturday',
-        eventTime: matchedCourse?.time || '09:00 – 16:30 SAST',
-        venue: item.venue || matchedCourse?.venue || 'Johannesburg (venue to be confirmed)',
-        address: matchedCourse?.address || 'Johannesburg, Gauteng (venue details confirmed upon registration)',
-        locationCity: matchedCourse?.locationCity || 'Johannesburg',
+        eventDate: item.eventDate || matchedEvent?.date || matchedCourse?.date || 'Mon 15 – Fri 19 February 2027',
+        eventTime: matchedEvent?.time || matchedCourse?.time || 'Mon–Fri, 09:00 – 13:00 SAST, lunch included',
+        venue: item.venue || matchedEvent?.venue || matchedCourse?.venue || 'Johannesburg (venue to be confirmed)',
+        address: matchedEvent?.address || matchedCourse?.address || 'Johannesburg (venue to be confirmed)',
+        locationCity: matchedEvent?.locationCity || matchedCourse?.locationCity || 'Johannesburg',
         ticketTypeName: item.ticketTypeName || 'STANDARD SEAT',
         price: item.price,
         purchasedAt: new Date().toISOString(),

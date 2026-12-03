@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import { isCohortUpcoming } from '../../data/mockData';
 import {
   downloadToolkitGuidePdf,
   downloadPersonalReadinessExcel,
@@ -40,7 +41,9 @@ import {
   UserCheck,
   Sliders,
   Wrench,
-  Ticket
+  Ticket,
+  Calendar,
+  MapPin
 } from 'lucide-react';
 
 export const CourseDetailPage: React.FC = () => {
@@ -48,6 +51,7 @@ export const CourseDetailPage: React.FC = () => {
     courses,
     selectedCourseId,
     setActiveView,
+    setSelectedEventId,
     isEnrolled,
     hasProfile,
     openAuthModal,
@@ -69,6 +73,10 @@ export const CourseDetailPage: React.FC = () => {
   const [selectedTicketId, setSelectedTicketId] = useState<string>(
     course?.ticketTypes?.[1]?.id || course?.ticketTypes?.[0]?.id || ''
   );
+
+  useEffect(() => {
+    setSelectedTicketId(course?.ticketTypes?.[1]?.id || course?.ticketTypes?.[0]?.id || '');
+  }, [course?.id]);
   const selectedTicket =
     course?.ticketTypes?.find((t) => t.id === selectedTicketId) ||
     course?.ticketTypes?.[0];
@@ -156,6 +164,8 @@ export const CourseDetailPage: React.FC = () => {
   };
 
   const isMunicipal = course.id === 'course-zwl-municipalities';
+  const isPrivateSector = course.id === 'course-zwl-private-sector';
+  const isPractitionerTier = isMunicipal || isPrivateSector;
 
   const handleDownloadToolkitItem = (title: string, filename: string) => {
     requireAuthForAction(() => {
@@ -275,11 +285,11 @@ export const CourseDetailPage: React.FC = () => {
                 <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
                   {course.subtitle || 'People-Centred Design for Waste & Circular Economy Practitioners'}
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  A structured practitioner programme for waste and circular economy professionals who are designing, 
-                  advising on, or resourcing an intervention. 90% of instructional hours are delivered as direct facilitator 
-                  talk-through sessions led by Duduzile Ntuli, paired with take-home diagnostic tools and multiple-choice assessment quizzes.
-                </p>
+                <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {(course.description || '').split('\n\n').map((para, pIdx) => (
+                    <p key={pIdx}>{para}</p>
+                  ))}
+                </div>
               </div>
 
               {/* THE CORE ZWL EQUATION BANNER */}
@@ -342,24 +352,65 @@ export const CourseDetailPage: React.FC = () => {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block">
                   South Africa's Evidence Base (Anchors for Every Project)
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                    <span className="block text-base font-black text-rose-700 font-mono">90%</span>
-                    <span className="block text-[10px] font-bold text-slate-800">Goes to Landfill</span>
-                    <span className="block text-[9px] text-slate-500">DSI/CSIR Waste Roadmap</span>
+                {course.statHighlights && course.statHighlights.length > 0 ? (
+                  <div className={`grid gap-3 pt-1 ${course.statHighlights.length === 1 ? 'grid-cols-1 max-w-sm' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                    {course.statHighlights.map((stat, sIdx) => (
+                      <div key={sIdx} className="bg-white border border-slate-200 p-3 rounded-lg text-center">
+                        <span className="block text-xl font-black text-rose-700 font-mono">{stat.value}</span>
+                        <span className="block text-[11px] font-bold text-slate-800">{stat.label}</span>
+                        <span className="block text-[10px] text-slate-500">Source: {stat.source}</span>
+                      </div>
+                    ))}
                   </div>
-                  <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                    <span className="block text-base font-black text-rose-700 font-mono">97%</span>
-                    <span className="block text-[10px] font-bold text-slate-800">Non-Compliant Sites</span>
-                    <span className="block text-[9px] text-slate-500">AGSA 2024-25 MFMA Audit</span>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
+                      <span className="block text-base font-black text-rose-700 font-mono">90%</span>
+                      <span className="block text-[10px] font-bold text-slate-800">Goes to Landfill</span>
+                      <span className="block text-[9px] text-slate-500">DSI/CSIR Waste Roadmap</span>
+                    </div>
+                    <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
+                      <span className="block text-base font-black text-rose-700 font-mono">97%</span>
+                      <span className="block text-[10px] font-bold text-slate-800">Non-Compliant Sites</span>
+                      <span className="block text-[9px] text-slate-500">AGSA 2024-25 MFMA Audit</span>
+                    </div>
+                    <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
+                      <span className="block text-base font-black text-emerald-800 font-mono">NWMS</span>
+                      <span className="block text-[10px] font-bold text-slate-800">2026 Statutory Targets</span>
+                      <span className="block text-[9px] text-slate-500">National Policy Pillar</span>
+                    </div>
                   </div>
-                  <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                    <span className="block text-base font-black text-emerald-800 font-mono">NWMS</span>
-                    <span className="block text-[10px] font-bold text-slate-800">2026 Statutory Targets</span>
-                    <span className="block text-[9px] text-slate-500">National Policy Pillar</span>
-                  </div>
-                </div>
+                )}
               </div>
+
+              {/* WHO IT'S FOR & COHORT FORMAT HIGHLIGHTS */}
+              {(course.whoItsFor || (course.formatPoints && course.formatPoints.length > 0)) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                  {course.whoItsFor && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5 shadow-xs">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
+                        Who It's For
+                      </span>
+                      <p className="text-[11px] text-slate-600 leading-relaxed">{course.whoItsFor}</p>
+                    </div>
+                  )}
+                  {course.formatPoints && course.formatPoints.length > 0 && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5 shadow-xs">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
+                        Cohort Format & Inclusions
+                      </span>
+                      <ul className="space-y-1 text-[11px] text-slate-600 leading-snug">
+                        {course.formatPoints.map((pt, fIdx) => (
+                          <li key={fIdx} className="flex items-start gap-1.5">
+                            <Check className="h-3 w-3 text-emerald-700 shrink-0 mt-0.5" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
 
             </div>
 
@@ -431,7 +482,7 @@ export const CourseDetailPage: React.FC = () => {
                     <img
                       src={course.instructor.avatar}
                       alt={course.instructor.name}
-                      className="h-12 w-12 rounded-xl object-cover border border-slate-200 shrink-0"
+                      className="h-12 w-12 rounded-xl object-cover object-[36%_15%] border border-slate-200 shrink-0"
                     />
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1.5">
@@ -460,7 +511,7 @@ export const CourseDetailPage: React.FC = () => {
                       <span className="block text-[10px] text-slate-500">Interactive Labs</span>
                     </div>
                     <div className="bg-slate-50 rounded-xl p-2">
-                      <span className="block text-xs font-black text-slate-900">Associate</span>
+                      <span className="block text-xs font-black text-slate-900">{isPractitionerTier ? 'Practitioner' : 'Associate'}</span>
                       <span className="block text-[10px] text-slate-500">Tier Credential</span>
                     </div>
                   </div>
@@ -592,7 +643,7 @@ export const CourseDetailPage: React.FC = () => {
                     <img
                       src={course.instructor.avatar}
                       alt={course.instructor.name}
-                      className="h-12 w-12 rounded-xl object-cover border border-slate-200 shrink-0"
+                      className="h-12 w-12 rounded-xl object-cover object-[36%_15%] border border-slate-200 shrink-0"
                     />
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1.5">
@@ -621,7 +672,7 @@ export const CourseDetailPage: React.FC = () => {
                       <span className="block text-[10px] text-slate-500">Interactive Labs</span>
                     </div>
                     <div className="bg-slate-50 rounded-xl p-2">
-                      <span className="block text-xs font-black text-slate-900">{isMunicipal ? 'Practitioner' : 'Associate'}</span>
+                      <span className="block text-xs font-black text-slate-900">{isPractitionerTier ? 'Practitioner' : 'Associate'}</span>
                       <span className="block text-[10px] text-slate-500">Tier Credential</span>
                     </div>
                   </div>
@@ -634,7 +685,11 @@ export const CourseDetailPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-4 w-4 text-[#f2f2f2]" />
                     <h3 className="text-xs font-bold uppercase tracking-wider text-[#f0f0f0]">
-                      {isMunicipal ? 'Official ZWL Municipal Toolkit Vault' : 'Official ZWL Toolkit Vault'}
+                      {isMunicipal
+                        ? 'Official ZWL Municipal Toolkit Vault'
+                        : isPrivateSector
+                        ? 'Official ZWL Private Sector Toolkit Vault'
+                        : 'Official ZWL Toolkit Vault'}
                     </h3>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-[#b0b0b6]">5 Take-Home Items</span>
@@ -643,6 +698,8 @@ export const CourseDetailPage: React.FC = () => {
                 <p className="text-xs text-[#f0f1f6] leading-relaxed">
                   {isMunicipal
                     ? 'Every municipal policy template, reclaimer onboarding SOP, diagnostic checklist, and implementation roadmap is available for immediate download and council application.'
+                    : isPrivateSector
+                    ? 'Included in print with every in-person Private Sector cohort, and available digitally here for ESG, operations, procurement, and CSI teams applying the templates to their own initiative.'
                     : 'Every template and diagnostic tool referenced in the facilitator lessons is available for immediate download and application to your own municipal, corporate, or consulting projects.'}
                 </p>
 
@@ -697,6 +754,59 @@ export const CourseDetailPage: React.FC = () => {
                           badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
                           size: '440 KB Excel',
                           filename: 'Toolkit_Item_4_4_Phase_Implementation_Roadmap.xlsx',
+                          subtitleColor: '#121214'
+                        }
+                      ]
+                    : isPrivateSector
+                    ? [
+                        {
+                          id: 'tk-priv-1',
+                          title: 'Toolkit Item 1: Guide — People-Centred Corporate Waste & EPR Transformation',
+                          type: 'PDF Reference Guide',
+                          badge: 'PDF GUIDE',
+                          badgeColor: 'bg-rose-100 text-rose-800 border-rose-300',
+                          size: '1.3 MB PDF',
+                          filename: 'Toolkit_Item_1_The_Guide.pdf',
+                          subtitleColor: '#0d1622'
+                        },
+                        {
+                          id: 'tk-priv-2',
+                          title: 'Toolkit Item 2: Corporate Transformation Risk Diagnostic',
+                          type: 'Scored Diagnostic Tool (Scores 1-5)',
+                          badge: 'DIAGNOSTIC EXCEL',
+                          badgeColor: 'bg-amber-100 text-amber-800 border-amber-300',
+                          size: '390 KB Excel',
+                          filename: 'Toolkit_Item_2_Personal_Readiness_Diagnostic.xlsx',
+                          subtitleColor: '#191f2f'
+                        },
+                        {
+                          id: 'tk-priv-3',
+                          title: 'Toolkit Item 3: Value-Chain Stakeholder & Empathy Mapping Template',
+                          type: 'Employees, Contractors, Suppliers & Recyclers Matrix',
+                          badge: 'EMPATHY MATRIX',
+                          badgeColor: 'bg-pink-100 text-pink-800 border-pink-300',
+                          size: '430 KB Excel',
+                          filename: 'Toolkit_Item_3_Stakeholder_Empathy_Mapping_Template.xlsx',
+                          subtitleColor: '#0d0d11'
+                        },
+                        {
+                          id: 'tk-priv-4',
+                          title: 'Toolkit Item 4: Policy, SOP & Recycler Onboarding Template',
+                          type: 'Standard Operating Procedure & Accountability Matrix',
+                          badge: 'SOP & POLICY',
+                          badgeColor: 'bg-sky-100 text-sky-800 border-sky-300',
+                          size: '450 KB Excel',
+                          filename: 'Toolkit_Item_4_4_Phase_Project_Roadmap_Template.xlsx',
+                          subtitleColor: '#121415'
+                        },
+                        {
+                          id: 'tk-priv-5',
+                          title: 'Toolkit Item 5: 4-Phase Corporate Pilot & Implementation Roadmap',
+                          type: 'Phased Rollout & ESG Feedback Loop Plan',
+                          badge: 'ROADMAP & RUBRIC',
+                          badgeColor: 'bg-purple-100 text-purple-800 border-purple-300',
+                          size: '210 KB PDF',
+                          filename: 'Toolkit_Item_5_Associate_Tier_Certification_Prep_Checklist.pdf',
                           subtitleColor: '#121214'
                         }
                       ]
@@ -787,7 +897,7 @@ export const CourseDetailPage: React.FC = () => {
 
                 <div className="border-t border-slate-100 pt-3 text-[11px] text-[#c1c1c2] leading-relaxed">
                   <strong className="text-[#d1d0d0]">Certification Note:</strong> Submitting deliverables based on these 5 toolkit items completes 
-                  your portfolio for {isMunicipal ? 'Practitioner tier' : 'Associate tier'} certification in the ZWL programme pathway.
+                  your portfolio for {isPractitionerTier ? 'Practitioner tier' : 'Associate tier'} certification in the ZWL programme pathway.
                 </div>
               </div>
 
@@ -842,6 +952,98 @@ export const CourseDetailPage: React.FC = () => {
               })}
             </div>
           </div>
+
+          {/* UPCOMING 2027 IN-PERSON COHORTS */}
+          {course.upcomingCohorts && course.upcomingCohorts.length > 0 && (() => {
+            const openCohorts = course.upcomingCohorts.filter((c) =>
+              isCohortUpcoming(c.endIsoDate, c.isoDate)
+            );
+            if (openCohorts.length === 0) return null;
+
+            return (
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800">
+                      2027 Johannesburg Training Schedule
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
+                      UPCOMING COHORTS FOR {course.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                      Monday to Friday, 09:00 – 13:00 SAST, lunch included • Venue: {course.venue || 'Johannesburg (venue to be confirmed)'} • Capped at 25 seats per cohort
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {openCohorts.map((cohort) => {
+                    const bookedForCohort = tickets
+                      .filter((t) => t.eventId === cohort.eventId && t.status !== 'CANCELLED')
+                      .reduce((sum, t) => sum + (t.quantity || 1), 0);
+                    const seatsLeft = Math.max(0, 25 - bookedForCohort);
+
+                    return (
+                      <div
+                        key={cohort.eventId}
+                        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition"
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="rounded-md bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-900">
+                              Cohort {cohort.cohortNumber} of 14
+                            </span>
+                            <span
+                              className={`text-[11px] font-bold ${
+                                seatsLeft === 0 ? 'text-rose-700' : 'text-emerald-800'
+                              }`}
+                            >
+                              {seatsLeft === 0 ? 'Cohort Full' : `${seatsLeft} of 25 spots left`}
+                            </span>
+                          </div>
+
+                          <div className="flex items-start gap-2 text-sm font-black text-slate-900">
+                            <Calendar className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
+                            <span>{cohort.dates}</span>
+                          </div>
+
+                          <div className="space-y-1 text-[11px] text-slate-600">
+                            <div className="flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                              <span>Mon–Fri, 09:00 – 13:00 SAST, lunch included</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                              <span>{course.venue || 'Johannesburg (venue to be confirmed)'}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={seatsLeft === 0}
+                          onClick={() => {
+                            requireAuthForAction(() => {
+                              setSelectedEventId(cohort.eventId);
+                              setActiveView('event-detail');
+                            }, `Sign in or create a profile to book a seat in Cohort ${cohort.cohortNumber} (${cohort.dates}).`);
+                          }}
+                          className={`w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                            seatsLeft === 0
+                              ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                              : 'bg-[#1e7637] text-white hover:bg-emerald-800 shadow-2xs'
+                          }`}
+                        >
+                          <span>{seatsLeft === 0 ? 'Cohort Full' : 'Select Cohort'}</span>
+                          {seatsLeft > 0 && <ArrowRight className="h-3.5 w-3.5" />}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* COURSE CURRICULUM: THE 5 HALF-DAY MODULES */}
           <div className="space-y-6">
@@ -997,7 +1199,7 @@ export const CourseDetailPage: React.FC = () => {
                             {mod.moduleAssessment && (
                               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1">
                                 <span className="font-mono text-[10px] font-bold text-amber-900 uppercase block">
-                                  {isMunicipal ? 'Practitioner Tier' : 'Associate Tier'} Deliverable & Rubric
+                                  {isPractitionerTier ? 'Practitioner Tier' : 'Associate Tier'} Deliverable & Rubric
                                 </span>
                                 <p className="font-bold text-slate-900 text-xs">
                                   {mod.moduleAssessment.deliverable}
@@ -1128,7 +1330,7 @@ export const CourseDetailPage: React.FC = () => {
               <img
                 src={course.instructor.avatar}
                 alt={course.instructor.name}
-                className="h-28 w-28 rounded-2xl object-cover border-2 border-emerald-600/20 shrink-0"
+                className="h-28 w-28 rounded-2xl object-cover object-[36%_15%] border-2 border-emerald-600/20 shrink-0"
               />
               <div className="space-y-3">
                 <div>
@@ -1154,7 +1356,7 @@ export const CourseDetailPage: React.FC = () => {
                 Practical Circular Development
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
-                {isMunicipal ? 'PRACTITIONER TIER' : 'ASSOCIATE TIER'} CERTIFICATION PATHWAY
+                {isPractitionerTier ? 'PRACTITIONER TIER' : 'ASSOCIATE TIER'} CERTIFICATION PATHWAY
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 mt-1">
                 How to complete and submit your portfolio for your Certificate of Completion in the Zero Waste To Landfill pathway.
