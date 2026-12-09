@@ -612,7 +612,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
                 <span>{currentToolkitData.productSuite}</span>
               </div>
               <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-900">
-                Self-Paced Standalone Toolkit
+                Included with Full 5-Day Course
               </span>
             </div>
 
@@ -810,7 +810,7 @@ export const ZwlProgrammeAndToolkitOverview: React.FC = () => {
                 onClick={handleScrollToEnrollment}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#187935] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#135f29] transition shadow-md"
               >
-                <span>Get Digital Toolkit Below</span>
+                <span>View Full Course Package Below</span>
                 <ArrowDown className="h-4 w-4" />
               </button>
 

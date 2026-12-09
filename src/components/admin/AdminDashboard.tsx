@@ -44,7 +44,7 @@ export const AdminDashboard: React.FC = () => {
     title: '',
     category: 'Circular Economy & Zero Waste',
     format: 'reading' as any,
-    price: 1850,
+    price: 5500,
     description: '',
     supportedFormats: ['reading'] as string[]
   });
@@ -56,7 +56,7 @@ export const AdminDashboard: React.FC = () => {
     venue: 'Johannesburg (venue to be confirmed)',
     date: '15 February 2027',
     format: 'in-person' as any,
-    price: 999
+    price: 5500
   });
 
   const handleCreateCourse = (e: React.FormEvent) => {
@@ -69,7 +69,7 @@ export const AdminDashboard: React.FC = () => {
       slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       shortDescription: newCourse.description.trim() || 'Practical circular economy and zero-waste course.',
       description: newCourse.description.trim() || 'Practical circular economy and zero-waste course with toolkit templates.',
-      price: Number(newCourse.price) || 999,
+      price: Number(newCourse.price) || 5500,
       coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60',
       instructor: {
         id: 'inst-faculty',
@@ -104,7 +104,7 @@ export const AdminDashboard: React.FC = () => {
       title: '',
       category: 'Circular Economy & Zero Waste',
       format: 'reading' as any,
-      price: 1850,
+      price: 5500,
       description: '',
       supportedFormats: ['reading']
     });

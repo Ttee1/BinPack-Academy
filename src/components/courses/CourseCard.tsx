@@ -3,7 +3,13 @@ import { Course } from '../../types';
 import { FormatBadge, formatCurrency } from '../common/FormatBadge';
 import { Clock, BookOpen, MapPin, Calendar, ArrowRight, Ticket } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { isCohortUpcoming } from '../../data/mockData';
+import {
+  isCohortUpcoming,
+  isEarlyBirdActive,
+  getActiveCohortPrice,
+  COURSE_NORMAL_PRICE,
+  EARLY_BIRD_BANNER_TEXT
+} from '../../data/mockData';
 
 interface CourseCardProps {
   course: Course;
@@ -19,6 +25,13 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
       setActiveView('course-detail');
     }, `Create a profile to access full courses, lesson outlines, and registration options.`);
   };
+
+  const isZwlCourse = course.id.startsWith('course-zwl-');
+  const earlyBirdActive = isZwlCourse && isEarlyBirdActive();
+  const effectivePrice = isZwlCourse
+    ? getActiveCohortPrice()
+    : course.ticketTypes?.[0]?.price || course.price;
+  const effectiveNormalPrice = earlyBirdActive ? COURSE_NORMAL_PRICE : course.originalPrice;
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -37,9 +50,9 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
         productId: course.id,
         title: course.title,
         format: course.format,
-        price: defaultTicket?.price || course.price,
+        price: effectivePrice,
         image: course.coverImage,
-        ticketTypeName: defaultTicket?.name || 'STANDARD SEAT',
+        ticketTypeName: defaultTicket?.name || 'FULL 5-DAY COURSE PASS',
         eventDate: course.date,
         venue: course.venue,
         quantity: 1
@@ -64,9 +77,9 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
         productId: course.id,
         title: course.title,
         format: course.format,
-        price: defaultTicket?.price || course.price,
+        price: effectivePrice,
         image: course.coverImage,
-        ticketTypeName: defaultTicket?.name || 'STANDARD SEAT',
+        ticketTypeName: defaultTicket?.name || 'FULL 5-DAY COURSE PASS',
         eventDate: course.date,
         venue: course.venue,
         quantity: 1
@@ -242,37 +255,46 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, featured = false
           </div>
         </div>
 
+        {/* Early bird banner (auto-hides from 1 Feb 2027) */}
+        {earlyBirdActive && (
+          <div
+            className={`mt-3 rounded-xl px-2.5 py-2 text-[11px] font-semibold leading-snug border ${
+              isZwlCard
+                ? 'bg-[#FFD100]/15 border-[#FFD100]/40 text-[#FFD100]'
+                : 'bg-amber-50 border-amber-200 text-amber-900'
+            }`}
+          >
+            {EARLY_BIRD_BANNER_TEXT}
+          </div>
+        )}
+
         {/* Price & Action Row */}
         <div
-          className={`mt-5 flex items-center justify-between border-t pt-3 ${
+          className={`mt-4 flex items-center justify-between gap-2 border-t pt-3 ${
             isZwlCard ? 'border-blue-900/40' : 'border-slate-100'
           }`}
         >
           <div>
             <div className="flex items-baseline gap-1.5">
               <span
-                className={`text-base font-extrabold ${
+                className={`text-base font-extrabold whitespace-nowrap ${
                   isZwlCard ? 'text-white' : 'text-slate-900'
                 }`}
               >
-                {formatCurrency(course.price)}
+                {formatCurrency(effectivePrice)}
               </span>
-              {course.originalPrice && (
-                <span
-                  className={`text-xs line-through ${
-                    isZwlCard ? 'text-slate-400' : 'text-slate-400'
-                  }`}
-                >
-                  {formatCurrency(course.originalPrice)}
+              {effectiveNormalPrice && (
+                <span className="text-xs line-through text-slate-400 whitespace-nowrap">
+                  {formatCurrency(effectiveNormalPrice)}
                 </span>
               )}
             </div>
             <span
-              className={`text-[10px] font-semibold ${
+              className={`text-[10px] font-semibold block ${
                 isZwlCard ? 'text-[#FFD100]' : 'text-emerald-700'
               }`}
             >
-              Physical Ticket & Cert
+              5-Day Course, Lunch, Workbook &amp; Cert
             </span>
           </div>
 

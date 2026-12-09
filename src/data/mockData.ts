@@ -28,6 +28,20 @@ export function isCohortUpcoming(endIsoDate?: string, isoDate?: string): boolean
   return cutoff >= getTodayLocalIso();
 }
 
+export const EARLY_BIRD_DEADLINE_ISO = '2027-01-31';
+export const COURSE_NORMAL_PRICE = 5500;
+export const COURSE_EARLY_BIRD_PRICE = 4400;
+export const EARLY_BIRD_BANNER_TEXT =
+  'Early bird R4,400 — register by 31 January 2027 (normal price R5,500)';
+
+export function isEarlyBirdActive(): boolean {
+  return getTodayLocalIso() <= EARLY_BIRD_DEADLINE_ISO;
+}
+
+export function getActiveCohortPrice(): number {
+  return isEarlyBirdActive() ? COURSE_EARLY_BIRD_PRICE : COURSE_NORMAL_PRICE;
+}
+
 export const INSTRUCTORS: Instructor[] = [
   {
     id: 'inst-duduzile',
@@ -100,7 +114,7 @@ export const COURSES: Course[] = [
       'Five half-day modules, Monday to Friday (09:00–13:00), in person in Johannesburg',
       'Practical, applied methodology — design thinking exercises, not lecture-only delivery',
       'Aligned to the Associate tier of the ZWL Certification pathway',
-      'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+      'Lunch each day, printed workbook and toolkit, Binpack Certificate of Completion',
       '25 seats per cohort, facilitator-led with templates applied directly to your own projects'
     ],
     learningOutcomes: [
@@ -183,7 +197,8 @@ export const COURSES: Course[] = [
         eventId: 'cohort-12-zwl-individuals-oct-2027'
       }
     ],
-    price: 1850,
+    price: getActiveCohortPrice(),
+    originalPrice: isEarlyBirdActive() ? COURSE_NORMAL_PRICE : undefined,
     coverImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
     badge: 'ASSOCIATE TIER',
     venue: COHORT_VENUE,
@@ -197,45 +212,17 @@ export const COURSES: Course[] = [
     supportedFormats: ['reading'],
     ticketTypes: [
       {
-        id: 'tkt-zwl-toolkit',
-        name: 'DIGITAL TOOLKIT & INDIVIDUAL ACCESS',
-        price: 1250,
-        description:
-          'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Associate certification.',
-        availableTickets: 25,
-        perks: [
-          'All 5 Fillable Toolkits (Diagnostic, Mapping, Guide, Roadmap, Checklist)',
-          'Self-Paced Digital LMS Vault Access',
-          'Purchase price credited toward Associate Tier enrolment',
-          'Binpack Certificate of Completion'
-        ]
-      },
-      {
         id: 'tkt-zwl-associate',
-        name: 'ASSOCIATE TIER PACKAGE PASS',
-        price: 1850,
+        name: 'FULL 5-DAY COURSE PASS (ASSOCIATE TIER)',
+        price: getActiveCohortPrice(),
         description:
-          'Full 5 half-day in-person cohort (Mon–Fri, 09:00–13:00), lunch each day, printed learning materials, printed toolkit, and Associate Tier Certificate of Completion.',
+          'Full five-day in-person course (Mon–Fri, 09:00–13:00 SAST) in Johannesburg, including lunch each day, the printed workbook and toolkit, and the Binpack Certificate of Completion.',
         availableTickets: 25,
         perks: [
-          'In-person seat',
-          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
-          'Full 5 Half-Day Programme Package (Mon–Fri, 09:00–13:00)',
-          'Facilitated Design Thinking Breakouts & Assessment of 5 Submissions'
-        ]
-      },
-      {
-        id: 'tkt-zwl-vip',
-        name: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-        price: 3200,
-        description:
-          'Includes the full Mon–Fri Associate Tier in-person cohort plus a dedicated 1-on-1 Transformation Plan Audit with Duduzile Ntuli for your project.',
-        availableTickets: 25,
-        perks: [
-          'In-person seat',
-          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
-          '1-on-1 Project Diagnostic & Strategy Review with Duduzile Ntuli',
-          'Fast-Track Evaluation for Tier 2 Practitioner Pathway'
+          'In-person seat in Johannesburg (25 seats per cohort)',
+          'Five half-day modules (Mon–Fri, 09:00–13:00 SAST)',
+          'Lunch each day, printed workbook and toolkit',
+          'Binpack Certificate of Completion'
         ]
       }
     ],
@@ -287,7 +274,7 @@ export const COURSES: Course[] = [
       'Five half-day modules, Monday to Friday (09:00–13:00), in person in Johannesburg',
       'Practical, applied methodology — design thinking exercises, not lecture-only delivery',
       'Aligned to the Practitioner tier of the ZWL Certification pathway',
-      'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
+      'Lunch each day, printed workbook and toolkit, Binpack Certificate of Completion',
       '25 seats per cohort, facilitator-led with templates applied directly to municipal operations'
     ],
     learningOutcomes: [
@@ -370,7 +357,8 @@ export const COURSES: Course[] = [
         eventId: 'cohort-14-zwl-municipalities-nov-2027'
       }
     ],
-    price: 3450,
+    price: getActiveCohortPrice(),
+    originalPrice: isEarlyBirdActive() ? COURSE_NORMAL_PRICE : undefined,
     coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
     badge: 'PRACTITIONER TIER',
     venue: COHORT_VENUE,
@@ -384,45 +372,17 @@ export const COURSES: Course[] = [
     supportedFormats: ['reading'],
     ticketTypes: [
       {
-        id: 'tkt-zwl-muni-toolkit',
-        name: 'MUNICIPAL TOOLKIT & SINGLE ACCESS',
-        price: 2450,
-        description:
-          'Standalone digital framework and template set in Word/Excel/PDF format, self-paced digital LMS vault, and credited toward Practitioner certification.',
-        availableTickets: 25,
-        perks: [
-          'All 5 Municipal Framework Templates (Policy, SOPs, Roadmap, Risk Diagnostic)',
-          'Full Digital LMS Vault with Municipal Guides & Case Studies',
-          'Purchase price credited toward Practitioner Tier enrolment',
-          'Binpack Certificate of Completion (Practitioner Tier)'
-        ]
-      },
-      {
         id: 'tkt-zwl-muni-practitioner',
-        name: 'PRACTITIONER TIER COHORT PASS',
-        price: 3450,
+        name: 'FULL 5-DAY COURSE PASS (PRACTITIONER TIER)',
+        price: getActiveCohortPrice(),
         description:
-          'Full 5 half-day in-person municipal cohort (Mon–Fri, 09:00–13:00), lunch each day, printed materials, printed toolkit, and Practitioner Tier Certificate.',
+          'Full five-day in-person municipal course (Mon–Fri, 09:00–13:00 SAST) in Johannesburg, including lunch each day, the printed workbook and toolkit, and the Binpack Certificate of Completion.',
         availableTickets: 25,
         perks: [
-          'In-person seat',
-          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
-          'Facilitated IDP/MTREF Municipal Budget & SOP Review Labs',
-          'Assessment on all 5 module submissions + Capstone Transformation Plan'
-        ]
-      },
-      {
-        id: 'tkt-zwl-muni-delegation',
-        name: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-        price: 8500,
-        description:
-          'Group registration for 3 municipal delegates in Johannesburg with dedicated IDP/MTREF alignment advisory and printed materials.',
-        availableTickets: 25,
-        perks: [
-          'In-person seat (3 Municipal Delegates)',
-          'Lunch each day, printed learning materials, printed toolkit, Binpack Certificate of Completion',
-          'Dedicated Implementation Clinic with Duduzile Ntuli',
-          'Customized Ward-Level Reclaimer Integration Review'
+          'In-person seat in Johannesburg (25 seats per cohort)',
+          'Five half-day modules (Mon–Fri, 09:00–13:00 SAST)',
+          'Lunch each day, printed workbook and toolkit',
+          'Binpack Certificate of Completion'
         ]
       }
     ],
@@ -440,9 +400,9 @@ export const COURSES: Course[] = [
           'Not yet. Participants receive a Binpack ZWL Certificate of Completion. We are working towards formal accreditation and will update this page once it is confirmed.'
       },
       {
-        question: 'If we buy the standalone Municipal Toolkit first, can we upgrade later?',
+        question: 'What is included in the five-day course fee?',
         answer:
-          'Yes. The purchase price of the ZWL Toolkit for Municipalities can be 100% credited toward your subsequent enrolment in the full Practitioner Tier course.'
+          'The R5,500 per-learner fee (R4,400 early bird by 31 January 2027) includes all five half-day modules, lunch each day, the printed workbook and toolkit, and the Binpack Certificate of Completion.'
       },
       {
         question: 'How does this course handle informal waste reclaimers?',
@@ -574,7 +534,8 @@ export const COURSES: Course[] = [
         eventId: 'cohort-13-zwl-private-sector-oct-2027'
       }
     ],
-    price: 3450,
+    price: getActiveCohortPrice(),
+    originalPrice: isEarlyBirdActive() ? COURSE_NORMAL_PRICE : undefined,
     coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
     badge: 'PRACTITIONER TIER',
     venue: COHORT_VENUE,
@@ -588,45 +549,17 @@ export const COURSES: Course[] = [
     supportedFormats: ['reading'],
     ticketTypes: [
       {
-        id: 'tkt-zwl-corp-toolkit',
-        name: 'PRIVATE SECTOR TOOLKIT & ACCESS',
-        price: 2450,
-        description:
-          'Digital ZWL Private Sector Toolkit templates for diagnosing corporate waste & EPR risk, mapping value chains, and onboarding recyclers.',
-        availableTickets: 25,
-        perks: [
-          'Corporate Risk Diagnostic, Value-Chain Empathy Map & Recycler SOP Templates',
-          'Full Digital LMS Vault Access',
-          'Purchase price credited toward Practitioner Tier cohort enrolment',
-          'Binpack Certificate of Completion'
-        ]
-      },
-      {
         id: 'tkt-zwl-corp-practitioner',
-        name: 'PRACTITIONER TIER COHORT PASS',
-        price: 3450,
+        name: 'FULL 5-DAY COURSE PASS (PRACTITIONER TIER)',
+        price: getActiveCohortPrice(),
         description:
-          'Full 5 half-day in-person corporate cohort in Johannesburg (Mon–Fri, 09:00–13:00), lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, and Practitioner Tier Certificate.',
+          'Full five-day in-person corporate course (Mon–Fri, 09:00–13:00 SAST) in Johannesburg, including lunch each day, the printed workbook and ZWL Private Sector Toolkit, and the Binpack Certificate of Completion.',
         availableTickets: 25,
         perks: [
-          'In-person seat',
-          'Lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, Binpack Certificate of Completion',
-          'Applied design thinking templates tailored to your own organisation’s initiative',
-          'Facilitated assessment of all 5 module submissions + Capstone Transformation Plan'
-        ]
-      },
-      {
-        id: 'tkt-zwl-corp-team',
-        name: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
-        price: 8500,
-        description:
-          'Group registration for 3 corporate delegates across ESG, Operations, and Procurement with joint organisation capstone feedback.',
-        availableTickets: 25,
-        perks: [
-          'In-person seat (3 Organisational Delegates)',
-          'Lunch each day, printed learning materials, printed ZWL Private Sector Toolkit, Binpack Certificate of Completion',
-          'Joint ESG, Operations & Procurement Implementation Clinic',
-          'Dedicated Capstone Plan Review with Duduzile Ntuli'
+          'In-person seat in Johannesburg (25 seats per cohort)',
+          'Five half-day modules (Mon–Fri, 09:00–13:00 SAST)',
+          'Lunch each day, printed workbook and ZWL Private Sector Toolkit',
+          'Binpack Certificate of Completion'
         ]
       }
     ],
@@ -688,10 +621,6 @@ interface CohortDefinition {
   isoDate: string;
   endIsoDate: string;
   coverImage: string;
-  basePrice: number;
-  upgradePrice: number;
-  upgradeLabel: string;
-  upgradeDesc: string;
   toolkitName: string;
 }
 
@@ -707,11 +636,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-02-15',
     endIsoDate: '2027-02-19',
     coverImage: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-    basePrice: 1850,
-    upgradePrice: 3200,
-    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 2,
@@ -724,11 +649,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-03-15',
     endIsoDate: '2027-03-19',
     coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 3,
@@ -741,11 +662,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-04-12',
     endIsoDate: '2027-04-16',
     coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
-    toolkitName: 'printed ZWL Private Sector Toolkit'
+    toolkitName: 'printed workbook and ZWL Private Sector Toolkit'
   },
   {
     cohortNumber: 4,
@@ -758,11 +675,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-04-19',
     endIsoDate: '2027-04-23',
     coverImage: '/assets/about/sa_community_education_1790413911129.jpg',
-    basePrice: 1850,
-    upgradePrice: 3200,
-    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 5,
@@ -775,11 +688,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-05-10',
     endIsoDate: '2027-05-14',
     coverImage: '/assets/binpackm/sa_muni_truck_1790415581891.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 6,
@@ -792,11 +701,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-06-07',
     endIsoDate: '2027-06-11',
     coverImage: '/assets/about/sa_resource_recovery_1790413892323.jpg',
-    basePrice: 1850,
-    upgradePrice: 3200,
-    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 7,
@@ -809,11 +714,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-06-21',
     endIsoDate: '2027-06-25',
     coverImage: '/assets/about/sa_partnerships_1790413921966.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
-    toolkitName: 'printed ZWL Private Sector Toolkit'
+    toolkitName: 'printed workbook and ZWL Private Sector Toolkit'
   },
   {
     cohortNumber: 8,
@@ -826,11 +727,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-07-19',
     endIsoDate: '2027-07-23',
     coverImage: '/assets/binpackm/sa_muni_sensors_1790415562107.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 9,
@@ -843,11 +740,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-08-16',
     endIsoDate: '2027-08-20',
     coverImage: '/assets/about/sa_waste_tech_1790413881152.jpg',
-    basePrice: 1850,
-    upgradePrice: 3200,
-    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 10,
@@ -860,11 +753,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-08-23',
     endIsoDate: '2027-08-27',
     coverImage: '/assets/about/sa_policy_advocacy_1790413934443.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
-    toolkitName: 'printed ZWL Private Sector Toolkit'
+    toolkitName: 'printed workbook and ZWL Private Sector Toolkit'
   },
   {
     cohortNumber: 11,
@@ -877,11 +766,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-09-13',
     endIsoDate: '2027-09-17',
     coverImage: '/assets/binpackm/sa_muni_audit_1790415602907.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 12,
@@ -894,11 +779,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-10-11',
     endIsoDate: '2027-10-15',
     coverImage: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
-    basePrice: 1850,
-    upgradePrice: 3200,
-    upgradeLabel: 'PRACTITIONER UPGRADE & ADVISORY PASS',
-    upgradeDesc: 'Includes full 5-day cohort seat, lunch, printed materials & toolkit, plus a 1-on-1 Transformation Plan Audit with Duduzile Ntuli.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   },
   {
     cohortNumber: 13,
@@ -911,11 +792,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-10-18',
     endIsoDate: '2027-10-22',
     coverImage: '/assets/about/sa_transparency_metrics_1790413947015.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'CORPORATE TEAM DELEGATION PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 corporate delegates across ESG, Operations & Procurement with printed ZWL Private Sector Toolkit and daily lunch.',
-    toolkitName: 'printed ZWL Private Sector Toolkit'
+    toolkitName: 'printed workbook and ZWL Private Sector Toolkit'
   },
   {
     cohortNumber: 14,
@@ -928,11 +805,7 @@ const COHORT_CALENDAR_2027: CohortDefinition[] = [
     isoDate: '2027-11-08',
     endIsoDate: '2027-11-12',
     coverImage: '/assets/binpackm/sa_muni_truck_1790415581891.jpg',
-    basePrice: 3450,
-    upgradePrice: 8500,
-    upgradeLabel: 'MUNICIPAL DELEGATION & COUNCIL PASS (3-PACK)',
-    upgradeDesc: 'Group pass for 3 municipal officials with printed materials, printed toolkit, daily lunch, and IDP/MTREF advisory clinic.',
-    toolkitName: 'printed toolkit'
+    toolkitName: 'printed workbook and toolkit'
   }
 ];
 
@@ -954,39 +827,28 @@ function createCohortEvent(def: CohortDefinition): TrainingEvent {
     address: COHORT_VENUE,
     coverImage: def.coverImage,
     shortDescription: `5 half-day modules in person in Johannesburg (${def.date}). Registration 08:30, training 09:00–13:00, lunch 13:00–14:00 included daily. Limited to 25 seats.`,
-    description: `In-person weekly cohort for ${def.courseName} (${def.tier} Tier) in Johannesburg. Runs Monday to Friday across five half-day modules grounded in the ZWL Equation™: People + Process + Technology = Zero Waste To Landfill.\n\nDaily Schedule: Registration 08:30 · Training 09:00–13:00 · Lunch 13:00–14:00. Includes lunch each day, printed learning materials, the ${def.toolkitName}, and a Binpack Certificate of Completion upon finishing the course assessments. Capped at 25 seats per cohort.`,
+    description: `In-person weekly cohort for ${def.courseName} (${def.tier} Tier) in Johannesburg. Runs Monday to Friday across five half-day modules grounded in the ZWL Equation™: People + Process + Technology = Zero Waste To Landfill.\n\nDaily Schedule: Registration 08:30 · Training 09:00–13:00 · Lunch 13:00–14:00. Includes five half-day modules, lunch each day, the ${def.toolkitName}, and a Binpack Certificate of Completion upon finishing the course assessments. Capped at 25 seats per cohort.`,
     instructor: INSTRUCTORS[0],
     onlineAccessIncluded: false,
     outcomes: [
       `Complete all 5 half-day modules of ${def.courseName} in person in Johannesburg`,
       'Apply the ZWL Equation toolkit exercises directly to your own project or workplace initiative',
-      'Receive printed learning materials, printed toolkit, and daily lunch (13:00–14:00)',
+      `Receive daily lunch (13:00–14:00) and the ${def.toolkitName}`,
       `Complete your capstone transformation plan for the ${def.tier} tier Binpack Certificate of Completion`
     ],
     agenda: MON_FRI_DAILY_SCHEDULE,
     ticketTypes: [
       {
         id: `${def.id}-std`,
-        name: `STANDARD IN-PERSON COHORT PASS (${def.tier.toUpperCase()})`,
-        price: def.basePrice,
-        description: `Full Mon–Fri in-person cohort seat (${def.date}) in Johannesburg with lunch each day, printed learning materials, and ${def.toolkitName}.`,
+        name: `FULL 5-DAY COHORT PASS (${def.tier.toUpperCase()})`,
+        price: getActiveCohortPrice(),
+        description: `Full five-day in-person cohort (${def.date}) in Johannesburg, including five half-day modules, lunch each day, the ${def.toolkitName}, and the Binpack Certificate of Completion.`,
         availableTickets: 25,
         perks: [
-          'In-person seat',
-          `Lunch each day, printed learning materials, ${def.toolkitName}, Binpack Certificate of Completion`,
-          '5 Half-Day Modules (Mon–Fri, 09:00–13:00 SAST)'
-        ]
-      },
-      {
-        id: `${def.id}-vip`,
-        name: def.upgradeLabel,
-        price: def.upgradePrice,
-        description: def.upgradeDesc,
-        availableTickets: 25,
-        perks: [
-          'In-person seat',
-          `Lunch each day, printed learning materials, ${def.toolkitName}, Binpack Certificate of Completion`,
-          def.upgradeDesc
+          'In-person seat in Johannesburg (25 seats per cohort)',
+          'Five half-day modules (Mon–Fri, 09:00–13:00 SAST)',
+          `Lunch each day and the ${def.toolkitName}`,
+          'Binpack Certificate of Completion'
         ]
       }
     ],
@@ -1001,8 +863,8 @@ function createCohortEvent(def: CohortDefinition): TrainingEvent {
         answer: 'Each cohort is capped at 25 in-person seats to keep the design thinking breakouts interactive and practical.'
       },
       {
-        question: 'What is included in the cohort pass?',
-        answer: `Every seat includes an in-person seat in Johannesburg, lunch each day, printed learning materials, the ${def.toolkitName}, and a Binpack Certificate of Completion.`
+        question: 'What is included in the cohort fee?',
+        answer: `Every seat includes five half-day modules in Johannesburg, lunch each day, the ${def.toolkitName}, and a Binpack Certificate of Completion. Normal fee is R5,500 per learner (R4,400 early bird if registered and paid by 31 January 2027).`
       }
     ]
   };

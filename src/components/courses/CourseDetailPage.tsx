@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { isCohortUpcoming } from '../../data/mockData';
+import {
+  isCohortUpcoming,
+  isEarlyBirdActive,
+  getActiveCohortPrice,
+  COURSE_NORMAL_PRICE,
+  EARLY_BIRD_BANNER_TEXT
+} from '../../data/mockData';
 import {
   downloadToolkitGuidePdf,
   downloadPersonalReadinessExcel,
@@ -140,14 +146,21 @@ export const CourseDetailPage: React.FC = () => {
     }, `Sign in to access your course lessons.`);
   };
 
+  const isZwlCourse = course.id.startsWith('course-zwl-');
+  const earlyBirdActive = isZwlCourse && isEarlyBirdActive();
+  const activeCoursePrice = isZwlCourse
+    ? getActiveCohortPrice()
+    : selectedTicket?.price || course.price;
+
   const handlePayForTicket = (ticket: any, directCheckout: boolean = true) => {
+    const itemPrice = isZwlCourse ? getActiveCohortPrice() : ticket.price;
     requireAuthForAction(() => {
       addToCart({
         type: 'course',
         productId: course.id,
         title: course.title,
         format: course.format,
-        price: ticket.price,
+        price: itemPrice,
         image: course.coverImage,
         ticketTypeName: ticket.name,
         eventDate: course.date,
@@ -538,18 +551,24 @@ export const CourseDetailPage: React.FC = () => {
 
                   <div className="space-y-1">
                     <h3 className="text-base font-bold text-slate-900">
-                      Unlock Full Course & Lessons
+                      Full 5-Day Course Registration
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Select an access ticket package below. Purchasing a ticket grants instant admission to all 5 facilitator talk-through modules, diagnostic tools, and certification quizzes.
+                      Includes five half-day modules (Mon–Fri, 09:00–13:00 SAST), lunch each day, the printed workbook and toolkit, digital course access, and the Binpack Certificate of Completion.
                     </p>
                   </div>
 
+                  {earlyBirdActive && (
+                    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 leading-snug">
+                      {EARLY_BIRD_BANNER_TEXT}
+                    </div>
+                  )}
+
                   {/* Ticket Tier Radios */}
                   <div className="space-y-3">
-                    {(course.ticketTypes || []).map((tkt, idx) => {
+                    {(course.ticketTypes || []).map((tkt) => {
                       const isSelected = selectedTicketId === tkt.id;
-                      const isPopular = idx === 1;
+                      const tierPrice = isZwlCourse ? getActiveCohortPrice() : tkt.price;
 
                       return (
                         <div
@@ -561,21 +580,15 @@ export const CourseDetailPage: React.FC = () => {
                               : 'border-slate-200 bg-white hover:border-emerald-300'
                           }`}
                         >
-                          {isPopular && (
-                            <span className="absolute -top-2.5 right-4 rounded-full bg-[#1e7637] text-white text-[9px] font-mono font-bold px-2 py-0.5 tracking-wider uppercase shadow-xs">
-                              Recommended
-                            </span>
-                          )}
-
                           <div className="flex items-start justify-between gap-3">
-                            <div className="space-y-1">
+                            <div className="space-y-1 min-w-0 flex-1">
                               <div className="flex items-center gap-2">
                                 <input
                                   type="radio"
                                   name="course-ticket-tier"
                                   checked={isSelected}
                                   onChange={() => setSelectedTicketId(tkt.id)}
-                                  className="h-4 w-4 text-emerald-700 border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                                  className="h-4 w-4 text-emerald-700 border-slate-300 focus:ring-emerald-500 cursor-pointer shrink-0"
                                 />
                                 <span className="text-xs font-black text-slate-900 tracking-tight">
                                   {tkt.name}
@@ -586,11 +599,16 @@ export const CourseDetailPage: React.FC = () => {
                               </p>
                             </div>
                             <div className="text-right shrink-0">
-                              <span className="text-sm sm:text-base font-black text-emerald-800 font-mono block">
-                                R{tkt.price.toLocaleString()}
+                              <span className="text-sm sm:text-base font-black text-emerald-800 font-mono whitespace-nowrap block">
+                                R{tierPrice.toLocaleString()}
                               </span>
+                              {earlyBirdActive && (
+                                <span className="text-[10px] line-through text-slate-400 font-mono whitespace-nowrap block">
+                                  R{COURSE_NORMAL_PRICE.toLocaleString()}
+                                </span>
+                              )}
                               <span className="text-[9px] text-slate-400 block font-medium">
-                                ZAR incl. VAT
+                                per learner
                               </span>
                             </div>
                           </div>
@@ -608,7 +626,7 @@ export const CourseDetailPage: React.FC = () => {
                     >
                       <Ticket className="h-5 w-5" />
                       <span>
-                        PAY & UNLOCK COURSE — R{selectedTicket?.price.toLocaleString() || course.price.toLocaleString()}
+                        PAY &amp; UNLOCK COURSE — R{activeCoursePrice.toLocaleString()}
                       </span>
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </button>
@@ -973,6 +991,11 @@ export const CourseDetailPage: React.FC = () => {
                     <p className="text-xs sm:text-sm text-slate-600 mt-1">
                       Monday to Friday, 09:00 – 13:00 SAST, lunch included • Venue: {course.venue || 'Johannesburg (venue to be confirmed)'} • Capped at 25 seats per cohort
                     </p>
+                    {earlyBirdActive && (
+                      <p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 inline-block mt-2">
+                        {EARLY_BIRD_BANNER_TEXT}
+                      </p>
+                    )}
                   </div>
                 </div>
 

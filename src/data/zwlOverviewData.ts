@@ -141,9 +141,9 @@ export const zwlToolkitOverviewData: ZwlToolkitOverview = {
   title: 'ZWL TOOLKIT FOR INDIVIDUALS',
   subtitle: 'A Personal Framework & Template Set for Waste and Circular Economy Practitioners',
   whatThisToolkitIsParagraphs: [
-    'The ZWL Toolkit for Individuals is a standalone, self-contained framework and template set for people who want to apply people-centred design to waste and circular economy work in their own capacity — as a consultant, freelancer, student, or entrepreneur — without enrolling in the full ZWL Practitioner Programme.',
-    'Grounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — it gives you the practical tools to diagnose risk in a project, map the people affected by it, and sequence implementation so that whatever you\'re designing lands on prepared ground rather than stalling on resistance or confusion.',
-    'This is an accessible entry point, not a replacement for formal certification. It gives you the framework and templates to start applying the ZWL Equation immediately; the Associate tier of the ZWL Certification pathway builds the formally assessed, credentialed version of the same skill.'
+    'The ZWL Toolkit for Individuals is a structured framework and template set for waste management professionals, sustainability consultants, students, and entrepreneurs applying people-centred design to waste and circular economy work.',
+    'Included in print with every in-person Johannesburg cohort (alongside printed learning materials and daily lunch), and available digitally inside the Academy platform for enrolled learners.',
+    'Grounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — it gives you the practical tools to diagnose risk in a project, map the people affected by it, and sequence implementation so that whatever you\'re designing lands on prepared ground rather than stalling on resistance or confusion.'
   ],
   nationalStats: [
     {
@@ -158,12 +158,12 @@ export const zwlToolkitOverviewData: ZwlToolkitOverview = {
     }
   ],
   whoItsFor:
-    'Individual waste management professionals, sustainability consultants, students and early-career practitioners, and entrepreneurs building a circular economy venture — anyone who wants the framework and tools for personal or freelance application, without an organisational purchase.',
+    'Individual waste management professionals, sustainability consultants, students and early-career practitioners, and entrepreneurs building a circular economy venture who want structured, practical templates alongside the full five-day course.',
   format: [
-    'Digital download — editable templates in Word/Excel format, plus one PDF guide',
-    'Self-paced — no facilitator required to use the toolkit',
-    'Priced as an individual purchase, separate from organisational course enrolment',
-    'Upgrade path — toolkit purchase price can be credited toward enrolment in the Associate tier of the ZWL Certification pathway'
+    'Printed ZWL Toolkit included with in-person Johannesburg cohorts',
+    'Digital templates in Word, Excel, and PDF formats inside the Academy',
+    'Designed to apply directly to your own projects or client engagements',
+    'Aligned to the Associate tier of the ZWL Certification pathway'
   ],
   whatYoullWalkAwayWith: [
     'Diagnose where a waste or circular economy project you\'re working on is at risk of failure across the People, Process, and Technology dimensions, before committing time or resources.',
@@ -296,11 +296,11 @@ export const zwlMunicipalToolkitOverviewData: ZwlToolkitOverview = {
   organisation: 'BINPACK',
   productSuite: 'ZWL Equation Product Suite',
   title: 'ZWL TOOLKIT FOR MUNICIPALITIES',
-  subtitle: 'A Standalone Framework & Template Set for Municipal Waste Transformation',
+  subtitle: 'A Practitioner Framework & Template Set for Municipal Waste Transformation',
   whatThisToolkitIsParagraphs: [
-    'The ZWL Toolkit for Municipalities is a standalone, self-contained framework and template set for municipalities that want to apply people-centred design to a waste or circular economy initiative without committing to the full ZWL Practitioner Programme.',
-    'Grounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — it is built for departmental leadership and technical services teams who need practical tools now: to diagnose risk in a planned initiative, define stakeholder accountability across departments, private sector partners, and community structures, and sequence implementation so that new systems or technology land on prepared ground rather than stalling on resistance or confusion.',
-    'This is an accessible entry point, not a replacement for the full course. It gives you the framework and templates; the course builds the applied skill to use them across a full transformation.'
+    'The ZWL Toolkit for Municipalities is a structured framework and template set for municipalities applying people-centred design to waste and circular economy initiatives.',
+    'Included in print with every in-person Johannesburg cohort (alongside printed learning materials and daily lunch), and available digitally inside the Academy platform for enrolled officials.',
+    'Grounded in the ZWL Equation — People + Process + Technology = Zero Waste To Landfill — it is built for departmental leadership and technical services teams who need practical tools to diagnose risk in a planned initiative, define stakeholder accountability across departments, private sector partners, and community structures, and sequence implementation so that new systems land on prepared ground.'
   ],
   nationalStats: [
     {
@@ -315,12 +315,12 @@ export const zwlMunicipalToolkitOverviewData: ZwlToolkitOverview = {
     }
   ],
   whoItsFor:
-    'Municipal waste management officials, department heads, IDP and transformation area leads, and technical services managers who need a structured starting point for a waste or circular economy initiative — without a multi-day training commitment.',
+    'Municipal waste management officials, department heads, IDP and transformation area leads, and technical services managers implementing new systems, routes, or service delivery models.',
   format: [
-    'Digital download — editable templates in Word/Excel format, plus one PDF guide',
-    'Self-paced — no facilitator required to use the toolkit',
-    'Sold separately from the full ZWL Practitioner Programme, at a lower entry price point',
-    'Upgrade path — toolkit purchase price can be credited toward enrolment in the full Practitioner course'
+    'Printed ZWL Municipal Toolkit included with in-person Johannesburg cohorts',
+    'Digital templates in Word, Excel, and PDF formats inside the Academy',
+    'Designed to apply directly to municipal IDP and MTREF transformation plans',
+    'Aligned to the Practitioner tier of the ZWL Certification pathway'
   ],
   whatYoullWalkAwayWith: [
     'Diagnose where a planned waste or circular economy initiative is at risk of failure across the People, Process, and Technology dimensions, before committing budget.',

@@ -3,6 +3,12 @@ import { TrainingEvent } from '../../types';
 import { FormatBadge, formatCurrency } from '../common/FormatBadge';
 import { Calendar, MapPin, Clock, Ticket, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import {
+  isEarlyBirdActive,
+  getActiveCohortPrice,
+  COURSE_NORMAL_PRICE,
+  EARLY_BIRD_BANNER_TEXT
+} from '../../data/mockData';
 
 interface EventCardProps {
   event: TrainingEvent;
@@ -11,7 +17,13 @@ interface EventCardProps {
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const { setActiveView, setSelectedEventId, requireAuthForAction, tickets } = useApp();
 
-  const minPrice = event.ticketTypes?.length ? Math.min(...event.ticketTypes.map((t) => t.price)) : 0;
+  const isZwlCohort = !!event.courseId?.startsWith('course-zwl-');
+  const earlyBirdActive = isZwlCohort && isEarlyBirdActive();
+  const minPrice = isZwlCohort
+    ? getActiveCohortPrice()
+    : event.ticketTypes?.length
+    ? Math.min(...event.ticketTypes.map((t) => t.price))
+    : 0;
   const bookedForEvent = (tickets || []).filter((t) => t.eventId === event.id && t.status !== 'CANCELLED').length;
   const baseCapacity = event.capacity ?? 25;
   const totalAvailable = Math.max(0, baseCapacity - bookedForEvent);
@@ -80,13 +92,29 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
           </div>
         </div>
 
+        {/* Early bird note */}
+        {earlyBirdActive && (
+          <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11px] font-semibold text-amber-900 leading-snug">
+            {EARLY_BIRD_BANNER_TEXT}
+          </div>
+        )}
+
         {/* Price & Action */}
-        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
           <div>
-            <span className="text-[10px] uppercase font-semibold text-slate-500 block">Tickets From</span>
-            <span className="text-base font-extrabold text-slate-900">
-              {formatCurrency(minPrice)}
+            <span className="text-[10px] uppercase font-semibold text-slate-500 block">
+              {earlyBirdActive ? 'Early Bird Fee' : 'Full 5-Day Course Fee'}
             </span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-base font-extrabold text-slate-900 whitespace-nowrap">
+                {formatCurrency(minPrice)}
+              </span>
+              {earlyBirdActive && (
+                <span className="text-xs line-through text-slate-400 whitespace-nowrap">
+                  {formatCurrency(COURSE_NORMAL_PRICE)}
+                </span>
+              )}
+            </div>
           </div>
 
           <button

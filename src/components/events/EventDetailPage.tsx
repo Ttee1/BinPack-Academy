@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FormatBadge, formatCurrency } from '../common/FormatBadge';
 import {
+  isEarlyBirdActive,
+  getActiveCohortPrice,
+  COURSE_NORMAL_PRICE,
+  EARLY_BIRD_BANNER_TEXT
+} from '../../data/mockData';
+import {
   Calendar,
   Clock,
   MapPin,
@@ -59,6 +65,10 @@ export const EventDetailPage: React.FC = () => {
   ).length;
   const cohortRemainingSeats = Math.max(0, cohortCapacity - cohortBookedCount);
 
+  const isZwlCohort = !!event.courseId?.startsWith('course-zwl-');
+  const earlyBirdActive = isZwlCohort && isEarlyBirdActive();
+  const activeUnitPrice = isZwlCohort ? getActiveCohortPrice() : selectedTicket.price;
+
   const handleBuyTickets = () => {
     if (cohortRemainingSeats <= 0) {
       showToast('Cohort Full', 'All 25 seats in this cohort are booked. Please choose another cohort week.', 'info');
@@ -69,7 +79,7 @@ export const EventDetailPage: React.FC = () => {
       productId: event.id,
       title: event.title,
       format: event.format,
-      price: selectedTicket.price,
+      price: activeUnitPrice,
       image: event.coverImage,
       ticketTypeId: selectedTicket.id,
       ticketTypeName: selectedTicket.name,
@@ -91,7 +101,7 @@ export const EventDetailPage: React.FC = () => {
       productId: event.id,
       title: event.title,
       format: event.format,
-      price: selectedTicket.price,
+      price: activeUnitPrice,
       image: event.coverImage,
       ticketTypeId: selectedTicket.id,
       ticketTypeName: selectedTicket.name,
@@ -197,17 +207,24 @@ export const EventDetailPage: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
                     <Ticket className="h-4 w-4 text-emerald-700" />
-                    SELECT YOUR TICKET TIER
+                    COHORT REGISTRATION &amp; PASS
                   </h3>
                   <span className="text-[11px] text-emerald-700 font-semibold">
                     {cohortRemainingSeats} / {cohortCapacity} spots left
                   </span>
                 </div>
 
+                {earlyBirdActive && (
+                  <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 font-semibold leading-snug">
+                    {EARLY_BIRD_BANNER_TEXT}
+                  </div>
+                )}
+
                 {/* Ticket options */}
                 <div className="mt-4 space-y-3">
                   {event.ticketTypes.map((tier) => {
                     const isSelected = selectedTicketId === tier.id;
+                    const tierPrice = isZwlCohort ? getActiveCohortPrice() : tier.price;
                     return (
                       <div
                         key={tier.id}
@@ -221,15 +238,22 @@ export const EventDetailPage: React.FC = () => {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <span className="text-xs font-black tracking-wider text-slate-900 block leading-snug">
-                              {tier.name} TICKET
+                              {tier.name}
                             </span>
                             <span className="text-[10px] text-slate-500 block mt-0.5">
                               {cohortRemainingSeats} of {cohortCapacity} cohort seats available
                             </span>
                           </div>
-                          <span className="text-base font-black text-slate-900 whitespace-nowrap shrink-0">
-                            {formatCurrency(tier.price)}
-                          </span>
+                          <div className="text-right shrink-0">
+                            <span className="text-base font-black text-slate-900 whitespace-nowrap block">
+                              {formatCurrency(tierPrice)}
+                            </span>
+                            {earlyBirdActive && (
+                              <span className="text-[11px] line-through text-slate-400 whitespace-nowrap block">
+                                {formatCurrency(COURSE_NORMAL_PRICE)}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -274,7 +298,7 @@ export const EventDetailPage: React.FC = () => {
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total</span>
                   <span className="text-xl font-black text-slate-900 whitespace-nowrap shrink-0">
-                    {formatCurrency(selectedTicket.price * ticketQuantity)}
+                    {formatCurrency(activeUnitPrice * ticketQuantity)}
                   </span>
                 </div>
 
@@ -301,7 +325,7 @@ export const EventDetailPage: React.FC = () => {
                 </div>
 
                 <p className="text-center text-[10px] text-slate-500 mt-3">
-                  ✓ Instant QR Pass generated • Lunch each day &amp; printed toolkit included
+                  ✓ Instant QR Pass generated • Lunch each day, printed workbook &amp; toolkit included
                 </p>
               </div>
             </div>

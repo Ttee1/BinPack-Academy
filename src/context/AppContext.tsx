@@ -215,20 +215,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Core Data - Cleared of dummy data and synced with 3 Courses & 14-cohort 2027 calendar
   const [courses, setCourses] = useState<Course[]>(() => {
     try {
-      // Clear legacy cache versions so updated 3-course catalog & 2027 dates load immediately
+      // Clear legacy cache versions so updated 3-course catalog, 2027 dates & R5,500/R4,400 pricing load immediately
       localStorage.removeItem('binpack_courses');
       localStorage.removeItem('binpack_courses_v3');
       localStorage.removeItem('binpack_courses_v4');
-      const saved = localStorage.getItem('binpack_courses_v5');
+      localStorage.removeItem('binpack_courses_v5');
+      const saved = localStorage.getItem('binpack_courses_v6');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const leadAvatar = INSTRUCTORS[0]?.avatar;
-          return parsed.map((c: Course) =>
-            c?.instructor?.id === 'inst-duduzile' && leadAvatar
-              ? { ...c, instructor: { ...c.instructor, avatar: leadAvatar } }
-              : c
-          );
+          return parsed.map((c: Course) => {
+            const catalogMatch = COURSES.find((cat) => cat.id === c.id);
+            const nextCourse = catalogMatch
+              ? {
+                  ...c,
+                  price: catalogMatch.price,
+                  originalPrice: catalogMatch.originalPrice,
+                  ticketTypes: catalogMatch.ticketTypes,
+                  venue: catalogMatch.venue,
+                  address: catalogMatch.address
+                }
+              : c;
+            return nextCourse?.instructor?.id === 'inst-duduzile' && leadAvatar
+              ? { ...nextCourse, instructor: { ...nextCourse.instructor, avatar: leadAvatar } }
+              : nextCourse;
+          });
         }
       }
     } catch {
@@ -241,16 +253,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem('binpack_events');
       localStorage.removeItem('binpack_events_v3');
       localStorage.removeItem('binpack_events_v4');
-      const saved = localStorage.getItem('binpack_events_v5');
+      localStorage.removeItem('binpack_events_v5');
+      const saved = localStorage.getItem('binpack_events_v6');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const leadAvatar = INSTRUCTORS[0]?.avatar;
-          return parsed.map((e: TrainingEvent) =>
-            e?.instructor?.id === 'inst-duduzile' && leadAvatar
-              ? { ...e, instructor: { ...e.instructor, avatar: leadAvatar } }
-              : e
-          );
+          return parsed.map((e: TrainingEvent) => {
+            const catalogMatch = EVENTS.find((cat) => cat.id === e.id);
+            const nextEvent = catalogMatch
+              ? {
+                  ...e,
+                  ticketTypes: catalogMatch.ticketTypes,
+                  venue: catalogMatch.venue,
+                  address: catalogMatch.address
+                }
+              : e;
+            return nextEvent?.instructor?.id === 'inst-duduzile' && leadAvatar
+              ? { ...nextEvent, instructor: { ...nextEvent.instructor, avatar: leadAvatar } }
+              : nextEvent;
+          });
         }
       }
     } catch {
@@ -1303,7 +1325,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses(updatedCourses);
 
     try {
-      localStorage.setItem('binpack_courses_v5', JSON.stringify(updatedCourses));
+      localStorage.setItem('binpack_courses_v6', JSON.stringify(updatedCourses));
     } catch (e) {
       console.error(e);
     }
@@ -1344,7 +1366,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCourses((prev) => {
       const updated = [newCourseData, ...prev];
       try {
-        localStorage.setItem('binpack_courses_v5', JSON.stringify(updated));
+        localStorage.setItem('binpack_courses_v6', JSON.stringify(updated));
       } catch (e) {
         console.error(e);
       }

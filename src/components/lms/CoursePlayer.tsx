@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Lesson } from '../../types';
+import { getActiveCohortPrice } from '../../data/mockData';
 import { downloadCourseGuidePdf } from '../../lib/downloadHelpers';
 import {
   CheckCircle2,
@@ -226,7 +227,10 @@ export const CoursePlayer: React.FC = () => {
   // Paygate Gate: User must have purchased a ticket or completed an order for the course
   const isPaidOrEnrolled = isEnrolled(course?.id || '');
   if (!isPaidOrEnrolled) {
-    const defaultTicket = course?.ticketTypes?.[1] || course?.ticketTypes?.[0];
+    const defaultTicket = course?.ticketTypes?.[0];
+    const displayPrice = course?.id?.startsWith('course-zwl-')
+      ? getActiveCohortPrice()
+      : defaultTicket?.price || course?.price || 5500;
     return (
       <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="max-w-md w-full rounded-3xl border border-slate-800 bg-slate-900/95 p-8 shadow-2xl space-y-5 text-center">
@@ -248,9 +252,9 @@ export const CoursePlayer: React.FC = () => {
 
           <div className="rounded-2xl border border-slate-800 bg-slate-800/60 p-4 text-left space-y-2 text-xs">
             <div className="flex justify-between items-center text-slate-400">
-              <span>Standard Course Package</span>
+              <span>Full 5-Day Course Package</span>
               <span className="font-mono text-emerald-400 font-bold text-sm">
-                R{(defaultTicket?.price || course?.price || 1250).toLocaleString()} ZAR
+                R{displayPrice.toLocaleString()} ZAR
               </span>
             </div>
             <p className="text-[11px] text-slate-400">

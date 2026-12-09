@@ -24,7 +24,7 @@ export const FeaturedTraining: React.FC = () => {
               FEATURED TRAINING
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-2xl leading-relaxed">
-              Grounded in the ZWL Equation — <strong className="text-slate-900 font-bold">People + Process + Technology = Zero Waste To Landfill</strong>. Explore the practitioner programme and standalone personal toolkit.
+              Grounded in the ZWL Equation — <strong className="text-slate-900 font-bold">People + Process + Technology = Zero Waste To Landfill</strong>. Five half-day modules, daily lunch, printed workbook and toolkit, and a Binpack Certificate of Completion.
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export const FeaturedTraining: React.FC = () => {
                 SELECT YOUR PACKAGE
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Register for in-person cohorts in Johannesburg (Mon–Fri, 09:00–13:00 SAST, lunch included) or standalone digital toolkits.
+                Register for in-person cohorts in Johannesburg (Mon–Fri, 09:00–13:00 SAST, lunch included) — printed workbook, toolkit &amp; certificate included.
               </p>
             </div>
 

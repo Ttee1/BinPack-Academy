@@ -71,7 +71,7 @@ export const CheckoutPage: React.FC = () => {
       const params = new URLSearchParams(window.location.search);
       if (params.get('pf_status') === 'success') {
         const pfTxn = params.get('pf_payment_id') || `pf_za_${Math.floor(10000000 + Math.random() * 90000000)}`;
-        const amountCleared = cartTotal > 0 ? cartTotal : 2450;
+        const amountCleared = cartTotal > 0 ? cartTotal : 4400;
         const paymentDetails = {
           gateway: 'PayFast Official Gateway (payfast.co.za)',
           transactionId: pfTxn,
@@ -276,9 +276,9 @@ export const CheckoutPage: React.FC = () => {
                       price: item.price,
                       quantity: 1
                     })) : [
-                      { title: fallbackCourse?.title || 'Binpack Academy Course', price: fallbackCourse?.price || 1850, quantity: 1 }
+                      { title: fallbackCourse?.title || 'Binpack Academy Course', price: fallbackCourse?.price || 5500, quantity: 1 }
                     ],
-                    total: cartTotal > 0 ? cartTotal : (fallbackCourse?.price || 1850),
+                    total: cartTotal > 0 ? cartTotal : (fallbackCourse?.price || 5500),
                     date: new Date().toLocaleDateString('en-ZA'),
                     userName: `${formData.firstName} ${formData.lastName}`.trim() || user?.name || 'Valued Delegate',
                     userEmail: formData.email || user?.email || '',
